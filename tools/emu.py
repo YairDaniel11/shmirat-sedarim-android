@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""בדיקה במכשיר מדומה: התקנה, נתונים לדוגמה, מעבר על המסכים וצילום שלהם. ארגומנטים: apk, תיקיית פלט, keys|touch."""
+import os, re, subprocess, sys, time, xml.etree.ElementTree as ET
+
+apk, out, mode = sys.argv[1:4]
+PKG = 'il.ozerishi.sedarim'
+os.makedirs(out, exist_ok=True)
+errors = []
+
+
+def sh(cmd, check=False):
+    p = subprocess.run(['adb', 'shell', cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
+    return p.stdout.decode('utf8', 'replace').replace('\r', '')
+
+
+def adb(*a):
+    return subprocess.run(['adb', *a], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300).stdout.decode('utf8', 'replace')
+
+
+def shot(name):
+    time.sleep(1.2)
+    sh('screencap -p /sdcard/s.png')
+    adb('pull', '/sdcard/s.png', f'{out}/{name}.png')
+    print('shot', name)
+
+
+KEYS = dict(up=19, down=20, left=21, right=22, ok=23, back=4, menu=82, star=17, pound=18, **{str(i): 7 + i for i in range(10)})
+
+
+def key(*names):
+    for n in names:
+        sh(f'input keyevent {KEYS[n]}')
+        time.sleep(0.35)
+
+
+def dump():
+    for _ in range(4):
+        sh('uiautomator dump /sdcard/u.xml')
+        t = sh('cat /sdcard/u.xml')
+        i = t.find('<?xml')
+        if i >= 0:
+            try:
+                return ET.fromstring(t[i:].strip())
+            except ET.ParseError:
+                pass
+        time.sleep(1)
+    return ET.Element('x')
+
+
+def texts():
+    return [n.get('text') for n in dump().iter('node') if n.get('text')]
+
+
+def find(text):
+    for n in dump().iter('node'):
+        if text in (n.get('text') or '') or text in (n.get('content-desc') or ''):
+            return [int(x) for x in re.findall(r'\d+', n.get('bounds'))]
+
+
+def tap(text, long=False):
+    b = find(text)
+    if not b:
+        errors.append(f'לא נמצא על המסך: {text}')
+        print('MISSING', text, texts()[:30])
+        return
+    x, y = (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
+    sh(f'input swipe {x} {y} {x} {y} 900' if long else f'input tap {x} {y}')
+    time.sleep(0.8)
+
+
+def expect(text, where=''):
+    t = ' | '.join(texts())
+    if text not in t:
+        errors.append(f'{where}: חסר "{text}"')
+        print('EXPECT FAILED', where, repr(text), 'in', t[:600])
+    else:
+        print('ok', where, text)
+
+
+SDK = int(sh('getprop ro.build.version.sdk').strip())
+
+
+def clock(hms):
+    if SDK < 23:
+        sh(f'date -s 20261223.{hms}')
+    else:
+        sh(f'date 1223{hms[:4]}2026.{hms[4:]}')
+    sh('am broadcast -a android.intent.action.TIME_SET' + ('' if SDK < 26 else f' -p {PKG}'))
+    time.sleep(1)
+
+
+def start():
+    sh(f'am start -n {PKG}/.MainActivity')
+    time.sleep(3)
+
+
+def demo():
+    sh(f'am force-stop {PKG}')
+    adb('push', os.path.join(os.path.dirname(__file__), 'demo.json'), '/data/local/tmp/demo.json')
+    sh('chmod 644 /data/local/tmp/demo.json')
+    print(sh(f"run-as {PKG} sh -c 'cat /data/local/tmp/demo.json > files/data.json; ls -l files'"))
+
+
+adb('root')
+time.sleep(3)
+adb('wait-for-device')
+sh('settings put global auto_time 0; settings put global auto_time_zone 0; settings put global window_animation_scale 0; '
+   'settings put global transition_animation_scale 0; settings put global animator_duration_scale 0')
+sh('service call alarm 3 s16 Asia/Jerusalem; setprop persist.sys.timezone Asia/Jerusalem')
+if mode == 'keys':
+    sh('wm size 240x320; wm density 120')
+    time.sleep(6)
+sh('input keyevent 82')
+adb('uninstall', PKG)
+print(adb('install', '-r', apk))
+if SDK >= 33:
+    sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
+if SDK >= 23:
+    sh(f'pm grant {PKG} android.permission.WRITE_EXTERNAL_STORAGE; pm grant {PKG} android.permission.READ_EXTERNAL_STORAGE')
+adb('logcat', '-c')
+clock('122000')
+print(sh('date'))
+
+# התקנה חדשה
+start()
+shot('01-first-run')
+expect('9:00', 'פתיחה ראשונה')
+key('right', 'ok') if mode == 'keys' else tap('מתאים לי')
+time.sleep(1)
+shot('02-empty-today')
+expect('התחיל לפני', 'היום ריק')
+if mode == 'keys':
+    key('ok')
+else:
+    tap('הגעתי')
+time.sleep(1)
+shot('03-arrived')
+expect('בפנים מ-12:20', 'הגעה')
+expect('איחור', 'איחור')
+if mode == 'keys':
+    key('0')
+else:
+    tap('ביטול')
+time.sleep(1)
+expect('התחיל לפני', 'ביטול הרישום')
+
+demo()
+start()
+shot('10-today')
+expect('3:14', 'היום')
+if mode == 'keys':
+    key('menu'); shot('11-menu'); key('back')
+    key('down', 'ok'); shot('12-confirm-early'); key('back')
+    key('pound')
+else:
+    tap('החודש')
+time.sleep(1)
+shot('20-month')
+expect('טבת', 'החודש')
+if mode == 'keys':
+    key('right'); shot('21-month-yesterday')
+    key('ok'); shot('22-day-list'); key('ok')
+else:
+    tap('סדר א')
+    shot('22-day-list')
+    tap("סדר א'")
+time.sleep(1)
+shot('23-edit')
+expect('שמירה', 'תיקון')
+if mode == 'keys':
+    key('down', 'down', 'ok'); shot('24-mid-exit'); key('back')
+    key('down', 'down', 'down', 'down', 'down', 'down'); shot('25-edit-bottom')
+    key('back')
+    key('menu', 'ok', 'ok', 'right', 'ok'); shot('26-marking')
+    key('menu', 'ok'); shot('27-fill-which'); key('ok'); shot('28-fill-what'); key('back'); key('back')
+    key('pound')
+else:
+    tap('הוספת יציאה באמצע'); shot('24-mid-exit'); key('back')
+    key('back')
+    tap('מילוי של כמה ימים'); shot('26-marking'); tap('ביטול')
+    tap('סיכום')
+time.sleep(1)
+shot('30-summary')
+expect('שעות', 'סיכום')
+if mode == 'keys':
+    key('down', 'down', 'down', 'down'); shot('31-summary-bottom')
+    key('up', 'up', 'up', 'up', 'up'); key('right'); shot('32-summary-prev'); key('left')
+    key('menu', 'down', 'down', 'down', 'ok'); shot('33-excel'); key('ok'); time.sleep(2); shot('34-excel-saved'); key('ok')
+    key('pound')
+else:
+    tap('קובץ אקסל'); shot('33-excel'); tap('שמירה'); time.sleep(2); shot('34-excel-saved'); tap('סגירה')
+    tap('הגדרות')
+time.sleep(1)
+print(sh('ls -l /sdcard/Download /sdcard/Ozer'))
+shot('40-settings')
+expect('9:00', 'הגדרות')
+if mode == 'keys':
+    key('ok')
+else:
+    tap("סדר א'")
+time.sleep(1)
+shot('41-seder')
+if mode == 'keys':
+    key('down', 'down', 'down')
+    shot('42-seder-late')
+    key('ok'); shot('43-late-wheel'); key('1', '5'); time.sleep(1); shot('44-late-15'); key('ok')
+    key('down', 'ok', 'up', 'ok'); time.sleep(1); shot('45-gap-9')
+    key('menu'); time.sleep(1); shot('46-from-when'); key('ok')
+else:
+    tap('איחור נספר'); shot('43-late-wheel'); tap('ביטול')
+    tap('יציאה באמצע נספרת'); shot('44-gap-wheel'); tap('ביטול')
+    key('back')
+time.sleep(1)
+if mode == 'keys':
+    for i in range(3):
+        key('down', 'down', 'down', 'down', 'down')
+        shot(f'47-settings-{i}')
+    key('star', 'star', 'star')
+
+# תזכורת: סדר ב' מתחיל ב-16:00, הסדר הראשון נרשם
+clock('125900')
+start()
+if mode == 'keys':
+    key('ok')
+else:
+    tap('יצאתי')
+time.sleep(1)
+expect('נרשמה יציאה', 'יציאה')
+shot('50-left')
+sh('input keyevent 3')
+clock('155950')
+print(sh(f'dumpsys alarm | grep -A3 {PKG} | head -20'))
+time.sleep(25)
+shot('51-reminder')
+if mode == 'keys':
+    expect('הגעת?', 'תזכורת')
+    key('ok')
+else:
+    sh('cmd statusbar expand-notifications')
+    time.sleep(2)
+    shot('52-notification')
+    expect('הגעת?', 'תזכורת בהתראה')
+    tap('הגעתי')
+    sh('cmd statusbar collapse')
+time.sleep(2)
+start()
+shot('53-after-reminder')
+expect('בפנים מ-16:0', 'הגעה מהתזכורת')
+
+# סוף הסדר, ומסך כבוי
+sh('input keyevent 26')
+clock('185950')
+time.sleep(25)
+if SDK >= 27:
+    sh('input keyevent 224')
+shot('54-end-reminder')
+clock('201500')
+sh('input keyevent 224' if SDK >= 20 else 'input keyevent 82')
+sh('input keyevent 82')
+sh(f'am force-stop {PKG}')
+start()
+shot('55-auto-close')
+expect('16:0', 'סגירה לבד')
+
+if mode == 'keys':
+    sh('wm density 160')
+    time.sleep(6)
+    demo()
+    clock('122000')
+    start()
+    shot('60-dense-today')
+    key('pound'); shot('61-dense-month')
+    key('pound'); shot('62-dense-summary')
+    key('pound'); shot('63-dense-settings')
+else:
+    sh('cmd uimode night yes')
+    time.sleep(2)
+    demo()
+    clock('122000')
+    start()
+    shot('60-dark-today')
+    tap('החודש'); shot('61-dark-month')
+    tap('סיכום'); shot('62-dark-summary')
+
+log = adb('logcat', '-d', '-v', 'time')
+open(f'{out}/logcat.txt', 'w', encoding='utf8').write('\n'.join(l for l in log.splitlines() if 'edarim' in l or 'AndroidRuntime' in l))
+if 'FATAL EXCEPTION' in log and PKG in log[log.find('FATAL EXCEPTION'):][:4000]:
+    errors.append('קריסה')
+    print(log[log.find('FATAL EXCEPTION') - 200:][:4000])
+print(sh('cat /sdcard/Ozer/sedarim-log.txt') if SDK < 29 else '')
+print('ERRORS', errors)
+sys.exit(1 if errors else 0)

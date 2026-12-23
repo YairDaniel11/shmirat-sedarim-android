@@ -1,0 +1,92 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      draft:
+        description: 'להוציא טיוטה פרטית (draft release)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      # מספר הבנייה מופיע בשם הגרסה, כדי להבחין בין טיוטות
+      - name: Set version
+        run: |
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"v\([0-9.]*\)\"/versionName \"v\1 (${{ github.run_number }})\"/" app/build.gradle
+          grep version app/build.gradle
+      - name: Unit tests
+        run: gradle testDebugUnitTest --no-daemon
+      - name: Build debug APK
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 7
+
+  emulator:
+    needs: [build]
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 19, arch: x86, target: default, mode: keys, profile: Nexus 4 }
+          - { api: 35, arch: x86_64, target: google_apis, mode: touch, profile: pixel_6 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: ${{ matrix.arch }}
+          target: ${{ matrix.target }}
+          profile: ${{ matrix.profile }}
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: python3 tools/emu.py shmirat-sedarim.apk shots ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots-${{ matrix.api }}
+          path: shots
+          retention-days: 7
+
+  # טיוטה פרטית בלבד, בהפעלה ידנית. אין פרסום אוטומטי.
+  draft:
+    if: github.event_name == 'workflow_dispatch' && inputs.draft
+    needs: [emulator]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "draft-${{ github.run_number }}" shmirat-sedarim.apk --repo "${{ github.repository }}" --draft \
+            --target "${{ github.sha }}" --title "שמירת סדרים, טיוטה ${{ github.run_number }}" \
+            --notes "טיוטה פרטית לבדיקה."
