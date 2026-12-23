@@ -3,6 +3,7 @@
 import os, re, subprocess, sys, time, xml.etree.ElementTree as ET
 
 apk, out, mode = sys.argv[1:4]
+release = sys.argv[4] if len(sys.argv) > 4 else None
 PKG = 'il.ozerishi.sedarim'
 os.makedirs(out, exist_ok=True)
 errors = []
@@ -355,6 +356,8 @@ else:
     if b:
         sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}')
         time.sleep(3)
+    if find('OK'):
+        tap('OK')  # הדרכה של מסך הבית בפעם הראשונה
     for i in range(6):
         if any('שמירת סדרים' in t for t in texts()):
             break
@@ -381,6 +384,47 @@ else:
     shot('60-dark-today')
     tap('החודש'); shot('61-dark-month')
     tap('סיכום'); shot('62-dark-summary')
+
+if SDK < 23:
+    # תזכורת כשהמסך כבוי. החיבור נופל כשהמכשיר ישן, ולכן הבדיקה רצה בתוכו ונקראת אחר כך. לא עוצרת את הבנייה
+    demo()
+    clock('155940')
+    start()
+    sh('input keyevent 3')
+    script = ("input keyevent 26; sleep 4; i=0; while [ $i -lt 45 ]; do echo $(date +%H:%M:%S) "
+              "$(dumpsys power | grep -E 'mWakefulness=|mScreenOn=|Display Power'); sleep 1; i=$((i+1)); done")
+    open('/tmp/off.sh', 'w').write(script)
+    adb('push', '/tmp/off.sh', '/data/local/tmp/off.sh')
+    sh('nohup sh /data/local/tmp/off.sh > /data/local/tmp/off.log 2>&1 &')
+    time.sleep(60)
+    keep = list(errors)
+    r = sh('cat /data/local/tmp/off.log')
+    if not r.strip():
+        for v in ('1', '0'):
+            print(adb('emu', 'event', 'send', f'EV_KEY:KEY_POWER:{v}'))
+        time.sleep(15)
+        r = sh('cat /data/local/tmp/off.log')
+    errors[:] = keep
+    print('SCREEN-OFF LOG\n' + r[:6000])
+    print(sh('tail -5 /sdcard/Ozer/sedarim-log.txt'))
+    errors[:] = keep
+
+if release:
+    print('RELEASE', adb('install', '-r', release))
+    print(sh(f'dumpsys package {PKG} | grep -E "versionName|versionCode|flags=\\["'))
+    sh('input keyevent 82')
+    start()
+    time.sleep(3)
+    shot('90-release-over')
+    expect("סדר א'", 'עדכון מעל גרסה קודמת')
+    if 'DEBUGGABLE' in sh(f'dumpsys package {PKG} | grep "flags=\\["'):
+        errors.append('גרסת release עם DEBUGGABLE')
+    adb('uninstall', PKG)
+    print(adb('install', release))
+    start()
+    time.sleep(3)
+    shot('91-release-fresh')
+    expect('9:00', 'התקנה נקייה של release')
 
 log = adb('logcat', '-d', '-v', 'time')
 print('\n'.join(l for l in log.splitlines() if 'Sedarim' in l))

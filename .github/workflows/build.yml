@@ -9,6 +9,14 @@ on:
         description: 'להוציא טיוטה פרטית (draft release)'
         type: boolean
         default: true
+      release:
+        description: 'גרסה ציבורית: מספר גרסה בלי מספר בנייה, APK של release. יוצאת כטיוטה, והפרסום ידני'
+        type: boolean
+        default: false
+      shots:
+        description: 'לשמור את הצילומים גם בענף זמני'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -28,16 +36,21 @@ jobs:
       # מספר הבנייה מופיע בשם הגרסה, כדי להבחין בין טיוטות
       - name: Set version
         run: |
-          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"v\([0-9.]*\)\"/versionName \"v\1 (${{ github.run_number }})\"/" app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"v\([0-9.]*\)\"/versionName \"v\1${{ inputs.release != true && format(' ({0})', github.run_number) || '' }}\"/" app/build.gradle
           grep version app/build.gradle
       - name: Unit tests
         run: gradle testDebugUnitTest --no-daemon
-      - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+      - name: Build APKs
+        run: gradle assembleDebug assembleRelease --no-daemon
+      # הבדיקה במכשיר המדומה צריכה גרסת debug (נתונים לדוגמה), ובסופה מותקנת מעליה גרסת release
+      - run: |
+          mkdir -p out/release
+          cp app/build/outputs/apk/debug/shmirat-sedarim.apk out/
+          cp app/build/outputs/apk/release/shmirat-sedarim.apk out/release/
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: out
           retention-days: 7
 
   emulator:
@@ -68,7 +81,7 @@ jobs:
           disable-animations: false
           sdcard-path-or-size: 128M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: python3 tools/emu.py shmirat-sedarim.apk shots ${{ matrix.mode }}
+          script: python3 tools/emu.py shmirat-sedarim.apk shots ${{ matrix.mode }} release/shmirat-sedarim.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -77,7 +90,7 @@ jobs:
           retention-days: 7
       # הצילומים (נתונים לדוגמה בלבד) גם בענף זמני, כדי שאפשר יהיה לראות אותם בלי להוריד קובץ
       - name: Shots branch
-        if: always()
+        if: always() && inputs.shots
         run: |
           cd shots && git init -q -b shots-${{ matrix.api }} && git add -A
           git -c user.name=ci -c user.email=ci@localhost commit -qm "shots ${{ github.run_number }}"
@@ -89,10 +102,20 @@ jobs:
     needs: [emulator]
     runs-on: ubuntu-22.04
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: apk
-      - env:
+      - name: Draft of a public version
+        if: inputs.release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(grep -oE 'versionName "v[0-9.]+"' app/build.gradle | grep -oE 'v[0-9.]+')
+          gh release create "$V" release/shmirat-sedarim.apk --repo "${{ github.repository }}" --draft \
+            --target "${{ github.sha }}" --title "שמירת סדרים $V" --notes-file "docs/release-$V.md"
+      - if: ${{ !inputs.release }}
+        env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "draft-${{ github.run_number }}" shmirat-sedarim.apk --repo "${{ github.repository }}" --draft \
