@@ -8,8 +8,13 @@ os.makedirs(out, exist_ok=True)
 errors = []
 
 
-def sh(cmd, check=False):
-    p = subprocess.run(['adb', 'shell', cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
+def sh(cmd):
+    try:
+        p = subprocess.run(['adb', 'shell', cmd], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=40)
+    except subprocess.TimeoutExpired:
+        errors.append(f'המכשיר לא ענה: {cmd[:60]}')
+        print('TIMEOUT', cmd)
+        return ''
     return p.stdout.decode('utf8', 'replace').replace('\r', '')
 
 
@@ -105,7 +110,7 @@ adb('root')
 time.sleep(3)
 adb('wait-for-device')
 sh('settings put global auto_time 0; settings put global auto_time_zone 0; settings put global window_animation_scale 0; '
-   'settings put global transition_animation_scale 0; settings put global animator_duration_scale 0')
+   'settings put global hide_error_dialogs 1; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0')
 sh('service call alarm 3 s16 Asia/Jerusalem; setprop persist.sys.timezone Asia/Jerusalem')
 if mode == 'keys':
     print(sh('wm size; wm density'))
@@ -117,6 +122,13 @@ if SDK >= 33:
 if SDK >= 23:
     sh(f'pm grant {PKG} android.permission.WRITE_EXTERNAL_STORAGE; pm grant {PKG} android.permission.READ_EXTERNAL_STORAGE')
 adb('logcat', '-c')
+if SDK >= 34:
+    time.sleep(30)  # שהמערכת תסיים לעלות
+for _ in range(3):
+    if "isn't responding" not in ' '.join(texts()):
+        break
+    tap('Wait')
+    time.sleep(10)
 clock('122000')
 print(sh('date'))
 
@@ -255,6 +267,8 @@ expect('נרשמה הגעה, 16:0', 'הגעה מהתזכורת')
 # סוף הסדר, ומסך כבוי. במכשיר החדש גם במצב שקט: רטט בלי צליל
 if SDK >= 34:
     print('ringer', sh('cmd audio set-ringer-mode SILENT; dumpsys audio | grep -i -m3 "ringer mode"'))
+if SDK < 23:
+    sh('echo emu > /sys/power/wake_lock')  # שהמכשיר המדומה לא יירדם וינתק את החיבור
 sh('input keyevent 26')
 clock('185950')
 time.sleep(25)
