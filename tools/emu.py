@@ -161,7 +161,9 @@ if mode == 'keys':
     key('right'); shot('21-month-yesterday')
     key('ok'); shot('22-day-list'); key('ok')
 else:
-    tap('סדר א')
+    key('right')
+    shot('21-month-yesterday')
+    key('ok')
     shot('22-day-list')
     tap("סדר א'")
 time.sleep(1)
@@ -223,6 +225,7 @@ start()
 if mode == 'keys':
     key('ok')
 else:
+    tap('היום')
     tap('יצאתי')
 time.sleep(1)
 expect('נרשמה יציאה', 'יציאה')
@@ -244,6 +247,8 @@ else:
     sh('cmd statusbar collapse')
 time.sleep(2)
 start()
+if mode == 'touch':
+    tap('היום')
 shot('53-after-reminder')
 expect('בפנים מ-16:0', 'הגעה מהתזכורת')
 
