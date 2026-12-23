@@ -81,7 +81,7 @@ jobs:
           disable-animations: false
           sdcard-path-or-size: 128M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
-          script: python3 tools/emu.py shmirat-sedarim.apk shots ${{ matrix.mode }} release/shmirat-sedarim.apk
+          script: python3 -u tools/emu.py shmirat-sedarim.apk shots ${{ matrix.mode }} release/shmirat-sedarim.apk
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -95,6 +95,38 @@ jobs:
           cd shots && git init -q -b shots-${{ matrix.api }} && git add -A
           git -c user.name=ci -c user.email=ci@localhost commit -qm "shots ${{ github.run_number }}"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots-${{ matrix.api }}
+
+  # תזכורת כשהמסך כבוי באנדרואיד 4.4, במכשיר נפרד
+  screen-off:
+    needs: [build]
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 19
+          arch: x86
+          target: default
+          profile: 2.7in QVGA
+          disable-animations: false
+          sdcard-path-or-size: 128M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: python3 -u tools/screen_off.py shmirat-sedarim.apk shots
+      - name: Shots branch
+        if: always() && inputs.shots
+        run: |
+          cd shots && git init -q -b shots-off && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "shots ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" shots-off
 
   # טיוטה פרטית בלבד, בהפעלה ידנית. אין פרסום אוטומטי.
   draft:
