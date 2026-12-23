@@ -63,6 +63,17 @@ def find(text):
             return [int(x) for x in re.findall(r'\d+', n.get('bounds'))]
 
 
+def calm():
+    """סוגר הודעות קריסה של תהליכי המערכת במכשיר המדומה (מסך הבית, אנשי קשר). קריסה של האפליקציה עצמה נבדקת ביומן ונשארת שגיאה"""
+    for _ in range(4):
+        t = ' '.join(texts())
+        if 'Unfortunately' not in t or 'שמירת סדרים' in t:
+            return
+        print('SYSTEM DIALOG', t[:120])
+        tap('OK')
+        time.sleep(1)
+
+
 def tap(text, long=False):
     b = find(text)
     if not b:
@@ -113,8 +124,12 @@ def clock(hms):
 
 
 def start():
+    if SDK < 23:
+        calm()
     sh(f'am start -n {PKG}/.MainActivity')
     time.sleep(3)
+    if SDK < 23:
+        calm()
 
 
 def demo():
@@ -358,7 +373,7 @@ else:
         time.sleep(3)
     if find('OK'):
         tap('OK')  # הדרכה של מסך הבית בפעם הראשונה
-    for i in range(6):
+    for i in range(2):  # הדף שאחרי האפליקציות הוא ווידג'טים, ומסך הבית של 4.4 קורס בו במסך קטן
         if any('שמירת סדרים' in t for t in texts()):
             break
         sh('input swipe 200 160 40 160 200')
@@ -384,30 +399,6 @@ else:
     shot('60-dark-today')
     tap('החודש'); shot('61-dark-month')
     tap('סיכום'); shot('62-dark-summary')
-
-if SDK < 23:
-    # תזכורת כשהמסך כבוי. החיבור נופל כשהמכשיר ישן, ולכן הבדיקה רצה בתוכו ונקראת אחר כך. לא עוצרת את הבנייה
-    demo()
-    clock('155940')
-    start()
-    sh('input keyevent 3')
-    script = ("input keyevent 26; sleep 4; i=0; while [ $i -lt 45 ]; do echo $(date +%H:%M:%S) "
-              "$(dumpsys power | grep -E 'mWakefulness=|mScreenOn=|Display Power'); sleep 1; i=$((i+1)); done")
-    open('/tmp/off.sh', 'w').write(script)
-    adb('push', '/tmp/off.sh', '/data/local/tmp/off.sh')
-    sh('nohup sh /data/local/tmp/off.sh > /data/local/tmp/off.log 2>&1 &')
-    time.sleep(60)
-    keep = list(errors)
-    r = sh('cat /data/local/tmp/off.log')
-    if not r.strip():
-        for v in ('1', '0'):
-            print(adb('emu', 'event', 'send', f'EV_KEY:KEY_POWER:{v}'))
-        time.sleep(15)
-        r = sh('cat /data/local/tmp/off.log')
-    errors[:] = keep
-    print('SCREEN-OFF LOG\n' + r[:6000])
-    print(sh('tail -5 /sdcard/Ozer/sedarim-log.txt'))
-    errors[:] = keep
 
 if release:
     print('RELEASE', adb('install', '-r', release))
@@ -438,4 +429,43 @@ if 'FATAL EXCEPTION' in log and PKG in log[log.find('FATAL EXCEPTION'):][:4000]:
     print(log[log.find('FATAL EXCEPTION') - 200:][:4000])
 print(sh('cat /sdcard/Ozer/sedarim-log.txt') if SDK < 29 else '')
 print('ERRORS', errors)
-sys.exit(1 if errors else 0)
+failed = bool(errors)
+
+
+def screen_off():
+    """תזכורת כשהמסך כבוי ב-4.4. החיבור נופל כשהמכשיר ישן, ולכן הבדיקה רצה בתוכו ונקראת אחר כך. מידע בלבד, לא עוצרת את הבנייה"""
+    adb('uninstall', PKG)
+    adb('install', apk)
+    start()
+    demo()
+    clock('155930')
+    start()
+    sh('input keyevent 3')
+    with open('/tmp/off.sh', 'w') as f:
+        f.write("trap '' 1\ninput keyevent 26\nsleep 3\ni=0\nwhile [ $i -lt 40 ]; do\n"
+                "echo $(date +%H:%M:%S) $(dumpsys power | grep -E 'mWakefulness=|mScreenOn=|Display Power')\nsleep 1\ni=$((i+1))\ndone\n")
+    adb('push', '/tmp/off.sh', '/data/local/tmp/off.sh')
+    subprocess.run(['adb', 'shell', 'sh /data/local/tmp/off.sh > /data/local/tmp/off.log 2>&1 &'], timeout=20)
+    time.sleep(55)
+    for n in range(3):
+        try:
+            r = subprocess.run(['adb', 'shell', 'cat /data/local/tmp/off.log'], stdout=subprocess.PIPE, timeout=15).stdout.decode()
+        except subprocess.TimeoutExpired:
+            r = ''
+        if ':' in r:
+            break
+        print('NO ANSWER, waking', n)
+        for v in ('1', '0'):
+            subprocess.run(['adb', 'emu', 'event', 'send', f'EV_KEY:KEY_POWER:{v}'], timeout=15)
+        time.sleep(10)
+    print('SCREEN-OFF LOG\n' + r[:6000])
+    print(sh('cat /sdcard/Ozer/sedarim-log.txt')[-400:])
+    shot('92-screen-off')
+
+
+if SDK < 23:
+    try:
+        screen_off()
+    except Exception as e:
+        print('SCREEN-OFF NOT CHECKED', e)
+sys.exit(1 if failed else 0)
