@@ -13,6 +13,10 @@ on:
         description: 'גרסה ציבורית: מספר גרסה בלי מספר בנייה, APK של release. יוצאת כטיוטה, והפרסום ידני'
         type: boolean
         default: false
+      trial_key:
+        description: 'בדיקה: לחתום במפתח זמני שנוצר ונמחק בריצה הזאת. בלי טיוטה'
+        type: boolean
+        default: false
       shots:
         description: 'לשמור את הצילומים גם בענף זמני'
         type: boolean
@@ -40,8 +44,32 @@ jobs:
           grep version app/build.gradle
       - name: Unit tests
         run: gradle testDebugUnitTest --no-daemon
+      # SIGNING_KEY הוא קובץ המפתח ב-base64, ו-SIGNING_PASSWORD הסיסמה שלו. שם המפתח (alias) הוא sedarim
+      - name: Signing key
+        env:
+          KEY: ${{ secrets.SIGNING_KEY }}
+          PASS: ${{ secrets.SIGNING_PASSWORD }}
+          TRIAL: ${{ inputs.trial_key }}
+        run: |
+          F="$RUNNER_TEMP/sedarim.jks"
+          if [ "$TRIAL" = true ]; then
+            PASS=$(openssl rand -hex 16); echo "::add-mask::$PASS"
+            keytool -genkeypair -keystore "$F" -alias sedarim -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Sedarim" -storepass "$PASS"
+          elif [ -n "$KEY" ]; then
+            printf %s "$KEY" | tr -d ' \r\n' | base64 -d > "$F"
+          else
+            echo "::notice::אין מפתח פרטי בסודות, החתימה במפתח המשותף"; exit 0
+          fi
+          keytool -list -keystore "$F" -storepass "$PASS" -alias sedarim > /dev/null || { echo "::error::המפתח או הסיסמה שבסודות לא מתאימים"; exit 1; }
+          echo "SEDARIM_KEYSTORE=$F" >> "$GITHUB_ENV"
+          echo "SEDARIM_KEY_PASSWORD=$PASS" >> "$GITHUB_ENV"
       - name: Build APKs
-        run: gradle assembleDebug assembleRelease --no-daemon
+        run: |
+          gradle assembleDebug assembleRelease --no-daemon
+          for f in app/build/outputs/apk/*/shmirat-sedarim.apk; do
+            "$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)/apksigner" verify --min-sdk-version 19 --print-certs -v "$f" | grep -E "Verified|SHA-256 digest"
+          done
+          rm -f "$RUNNER_TEMP/sedarim.jks"
       # הבדיקה במכשיר המדומה צריכה גרסת debug (נתונים לדוגמה), ובסופה מותקנת מעליה גרסת release
       - run: |
           mkdir -p out/release
@@ -130,7 +158,7 @@ jobs:
 
   # טיוטה פרטית בלבד, בהפעלה ידנית. אין פרסום אוטומטי.
   draft:
-    if: github.event_name == 'workflow_dispatch' && inputs.draft
+    if: github.event_name == 'workflow_dispatch' && inputs.draft && !inputs.trial_key
     needs: [emulator]
     runs-on: ubuntu-22.04
     steps:

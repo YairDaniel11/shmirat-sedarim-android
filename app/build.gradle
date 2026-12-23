@@ -27,10 +27,12 @@ android {
     // ועדכונים שמותקנים מעל הגרסה הקודמת)
     signingConfigs {
         debug {
-            storeFile file('debug.keystore')
-            storePassword 'android'
-            keyAlias 'androiddebugkey'
-            keyPassword 'android'
+            // מפתח פרטי של האפליקציה מגיע מהסודות של GitHub (ראו build.yml). בלעדיו: המפתח המשותף של אפליקציות המשפחה
+            def ks = System.getenv('SEDARIM_KEYSTORE')
+            storeFile file(ks ?: 'debug.keystore')
+            storePassword ks ? System.getenv('SEDARIM_KEY_PASSWORD') : 'android'
+            keyAlias ks ? 'sedarim' : 'androiddebugkey'
+            keyPassword ks ? System.getenv('SEDARIM_KEY_PASSWORD') : 'android'
         }
     }
 
