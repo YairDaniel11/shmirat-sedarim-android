@@ -47,7 +47,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { api: 19, arch: x86, target: default, mode: keys, profile: Nexus 4 }
+          - { api: 19, arch: x86, target: default, mode: keys, profile: 2.7in QVGA }
           - { api: 35, arch: x86_64, target: google_apis, mode: touch, profile: pixel_6 }
     steps:
       - uses: actions/checkout@v4

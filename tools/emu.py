@@ -108,8 +108,7 @@ sh('settings put global auto_time 0; settings put global auto_time_zone 0; setti
    'settings put global transition_animation_scale 0; settings put global animator_duration_scale 0')
 sh('service call alarm 3 s16 Asia/Jerusalem; setprop persist.sys.timezone Asia/Jerusalem')
 if mode == 'keys':
-    sh('wm size 240x320; wm density 120')
-    time.sleep(6)
+    print(sh('wm size; wm density'))
 sh('input keyevent 82')
 adb('uninstall', PKG)
 print(adb('install', '-r', apk))
@@ -125,7 +124,8 @@ print(sh('date'))
 start()
 shot('01-first-run')
 expect('9:00', 'פתיחה ראשונה')
-key('right', 'ok') if mode == 'keys' else tap('מתאים לי')
+# המקש הראשון רק יוצא ממצב מגע
+key('down', 'right', 'ok') if mode == 'keys' else tap('מתאים לי')
 time.sleep(1)
 shot('02-empty-today')
 expect('התחיל לפני', 'היום ריק')
@@ -168,7 +168,7 @@ else:
     tap("סדר א'")
 time.sleep(1)
 shot('23-edit')
-expect('שמירה', 'תיקון')
+expect('הגעה 9:08', 'תיקון')
 if mode == 'keys':
     key('down', 'down', 'ok'); shot('24-mid-exit'); key('back')
     key('down', 'down', 'down', 'down', 'down', 'down'); shot('25-edit-bottom')
@@ -250,14 +250,18 @@ start()
 if mode == 'touch':
     tap('היום')
 shot('53-after-reminder')
-expect('בפנים מ-16:0', 'הגעה מהתזכורת')
+expect('נרשמה הגעה, 16:0', 'הגעה מהתזכורת')
 
 # סוף הסדר, ומסך כבוי
 sh('input keyevent 26')
 clock('185950')
 time.sleep(25)
+print('מסך אחרי תזכורת:', sh('dumpsys power | grep -iE "mWakefulness=|Display Power|mScreenOn="'))
 if SDK >= 27:
     sh('input keyevent 224')
+elif 'OFF' in sh('dumpsys power | grep "Display Power"'):
+    errors.append('התזכורת לא הדליקה את המסך')
+    sh('input keyevent 26')
 shot('54-end-reminder')
 clock('201500')
 sh('input keyevent 224' if SDK >= 20 else 'input keyevent 82')
@@ -270,7 +274,7 @@ expect('16:0', 'סגירה לבד')
 
 if mode == 'keys':
     sh('wm density 160')
-    time.sleep(6)
+    time.sleep(8)
     demo()
     clock('122000')
     start()

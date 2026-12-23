@@ -13,7 +13,8 @@ import java.util.List;
 final class TodayScreen extends Screen {
     private LinearLayout col;
     private ScrollView scroll;
-    private boolean placed;
+    /** false: המיקוד עובר לסדר של עכשיו. */
+    boolean placed;
 
     TodayScreen(MainActivity a) { super(a); }
 

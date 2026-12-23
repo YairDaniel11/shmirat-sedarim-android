@@ -12,6 +12,7 @@ import android.media.AudioManager;
 import android.media.Ringtone;
 import android.media.RingtoneManager;
 import android.os.Build;
+import android.os.PowerManager;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 
@@ -170,6 +171,15 @@ final class Reminders {
         } catch (Throwable x) {
             Files.log("התראה: " + x);
         }
+        // הדלקת המסך (מאנדרואיד 8.1 החלון עצמו מבקש אותה)
+        if (Build.VERSION.SDK_INT < 27) {
+            try {
+                ((PowerManager) c.getSystemService(Context.POWER_SERVICE)).newWakeLock(PowerManager.SCREEN_BRIGHT_WAKE_LOCK
+                        | PowerManager.ACQUIRE_CAUSES_WAKEUP | PowerManager.ON_AFTER_RELEASE, "sedarim:screen").acquire(8000);
+            } catch (Throwable x) {
+                Files.log("הדלקת מסך: " + x);
+            }
+        }
         // עד אנדרואיד 9 מותר לפתוח חלון ישירות, גם כשהמסך דולק
         if (Build.VERSION.SDK_INT < 29) {
             try {
@@ -243,6 +253,7 @@ final class Reminders {
         } catch (Throwable t) {
             Files.log("רטט: " + t);
         }
+        Files.log("תזכורת: " + (normal && Prefs.sound(c) ? "צליל ורטט" : "רטט בלבד"));
         if (!normal || !Prefs.sound(c)) return;
         try {
             Ringtone r = RingtoneManager.getRingtone(c, RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION));

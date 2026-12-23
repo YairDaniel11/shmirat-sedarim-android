@@ -69,6 +69,7 @@ public final class MainActivity extends BaseActivity {
     @Override protected void onResume() {
         super.onResume();
         if (isFinishing()) return;
+        if (screenNow instanceof TodayScreen) ((TodayScreen) screenNow).placed = false;
         screenNow.refresh();
         Reminders.update(this);
         minute = Store.minute();
