@@ -264,6 +264,7 @@ sh('input keyevent 224' if SDK >= 20 else 'input keyevent 82')
 sh('input keyevent 82')
 sh(f'am force-stop {PKG}')
 start()
+time.sleep(4)
 shot('55-auto-close')
 expect('16:0', 'סגירה לבד')
 

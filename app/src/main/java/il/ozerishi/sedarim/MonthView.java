@@ -50,6 +50,7 @@ final class MonthView extends View {
         this.cb = cb;
         setFocusable(true);
         setClickable(true);
+        if (android.os.Build.VERSION.SDK_INT >= 26) setDefaultFocusHighlightEnabled(false);
         touch = new GestureDetector(c, new GestureDetector.SimpleOnGestureListener() {
             @Override public boolean onDown(MotionEvent e) { return true; }
 

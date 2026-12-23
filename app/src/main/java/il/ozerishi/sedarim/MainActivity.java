@@ -56,7 +56,8 @@ public final class MainActivity extends BaseActivity {
         side.setGravity(Gravity.CENTER_VERTICAL);
         addTitleButton(side);
         show(b == null ? TODAY : b.getInt("tab"));
-        if (b == null) welcome();
+        // אחרי שהמסך עצמו כבר מצויר
+        if (b == null) frame.post(this::welcome);
     }
 
     @Override protected void onSaveInstanceState(Bundle b) {
@@ -159,6 +160,8 @@ public final class MainActivity extends BaseActivity {
             if (first == null) first = t;
         }
         android.widget.ScrollView sv = new android.widget.ScrollView(a);
+        // המיקוד תמיד על שורה, לא על הרשימה כולה
+        sv.setFocusable(false);
         sv.addView(l);
         d[0] = Dialogs.base(ui, a, title, sv);
         d[0].show();

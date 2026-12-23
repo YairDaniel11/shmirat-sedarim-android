@@ -56,6 +56,7 @@ final class TrackerImport {
                 h.days = days(e, s.id, st, schema);
                 h.on = has(e.optJSONArray("sedarim"), s.id);
                 h.gap = q.optInt("shortExitMinutes", 10);
+                h.early = 0; // בתוסף כל דקה לפני הסוף נספרת
                 h.late = grades(d, q.optJSONArray("grades"));
                 JSONObject by = e.optJSONObject("byDay");
                 for (int w = 0; by != null && w < 7; w++) {

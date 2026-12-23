@@ -39,7 +39,7 @@ final class Data {
         boolean on = true;
         int start, end;
         int days = 0x1F; // ביט 0 = ראשון ... 6 = שבת
-        int late = 10, gap = 10, early = 0;
+        int late = 10, gap = 10, early = 5;
         /** שעות אחרות ביום מסוים בשבוע: יום -> {התחלה, סיום}. */
         final Map<Integer, int[]> byDay = new HashMap<>();
 

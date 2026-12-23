@@ -52,9 +52,9 @@ public class DataTest {
     @Test public void earlySetting() {
         Data d = data();
         d.punch("a", at(MON, 9, 0));
-        d.punch("a", at(MON, 12, 55));
-        assertEquals(5, d.eval(MON, "a", at(MON, 14, 0)).early);
-        d.change(0, r -> r.s.get("a").early = 5);
+        d.punch("a", at(MON, 12, 50));
+        assertEquals(10, d.eval(MON, "a", at(MON, 14, 0)).early);
+        d.change(0, r -> r.s.get("a").early = 10);
         assertEquals(0, d.eval(MON, "a", at(MON, 14, 0)).early);
     }
 

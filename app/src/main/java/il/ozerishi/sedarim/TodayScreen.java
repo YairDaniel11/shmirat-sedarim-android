@@ -151,7 +151,7 @@ final class TodayScreen extends Screen {
             int in = r.ev.get(r.ev.size() - 1);
             if (now.min < f.start) line = "הגעת ב-" + Calc.hm(in) + ", הסדר יתחיל ב-" + Calc.hm(f.start);
             else if (v.noOverlap) line = "הגעת ב-" + Calc.hm(in) + ", אחרי סוף הסדר";
-            else line = "בפנים מ-" + Calc.hm(in) + ", כבר " + Calc.words(v.study);
+            else line = "בפנים מ-" + Calc.hm(in) + (v.study == 0 ? "" : ", כבר " + Calc.words(v.study));
             if (v.isLate || v.outside > 0) line += "\n" + Report.flaws(d, v);
         } else if (st == Data.Status.RECORDED) {
             line = Report.times(r) + ", " + Calc.words(v.study);

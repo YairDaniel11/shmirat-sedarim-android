@@ -357,6 +357,7 @@ final class Ui {
     Dialog choose(String title, String[] items, int selected, final OnChoose cb) {
         LinearLayout list = column();
         ScrollView sv = new ScrollView(ctx);
+        sv.setFocusable(false);
         sv.addView(list);
         final Dialog d = base(title, sv);
         View first = null;

@@ -64,6 +64,7 @@ final class Wheel extends View {
         setFocusable(true);
         setFocusableInTouchMode(true);
         setClickable(true);
+        if (android.os.Build.VERSION.SDK_INT >= 26) setDefaultFocusHighlightEnabled(false);
     }
 
     int getValue() {

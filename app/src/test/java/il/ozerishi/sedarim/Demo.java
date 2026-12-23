@@ -14,7 +14,7 @@ public final class Demo {
             if (!d.runs("a", rd)) continue;
             int[] t = in[day % in.length];
             if (day == 7) t = new int[]{548, 760, 960, 1140, 1202, 1290};
-            if (day == 1) {
+            if (day % in.length == 1 && day != 7) {
                 for (int i = 0; i < 4; i++) d.edit(rd, "a").ev.add(t[i]);
                 d.edit(rd, "b").ev.add(t[4]);
                 d.edit(rd, "b").ev.add(t[5]);

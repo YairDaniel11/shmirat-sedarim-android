@@ -162,6 +162,7 @@ abstract class BaseActivity extends Activity implements Softkeys.OnKey {
     android.widget.ScrollView scroll(LinearLayout inner) {
         android.widget.ScrollView sv = new android.widget.ScrollView(this);
         sv.setFillViewport(true);
+        sv.setFocusable(false);
         sv.addView(inner);
         return sv;
     }
