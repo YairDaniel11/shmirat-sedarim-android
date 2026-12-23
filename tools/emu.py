@@ -73,6 +73,23 @@ def tap(text, long=False):
     time.sleep(0.8)
 
 
+def reveal(text):
+    w, h = (240, 320) if mode == 'keys' else (1080, 2400)
+    for _ in range(14):
+        b = find(text)
+        if b and b[3] < h * 0.86 and b[3] - b[1] > 8:
+            return
+        sh(f'input swipe {w // 2} {int(h * .7)} {w // 2} {int(h * .45)} 400')
+        time.sleep(.6)
+    errors.append(f'לא נמצא בגלילה: {text}')
+    print('NOT REVEALED', text)
+
+
+def press(text):
+    reveal(text)
+    tap(text)
+
+
 def expect(text, where=''):
     t = ' | '.join(texts())
     if text not in t:
@@ -287,6 +304,42 @@ start()
 time.sleep(4)
 shot('55-auto-close')
 expect('16:0', 'סגירה לבד')
+
+# הגדרות: סדר חדש אחרי חצות, תקופה, דרגות, ייבוא מהתוסף
+adb('push', os.path.join(os.path.dirname(__file__), 'plugin-backup.json'), '/sdcard/Download/seder-backup.json')
+demo()
+clock('122000')
+start()
+if mode == 'keys':
+    key('star')
+else:
+    tap('הגדרות')
+press('הוספת סדר')
+time.sleep(1)
+expect('6:00', 'סדר חדש')
+press('שעות')
+shot('70-time')
+tap('אישור'); tap('אישור')
+time.sleep(1)
+press('יציאה לפני הסוף'); shot('71-early'); tap('אישור')
+press('שמירה') if mode == 'touch' else key('menu')
+time.sleep(1)
+expect("סדר ד'", 'סדר נוסף')
+press('הוספת תקופה'); time.sleep(1); shot('72-period')
+tap('עד תאריך'); time.sleep(1); shot('73-date'); tap('אישור')
+tap('בתקופה הזאת'); time.sleep(1); shot('74-period-hours')
+press("סדר ב'"); tap('אישור'); tap('אישור')
+key('menu') if mode == 'keys' else press('שמירה')
+time.sleep(1)
+expect('שעות אחרות', 'תקופה')
+press('דרגות איחור'); tap('אישור'); tap('אישור'); time.sleep(1)
+expect('עד 20', 'דרגות')
+press('גיבוי עכשיו'); time.sleep(2); shot('75-backup'); expect('הגיבוי נשמר', 'גיבוי'); tap('סגירה')
+if mode == 'keys':
+    press('שחזור או ייבוא'); time.sleep(2); shot('76-import'); expect('גיבוי של התוסף', 'ייבוא')
+    tap('גיבוי של התוסף'); time.sleep(1); shot('77-import-how'); tap('להוסיף רק'); time.sleep(1)
+    expect('נוספו 3 רישומים', 'ייבוא'); shot('78-import-done'); tap('סגירה')
+press('אודות'); shot('79-about'); key('back')
 
 if mode == 'keys':
     sh('wm density 160')
