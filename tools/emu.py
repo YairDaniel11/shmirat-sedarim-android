@@ -343,6 +343,25 @@ if mode == 'keys':
     expect('נוספו 3 רישומים', 'ייבוא'); shot('78-import-done'); tap('סגירה')
 press('אודות'); shot('79-about'); key('back')
 
+# האייקון במגירת האפליקציות
+sh('input keyevent 3')
+time.sleep(2)
+if mode == 'touch':
+    sh('input swipe 540 1700 540 500 250')
+    time.sleep(3)
+    shot('80-launcher')
+else:
+    b = find('Apps')
+    if b:
+        sh(f'input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}')
+        time.sleep(3)
+    for i in range(6):
+        if any('שמירת סדרים' in t for t in texts()):
+            break
+        sh('input swipe 200 160 40 160 200')
+        time.sleep(1.5)
+    shot('80-launcher')
+
 if mode == 'keys':
     sh('wm density 160')
     time.sleep(8)

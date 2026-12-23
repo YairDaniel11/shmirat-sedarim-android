@@ -19,6 +19,7 @@
     <application
         android:label="שמירת סדרים"
         android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:allowBackup="true"
         android:supportsRtl="true"
         android:enableOnBackInvokedCallback="false"

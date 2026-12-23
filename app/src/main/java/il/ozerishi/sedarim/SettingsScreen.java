@@ -143,7 +143,8 @@ final class SettingsScreen extends Screen {
     private String version() {
         try {
             android.content.pm.PackageInfo p = a.getPackageManager().getPackageInfo(a.getPackageName(), 0);
-            return p.versionName;
+            // סימני כיוון, כדי ש-"v1.0 (9)" לא יתהפך בתוך עברית
+            return "\u202A" + p.versionName + "\u202C";
         } catch (Throwable t) {
             return "";
         }
