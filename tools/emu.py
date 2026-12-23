@@ -19,8 +19,8 @@ def adb(*a):
 
 def shot(name):
     time.sleep(1.2)
-    sh('screencap -p /sdcard/s.png')
-    adb('pull', '/sdcard/s.png', f'{out}/{name}.png')
+    sh('screencap -p /data/local/tmp/s.png')
+    adb('pull', '/data/local/tmp/s.png', f'{out}/{name}.png')
     print('shot', name)
 
 
@@ -35,8 +35,8 @@ def key(*names):
 
 def dump():
     for _ in range(4):
-        sh('uiautomator dump /sdcard/u.xml')
-        t = sh('cat /sdcard/u.xml')
+        sh('uiautomator dump /data/local/tmp/u.xml')
+        t = sh('cat /data/local/tmp/u.xml')
         i = t.find('<?xml')
         if i >= 0:
             try:
