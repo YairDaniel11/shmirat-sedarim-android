@@ -252,7 +252,9 @@ if mode == 'touch':
 shot('53-after-reminder')
 expect('נרשמה הגעה, 16:0', 'הגעה מהתזכורת')
 
-# סוף הסדר, ומסך כבוי
+# סוף הסדר, ומסך כבוי. במכשיר החדש גם במצב שקט: רטט בלי צליל
+if SDK >= 34:
+    print('ringer', sh('cmd audio set-ringer-mode SILENT; dumpsys audio | grep -i -m3 "ringer mode"'))
 sh('input keyevent 26')
 clock('185950')
 time.sleep(25)
@@ -293,6 +295,11 @@ else:
     tap('סיכום'); shot('62-dark-summary')
 
 log = adb('logcat', '-d', '-v', 'time')
+print('\n'.join(l for l in log.splitlines() if 'Sedarim' in l))
+if SDK >= 34:
+    print(sh(f'dumpsys vibrator_manager | grep {PKG} | tail -4')[:3000])
+    if 'רטט בלבד' not in log:
+        errors.append('מצב שקט: לא נרשם רטט בלבד')
 open(f'{out}/logcat.txt', 'w', encoding='utf8').write('\n'.join(l for l in log.splitlines() if 'edarim' in l or 'AndroidRuntime' in l))
 if 'FATAL EXCEPTION' in log and PKG in log[log.find('FATAL EXCEPTION'):][:4000]:
     errors.append('קריסה')
