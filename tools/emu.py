@@ -77,7 +77,7 @@ def reveal(text):
     w, h = (240, 320) if mode == 'keys' else (1080, 2400)
     for _ in range(14):
         b = find(text)
-        if b and b[3] < h * 0.86 and b[3] - b[1] > 8:
+        if b and b[3] < h * 0.905 and b[3] - b[1] > 8:
             return
         sh(f'input swipe {w // 2} {int(h * .7)} {w // 2} {int(h * .45)} 400')
         time.sleep(.6)
@@ -190,7 +190,7 @@ if mode == 'keys':
     key('right'); shot('21-month-yesterday')
     key('ok'); shot('22-day-list'); key('ok')
 else:
-    key('right')
+    key('right', 'right')  # הראשון רק יוצא ממצב מגע
     shot('21-month-yesterday')
     key('ok')
     shot('22-day-list')
@@ -284,21 +284,23 @@ expect('נרשמה הגעה, 16:0', 'הגעה מהתזכורת')
 # סוף הסדר, ומסך כבוי. במכשיר החדש גם במצב שקט: רטט בלי צליל
 if SDK >= 34:
     print('ringer', sh('cmd audio set-ringer-mode SILENT; dumpsys audio | grep -i -m3 "ringer mode"'))
-if SDK < 23:
-    sh('echo emu > /sys/power/wake_lock')  # שהמכשיר המדומה לא יירדם וינתק את החיבור
-sh('input keyevent 26')
+# במכשיר המדומה של 4.4 מסך כבוי מנתק את החיבור, ולכן שם המסך נשאר דולק
+if SDK >= 23:
+    sh('input keyevent 26')
 clock('185950')
 time.sleep(25)
-print('מסך אחרי תזכורת:', sh('dumpsys power | grep -iE "mWakefulness=|Display Power|mScreenOn="'))
-if SDK >= 27:
-    sh('input keyevent 224')
-elif 'OFF' in sh('dumpsys power | grep "Display Power"'):
-    errors.append('התזכורת לא הדליקה את המסך')
-    sh('input keyevent 26')
+if SDK >= 23:
+    awake = sh('dumpsys power | grep mWakefulness=')
+    print('מסך אחרי תזכורת:', awake)
+    if 'Awake' not in awake:
+        errors.append('התזכורת לא הדליקה את המסך')
+        sh('input keyevent 224')
+expect('עוד לא נרשמה יציאה', 'תזכורת בסוף')
 shot('54-end-reminder')
 clock('201500')
-sh('input keyevent 224' if SDK >= 20 else 'input keyevent 82')
-sh('input keyevent 82')
+if SDK >= 23:
+    sh('input keyevent 224')
+    sh('input keyevent 82')
 sh(f'am force-stop {PKG}')
 start()
 time.sleep(4)
