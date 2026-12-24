@@ -29,6 +29,9 @@ final class Prefs {
     /** נגעו פעם במסך: יש כאן מסך מגע אמיתי, גם אם יש מקשים. */
     static boolean touched(Context c) { return store(c).getBoolean("touched", false); }
 
+    /** לחצו פעם על מקש חיצים, תוכנה או מספר: יש כאן מקשים, גם אם המערכת לא מדווחת עליהם. */
+    static boolean keyed(Context c) { return store(c).getBoolean("keyed", false); }
+
     /** משתנה כשמשהו שמשפיע על המראה משתנה, כדי לבנות את המסך מחדש. */
     static String looksKey(Context c) {
         return palette(c) + "/" + mode(c) + "/" + textSize(c) + "/" + Ui.systemDark(c);

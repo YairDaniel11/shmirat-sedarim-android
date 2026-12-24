@@ -114,7 +114,7 @@ final class SettingsScreen extends Screen {
 
         // שורת המקשים קיימת רק במסך קטן, ובמגע בלי מקשים אין בה צורך
         final boolean bar = BaseActivity.bar(a);
-        if (BaseActivity.keypad(a) && (bar || BaseActivity.hardKeys())) {
+        if (BaseActivity.keypad(a) && (bar || BaseActivity.hardKeys(a))) {
             row("שורת המקשים למטה", bar ? "מוצגת" : "מוסתרת", () -> {
                 Prefs.setInt(a, "bar", bar ? Prefs.BAR_HIDE : Prefs.BAR_SHOW);
                 a.applyBar();

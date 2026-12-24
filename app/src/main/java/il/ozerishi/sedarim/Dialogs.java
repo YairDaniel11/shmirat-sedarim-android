@@ -91,7 +91,12 @@ final class Dialogs {
             row.setBackgroundDrawable(ui.ghost(16));
             final Runnable paint = new Runnable() {
                 @Override public void run() {
-                    row.setText((checked[idx] ? "☑  " : "☐  ") + items[idx]);
+                    row.setText(items[idx]);
+                    row.setContentDescription(items[idx] + (checked[idx] ? ", מסומן" : ", לא מסומן"));
+                    Check k = new Check(ui, checked[idx]);
+                    if (android.os.Build.VERSION.SDK_INT >= 17) row.setCompoundDrawablesRelative(k, null, null, null);
+                    else row.setCompoundDrawables(null, null, k, null);
+                    row.setCompoundDrawablePadding(ui.dp(12));
                     row.setTextColor(checked[idx] ? ui.primary : ui.onSurface);
                 }
             };

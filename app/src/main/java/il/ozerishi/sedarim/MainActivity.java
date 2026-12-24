@@ -124,7 +124,7 @@ public final class MainActivity extends BaseActivity {
 
     @Override boolean hasMenu() { return true; }
 
-    @Override void onTouchFound() { screenNow.refresh(); }
+    @Override void onInputFound() { screenNow.refresh(); }
 
     @Override void onSoftLeft() {
         final List<String> names = new ArrayList<>();

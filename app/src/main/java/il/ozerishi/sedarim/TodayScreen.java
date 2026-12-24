@@ -276,7 +276,7 @@ final class TodayScreen extends Screen {
             n.add("ביטול הרישום האחרון");
             r.add(this::undo);
         }
-        if (s == null || Store.get(a).on(now.rd).size() < Store.get(a).seders.size()) {
+        if (Store.get(a).on(now.rd).size() < Store.get(a).seders.size()) {
             if (!RestDays.restDay(now.rd)) {
                 n.add("סדר שלא מופיע היום");
                 r.add(this::extra);

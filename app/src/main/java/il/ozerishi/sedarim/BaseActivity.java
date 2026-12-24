@@ -56,11 +56,11 @@ abstract class BaseActivity extends Activity implements Softkeys.OnKey {
     static boolean touch(android.content.Context c) {
         if (!keypad(c)) return true;
         return c.getResources().getConfiguration().touchscreen != android.content.res.Configuration.TOUCHSCREEN_NOTOUCH
-                && (Prefs.touched(c) || !hardKeys());
+                && (Prefs.touched(c) || !hardKeys(c));
     }
 
-    static boolean hardKeys() {
-        return android.view.KeyCharacterMap.deviceHasKey(KeyEvent.KEYCODE_DPAD_CENTER);
+    static boolean hardKeys(android.content.Context c) {
+        return Prefs.keyed(c) || android.view.KeyCharacterMap.deviceHasKey(KeyEvent.KEYCODE_DPAD_CENTER);
     }
 
     /** האם שורת המקשים מוצגת למטה. */
@@ -80,22 +80,32 @@ abstract class BaseActivity extends Activity implements Softkeys.OnKey {
         if (dots != null) dots.setVisibility(touch && !bar ? View.VISIBLE : View.GONE);
     }
 
-    /** המכשיר התגלה כמכשיר מגע. */
-    void onTouchFound() { }
+    /** התגלה שיש במכשיר מגע או מקשים, והתצוגה השתנתה. */
+    void onInputFound() { }
+
+    /** רושם את מה שהתגלה, ומעדכן את המסך אחרי שהלחיצה עצמה טופלה. */
+    private void found(String key) {
+        Prefs.setBool(this, key, true);
+        if (screen == null) return;
+        final boolean was = touch, bar = bar(this) == (softkeys.getVisibility() == View.VISIBLE);
+        if (was == touch(this) && bar) return;
+        screen.postDelayed(() -> {
+            if (isFinishing()) return;
+            applyBar();
+            if (was != touch) onInputFound();
+        }, 150);
+    }
+
+    private static boolean phoneKey(int c) {
+        return (c >= KeyEvent.KEYCODE_DPAD_UP && c <= KeyEvent.KEYCODE_DPAD_CENTER) || (c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_POUND)
+                || c == KeyEvent.KEYCODE_SOFT_LEFT || c == KeyEvent.KEYCODE_SOFT_RIGHT;
+    }
 
     @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
-        boolean first = !touch && e.getAction() == android.view.MotionEvent.ACTION_UP
+        boolean first = !Prefs.touched(this) && e.getAction() == android.view.MotionEvent.ACTION_UP
                 && (e.getSource() & android.view.InputDevice.SOURCE_TOUCHSCREEN) == android.view.InputDevice.SOURCE_TOUCHSCREEN;
         boolean r = super.dispatchTouchEvent(e);
-        if (first && screen != null) {
-            Prefs.setBool(this, "touched", true);
-            // אחרי שהלחיצה עצמה טופלה
-            screen.postDelayed(() -> {
-                if (isFinishing()) return;
-                applyBar();
-                if (touch) onTouchFound();
-            }, 150);
-        }
+        if (first) found("touched");
         return r;
     }
 
@@ -168,6 +178,7 @@ abstract class BaseActivity extends Activity implements Softkeys.OnKey {
 
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
         int code = e.getKeyCode();
+        if (e.getAction() == KeyEvent.ACTION_DOWN && !Prefs.keyed(this) && phoneKey(code)) found("keyed");
         if (code == KeyEvent.KEYCODE_SOFT_LEFT || code == KeyEvent.KEYCODE_MENU) {
             if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) onSoftLeft();
             return true;
