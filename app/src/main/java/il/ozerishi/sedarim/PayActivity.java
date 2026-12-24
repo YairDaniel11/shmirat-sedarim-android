@@ -182,7 +182,17 @@ public final class PayActivity extends BaseActivity {
 
     private void onTime() { money("תוספת על הגעה בזמן", "כמה מוסיפים על כל הגעה בלי איחור.", p.onTime, v -> p.onTime = v); }
 
-    private void keep() { money("תוספת על שמירת סדרים", "סכום חודשי, למי ששמר על הסדרים.", p.keep, v -> p.keep = v); }
+    private void keepKind(boolean then) {
+        ui.choose("איך מחושבת שמירת סדרים?", new String[]{"סכום אחד לחודש", "סכום לכל סדר"}, p.keepEach ? 1 : 0, i -> {
+            p.keepEach = i == 1;
+            if (then) keepSum();
+            else paint();
+        });
+    }
+
+    private void keepSum() {
+        money("תוספת על שמירת סדרים", p.keepEach ? "כמה מוסיפים על כל סדר בלי איחור ובלי יציאה." : "כמה מוסיפים בחודש, למי ששמר על הסדרים.", p.keep, v -> p.keep = v);
+    }
 
     private void exam() { money("סכום למבחן", "את המבחנים עצמם רושמים במסך צפי התשלום.", p.exam, v -> p.exam = v); }
 
@@ -257,18 +267,20 @@ public final class PayActivity extends BaseActivity {
         }
 
         if (p.keep > 0) {
-            row("תוספת על שמירת סדרים", Pay.shekel(p.keep) + " לחודש, " + (p.keepFree == 0 ? "בלי אף חריגה" : p.keepFree == 1 ? "עד חריגה אחת" : "עד " + p.keepFree + " חריגות"), () -> {
+            row("תוספת על שמירת סדרים", Pay.shekel(p.keep) + (p.keepEach ? " לכל סדר מלא" : " לחודש, ") + (p.keepEach ? "" : p.keepFree == 0 ? "בלי אף חריגה" : p.keepFree == 1 ? "עד חריגה אחת" : "עד " + p.keepFree + " חריגות"), () -> {
                 List<String> a = new ArrayList<>();
                 List<Runnable> b = new ArrayList<>();
                 a.add("הסכום: " + Pay.shekel(p.keep));
-                b.add(this::keep);
-                a.add("חריגות מותרות: " + p.keepFree);
-                b.add(() -> number("כמה חריגות מותרות?", "חריגה: סדר עם איחור, יציאה או חיסור. מה שמאושר לא נספר.", p.keepFree, v -> p.keepFree = v));
+                b.add(this::keepSum);
+                a.add("לפי: " + (p.keepEach ? "כל סדר" : "חודש"));
+                b.add(() -> keepKind(false));
+                if (!p.keepEach) a.add("חריגות מותרות: " + p.keepFree);
+                if (!p.keepEach) b.add(() -> number("כמה חריגות מותרות?", "חריגה: סדר עם איחור, יציאה או חיסור. מה שמאושר לא נספר.", p.keepFree, v -> p.keepFree = v));
                 edit("תוספת על שמירת סדרים", a, b, () -> p.keep = 0);
             });
         } else {
             n.add("תוספת על שמירת סדרים");
-            r.add(this::keep);
+            r.add(() -> keepKind(true));
         }
 
         if (p.exam > 0) row("מבחנים", Pay.shekel(p.exam) + " למבחן", this::exam);

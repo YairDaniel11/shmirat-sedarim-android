@@ -118,6 +118,20 @@ public class PayTest {
         assertEquals(0, run(SUN + 1).total);
     }
 
+    @Test public void keepingBySeder() {
+        rec(SUN, "a", 600, 780); // איחור
+        rec(SUN + 1, "a", 540, 780); // מלא
+        rec(SUN + 2, "a", 540, 700); // יצא מוקדם
+        rec(SUN + 3, "a", 600, 780); // איחור מאושר
+        d.rec(SUN + 3, "a").ok = true;
+        d.edit(SUN + 4, "a").absent = true;
+        d.rec(SUN + 4, "a").ok = true; // חיסור מאושר: לא יורד, וגם לא סדר מלא
+        p.keep = 1000;
+        p.keepEach = true;
+        Pay.Forecast f = run(SUN + 4);
+        assertEquals(1000 * (2 + f.future), line(f, "שמירת סדרים"));
+    }
+
     @Test public void futureIsOnTimeAndMissingIsNoted() {
         rec(SUN, "a", 540, 780);
         p.onTime = 100;
@@ -189,6 +203,7 @@ public class PayTest {
         p.onTime = 3;
         p.keep = 4;
         p.keepFree = 5;
+        p.keepEach = true;
         p.exam = 6;
         k.set(p, 0);
         k.exams.add(new Pay.Exam(SUN, 10000));

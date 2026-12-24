@@ -27,8 +27,9 @@ final class Pay {
     /** absent הוא לשעה, וחיסור יורד לפי אורך הסדר. */
     boolean absentHours;
     int onTime;
-    /** תוספת חודשית על שמירת סדרים, כשיש עד keepFree חריגות. */
+    /** תוספת על שמירת סדרים: סכום לחודש, כשיש עד keepFree חריגות, או (keepEach) לכל סדר בלי חריגה. */
     int keep, keepFree;
+    boolean keepEach;
     int exam;
 
     boolean empty() {
@@ -47,6 +48,7 @@ final class Pay {
         p.onTime = onTime;
         p.keep = keep;
         p.keepFree = keepFree;
+        p.keepEach = keepEach;
         p.exam = exam;
         return p;
     }
@@ -54,7 +56,7 @@ final class Pay {
     JSONObject toJson() throws JSONException {
         return new JSONObject().put("base", base).put("late", late).put("unit", unit).put("exits", exits).put("absent", absent)
                 .put("absentFree", absentFree).put("absentHours", absentHours).put("onTime", onTime).put("keep", keep)
-                .put("keepFree", keepFree).put("exam", exam);
+                .put("keepFree", keepFree).put("keepEach", keepEach).put("exam", exam);
     }
 
     static Pay fromJson(JSONObject o) {
@@ -70,6 +72,7 @@ final class Pay {
         p.onTime = o.optInt("onTime");
         p.keep = o.optInt("keep");
         p.keepFree = o.optInt("keepFree");
+        p.keepEach = o.optBoolean("keepEach");
         p.exam = o.optInt("exam");
         return p;
     }
@@ -196,7 +199,7 @@ final class Pay {
         if (p.empty()) return null;
         Forecast f = new Forecast();
         int lateN = 0, lateMin = 0, okLate = 0, exitN = 0, exitMin = 0, abs = 0, paidAbsMin = 0, okAbs = 0;
-        int onTime = 0, flaws = 0, missing = 0, off = 0;
+        int onTime = 0, flaws = 0, full = 0, missing = 0, off = 0;
         for (long rd = sp.first; rd <= sp.last; rd++) {
             for (String id : k.seders) {
                 Calc.Def def = d.def(id, rd);
@@ -234,6 +237,7 @@ final class Pay {
                             exitMin += out;
                         }
                         if (late || out > 0) flaws++;
+                        else full++;
                         break;
                     default: break;
                 }
@@ -250,7 +254,9 @@ final class Pay {
         if (p.onTime > 0) {
             f.lines.add(new Line("הגעה בזמן", times(onTime) + (f.future > 0 ? ", ועוד " + f.future + " צפויות" : ""), p.onTime * (onTime + f.future)));
         }
-        if (p.keep > 0) {
+        if (p.keep > 0 && p.keepEach) {
+            f.lines.add(new Line("שמירת סדרים", (full == 1 ? "סדר מלא אחד" : full + " סדרים מלאים") + (f.future > 0 ? ", ועוד " + f.future + " צפויים" : ""), p.keep * (full + f.future)));
+        } else if (p.keep > 0) {
             boolean ok = flaws <= p.keepFree;
             f.lines.add(new Line("שמירת סדרים", flaws == 0 ? "בלי חריגות" : (flaws == 1 ? "חריגה אחת" : flaws + " חריגות")
                     + (p.keepFree > 0 ? ", מותר עד " + p.keepFree : ""), ok ? p.keep : 0));
