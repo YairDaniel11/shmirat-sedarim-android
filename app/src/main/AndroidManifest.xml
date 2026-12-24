@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- חיבור לעוזר האישי: רק אפליקציה שחתומה באותו מפתח. ההרשאה מוצהרת בכל האפליקציות של העוזר -->
+    <permission
+        android:name="il.ozerishi.permission.LINK"
+        android:label="חיבור לעוזר אישי"
+        android:protectionLevel="signature" />
+
     <!-- תזכורות -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -38,6 +44,8 @@
         <activity android:name=".EditActivity" android:exported="false" />
         <activity android:name=".SederActivity" android:exported="false" />
         <activity android:name=".PeriodActivity" android:exported="false" />
+        <activity android:name=".PayActivity" android:exported="false" />
+        <activity android:name=".ForecastActivity" android:exported="false" />
         <!-- חלון התזכורת: מעל מסך הנעילה, משימה נפרדת -->
         <activity
             android:name=".RemindActivity"
@@ -65,5 +73,34 @@
             android:authorities="il.ozerishi.sedarim.files"
             android:exported="false"
             android:grantUriPermissions="true" />
+
+        <!-- פתיחת מסך מהעוזר, באותה הרשאה: תיקון של סדר היום (seder, add=mid), וצפי התשלום -->
+        <activity-alias
+            android:name=".OpenSeder"
+            android:targetActivity=".EditActivity"
+            android:exported="true"
+            android:permission="il.ozerishi.permission.LINK">
+            <intent-filter>
+                <action android:name="il.ozerishi.sedarim.action.EDIT_DAY" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".OpenForecast"
+            android:targetActivity=".ForecastActivity"
+            android:exported="true"
+            android:permission="il.ozerishi.permission.LINK">
+            <intent-filter>
+                <action android:name="il.ozerishi.sedarim.action.FORECAST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- רישום הגעה ויציאה דרך העוזר האישי (docs/link.md) -->
+        <provider
+            android:name=".LinkProvider"
+            android:authorities="il.ozerishi.sedarim.link"
+            android:exported="true"
+            android:permission="il.ozerishi.permission.LINK" />
     </application>
 </manifest>

@@ -83,6 +83,8 @@ final class Data {
         final List<Integer> ev = new ArrayList<>();
         /** היציאה האחרונה נרשמה לבד בסוף הסדר. */
         boolean auto, absent;
+        /** האיחור או החיסור מאושר: נרשם, ולא מוריד. */
+        boolean ok;
         String note = "";
 
         boolean empty() {
@@ -94,6 +96,7 @@ final class Data {
             r.ev.addAll(ev);
             r.auto = auto;
             r.absent = absent;
+            r.ok = ok;
             r.note = note;
             return r;
         }
@@ -120,6 +123,7 @@ final class Data {
     boolean gregorian, cholOff = true, grades;
     int grade1 = 20, grade2 = 30;
     long trackingFrom;
+    final List<Pay.Kollel> kollels = new ArrayList<>();
     String name = "";
 
     /** התקנה חדשה: שלושה סדרים, ראשון עד חמישי. */
@@ -250,7 +254,9 @@ final class Data {
 
     Calc.Eval eval(long rd, String id, Now now) {
         Rec r = rec(rd, id);
-        return Calc.evaluate(def(id, rd), r == null ? null : r.ev, rd == now.rd ? now.min : -1);
+        Calc.Eval v = Calc.evaluate(def(id, rd), r == null ? null : r.ev, rd == now.rd ? now.min : -1);
+        v.lateOk = r != null && r.ok && v.isLate;
+        return v;
     }
 
     /** דרגת איחור 0-2, או -1. */
@@ -262,6 +268,8 @@ final class Data {
 
     static final class Sum {
         int days, recorded, full, missing, absent, lateCount, late, earlyCount, early, outCount, outside, study, noOverlap;
+        /** איחורים מאושרים, נספרים בנפרד. okAbsent הם חלק מ-absent. */
+        int okLate, okLateMin, okAbsent;
         final int[] grade = new int[3];
 
         void add(Sum o) {
@@ -278,12 +286,15 @@ final class Data {
             outside += o.outside;
             study += o.study;
             noOverlap += o.noOverlap;
+            okLate += o.okLate;
+            okLateMin += o.okLateMin;
+            okAbsent += o.okAbsent;
             for (int i = 0; i < 3; i++) grade[i] += o.grade[i];
         }
     }
 
     static boolean flawless(Calc.Eval v) {
-        return !v.isLate && v.early == 0 && v.outside == 0 && !v.noOverlap;
+        return (!v.isLate || v.lateOk) && v.early == 0 && v.outside == 0 && !v.noOverlap;
     }
 
     Sum sum(String id, long from, long to, Now now) {
@@ -291,7 +302,11 @@ final class Data {
         for (long rd = from; rd <= Math.min(to, now.rd); rd++) {
             if (def(id, rd) == null) continue;
             switch (status(rd, id, now)) {
-                case ABSENT: s.days++; s.absent++; break;
+                case ABSENT:
+                    s.days++;
+                    s.absent++;
+                    if (rec(rd, id).ok) s.okAbsent++;
+                    break;
                 case MISSING: s.days++; s.missing++; break;
                 case ACTIVE:
                 case RECORDED:
@@ -300,14 +315,17 @@ final class Data {
                     if (v.noOverlap) { s.noOverlap++; break; }
                     s.recorded++;
                     if (flawless(v)) s.full++;
-                    if (v.isLate) {
+                    if (v.lateOk) {
+                        s.okLate++;
+                        s.okLateMin += v.late;
+                    } else if (v.isLate) {
+                        s.late += v.late;
                         s.lateCount++;
                         int g = grade(v.late);
                         if (g >= 0) s.grade[g]++;
                     }
                     if (v.early > 0) s.earlyCount++;
                     if (v.outside > 0) s.outCount++;
-                    s.late += v.late;
                     s.early += v.early;
                     s.outside += v.outside;
                     s.study += v.study;
@@ -375,6 +393,7 @@ final class Data {
         Rec r = edit(now.rd, id);
         boolean in = !Calc.isOpen(r.ev);
         r.ev.add(now.min);
+        if (r.absent) r.ok = false;
         r.absent = false;
         r.auto = false;
         return in;
@@ -397,7 +416,12 @@ final class Data {
         r.ev.clear();
         r.ev.add(d.start);
         r.ev.add(d.end);
-        r.auto = r.absent = false;
+        r.auto = r.absent = r.ok = false;
+    }
+
+    Pay.Kollel kollel(String id) {
+        for (Pay.Kollel k : kollels) if (k.id.equals(id)) return k;
+        return null;
     }
 
     // ---------- שינוי כללים ----------
@@ -470,21 +494,45 @@ final class Data {
             for (Map.Entry<String, Rec> e : d.getValue().entrySet()) {
                 Rec r = e.getValue();
                 if (r.empty()) continue;
-                JSONObject q = new JSONObject();
-                if (!r.ev.isEmpty()) {
-                    JSONArray t = new JSONArray();
-                    for (int v : r.ev) t.put(v);
-                    q.put("t", t);
-                }
-                if (r.auto) q.put("auto", true);
-                if (r.absent) q.put("abs", true);
-                if (r.note.length() > 0) q.put("note", r.note);
-                m.put(e.getKey(), q);
+                m.put(e.getKey(), recJson(r));
             }
             if (m.length() > 0) ds.put(String.valueOf(d.getKey()), m);
         }
         o.put("days", ds);
+        a = new JSONArray();
+        for (Pay.Kollel k : kollels) a.put(k.toJson());
+        if (a.length() > 0) o.put("kollels", a);
         return o;
+    }
+
+    static JSONObject recJson(Rec r) throws JSONException {
+        JSONObject q = new JSONObject();
+        if (!r.ev.isEmpty()) {
+            JSONArray t = new JSONArray();
+            for (int v : r.ev) t.put(v);
+            q.put("t", t);
+        }
+        if (r.auto) q.put("auto", true);
+        if (r.absent) q.put("abs", true);
+        if (r.ok) q.put("ok", true);
+        if (r.note.length() > 0) q.put("note", r.note);
+        return q;
+    }
+
+    static Rec recFrom(JSONObject q) throws JSONException {
+        Rec r = new Rec();
+        JSONArray t = q.optJSONArray("t");
+        for (int i = 0; t != null && i < t.length(); i++) r.ev.add(t.getInt(i));
+        r.auto = q.optBoolean("auto");
+        r.absent = q.optBoolean("abs");
+        r.ok = q.optBoolean("ok");
+        r.note = q.optString("note");
+        return r;
+    }
+
+    static boolean same(Rec a, Rec b) {
+        if (!written(a) || !written(b)) return written(a) == written(b);
+        return a.ev.equals(b.ev) && a.auto == b.auto && a.absent == b.absent && a.ok == b.ok && a.note.equals(b.note);
     }
 
     private static JSONArray pair(int[] v) {
@@ -560,16 +608,11 @@ final class Data {
             JSONObject m = ds.getJSONObject(day);
             for (Iterator<String> s = m.keys(); s.hasNext(); ) {
                 String id = s.next();
-                JSONObject q = m.getJSONObject(id);
-                Rec r = new Rec();
-                JSONArray t = q.optJSONArray("t");
-                for (int i = 0; t != null && i < t.length(); i++) r.ev.add(t.getInt(i));
-                r.auto = q.optBoolean("auto");
-                r.absent = q.optBoolean("abs");
-                r.note = q.optString("note");
-                d.put(Long.parseLong(day), id, r);
+                d.put(Long.parseLong(day), id, recFrom(m.getJSONObject(id)));
             }
         }
+        a = o.optJSONArray("kollels");
+        for (int i = 0; a != null && i < a.length(); i++) d.kollels.add(Pay.Kollel.fromJson(a.getJSONObject(i)));
         d.sortRules();
         return d;
     }

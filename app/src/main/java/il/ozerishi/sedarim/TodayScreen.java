@@ -165,7 +165,7 @@ final class TodayScreen extends Screen {
             }
             if (r.auto) line += "\nהיציאה נרשמה לבד, בסוף הסדר";
         } else if (st == Data.Status.ABSENT) {
-            line = "חיסור";
+            line = r.ok ? "חיסור מאושר" : "חיסור";
         } else if (st == Data.Status.FUTURE) {
             line = now.min < f.start ? "עוד לא התחיל" : "התחיל לפני " + Calc.words(now.min - f.start);
             if (now.min == f.start) line = "מתחיל עכשיו";
@@ -271,6 +271,17 @@ final class TodayScreen extends Screen {
         if (s != null) {
             n.add("תיקון של " + s.name);
             r.add(() -> a.edit(now.rd, s.id));
+        }
+        final Data d = Store.get(a);
+        for (final Data.Seder x : d.on(now.rd)) {
+            final Data.Rec q = d.rec(now.rd, x.id);
+            if (q == null || q.absent || !d.eval(now.rd, x.id, now).isLate) continue;
+            n.add(q.ok ? "ביטול האישור לאיחור ב" + x.name : "האיחור ב" + x.name + " מאושר");
+            r.add(() -> {
+                q.ok = !q.ok;
+                Store.save(a);
+                refresh();
+            });
         }
         if (Store.last != null) {
             n.add("ביטול הרישום האחרון");

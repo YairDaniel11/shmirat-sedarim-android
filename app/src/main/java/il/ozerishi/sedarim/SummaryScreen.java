@@ -78,6 +78,7 @@ final class SummaryScreen extends Screen {
             col.addView(big, ui.margins(Ui.lp(MATCH, WRAP), 6, 0, 6, 0));
             col.addView(bars, ui.margins(Ui.lp(MATCH, WRAP), 6, 0, 6, 8));
             for (String[] x : Report.facts(d, all)) col.addView(pair(x[0], x[1], 15, false), ui.margins(Ui.lp(MATCH, WRAP), 6, 1, 6, 1));
+            forecast(d, now);
             LinearLayout b = ui.row();
             button(b, "שליחה", "send", this::send);
             button(b, "קובץ אקסל", "xlsx", this::excel);
@@ -85,6 +86,28 @@ final class SummaryScreen extends Screen {
         }
         View g = tag == null ? null : col.findViewWithTag(tag);
         (g == null ? m : g).requestFocus();
+    }
+
+    /** הצפי של החודש, אם הוגדר תשלום. אישור פותח את הפירוט. */
+    private void forecast(Data d, Data.Now now) {
+        int total = 0, n = 0;
+        for (Pay.Kollel k : d.kollels) {
+            Pay.Forecast f = Pay.forecast(d, k, span, now);
+            if (f == null) continue;
+            n++;
+            total += f.total;
+        }
+        if (n == 0) return;
+        LinearLayout c = ui.column();
+        c.setTag("pay");
+        c.setFocusable(true);
+        c.setClickable(true);
+        c.setBackgroundDrawable(ui.states(ui.surfaceContainer, ui.onSurface, 14));
+        c.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(8));
+        c.addView(pair("צפי תשלום", Pay.shekel(total), 17, true));
+        c.addView(ui.text("חישוב משוער. לפירוט", 13, ui.onSurfaceVariant, false));
+        c.setOnClickListener(v -> ForecastActivity.open(a, a.day));
+        col.addView(c, ui.margins(Ui.lp(MATCH, WRAP), 0, 8, 0, 0));
     }
 
     private void button(LinearLayout b, String s, String tag, final Runnable r) {
@@ -133,6 +156,8 @@ final class SummaryScreen extends Screen {
         r.add(() -> go(false));
         n.add("החודש הבא");
         r.add(() -> go(true));
+        n.add("צפי תשלום");
+        r.add(() -> ForecastActivity.open(a, a.day));
         n.add("שליחה כהודעה");
         r.add(this::send);
         n.add("קובץ אקסל");

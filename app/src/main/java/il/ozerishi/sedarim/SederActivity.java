@@ -254,7 +254,8 @@ public final class SederActivity extends BaseActivity {
     private void apply(Data d, long from) {
         names(d);
         d.change(from, r -> {
-            if (r.s.containsKey(id) || from > 0) r.s.put(id, h.copy());
+            if (!r.s.containsKey(id) && from == 0) return;
+            r.s.put(id, h.copy());
         });
         done();
     }
@@ -270,6 +271,7 @@ public final class SederActivity extends BaseActivity {
             d.seders.remove(d.seder(id));
             for (Data.Rule r : d.rules) r.s.remove(id);
             for (Data.Period p : d.periods) p.hours.remove(id);
+            for (Pay.Kollel k : d.kollels) k.seders.remove(id);
             done();
         }, null);
     }

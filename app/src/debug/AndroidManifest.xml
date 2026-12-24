@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- רק בגרסת הבדיקה: tools/emu.py קורא דרך LinkProbe לממשק של העוזר -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="il.ozerishi.permission.LINK" />
+    <application>
+        <receiver android:name=".LinkProbe" android:exported="true" android:permission="android.permission.DUMP" />
+    </application>
+</manifest>

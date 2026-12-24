@@ -23,8 +23,10 @@ public final class EditActivity extends BaseActivity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        rd = getIntent().getLongExtra("rd", 0);
+        // מהעוזר (OpenSeder) מגיע seder, והיום הוא היום
+        rd = getIntent().getLongExtra("rd", Store.now(this).rd);
         id = getIntent().getStringExtra("id");
+        if (id == null) id = getIntent().getStringExtra("seder");
         d = Store.get(this);
         def = id == null ? null : d.def(id, rd);
         if (def == null || d.seder(id) == null) {
@@ -38,6 +40,7 @@ public final class EditActivity extends BaseActivity {
             for (int x : b.getIntArray("ev")) r.ev.add(x);
             r.auto = b.getBoolean("auto");
             r.absent = b.getBoolean("absent");
+            r.ok = b.getBoolean("ok");
             r.note = b.getString("note");
         }
         LinearLayout all = ui.column();
@@ -51,6 +54,7 @@ public final class EditActivity extends BaseActivity {
         addTitleButton(date);
         softkeys.set("תפריט", "בחירה", "חזרה");
         paint();
+        if (b == null && "mid".equals(getIntent().getStringExtra("add")) && canMiddle()) addMiddle();
     }
 
     @Override protected void onSaveInstanceState(Bundle b) {
@@ -61,11 +65,12 @@ public final class EditActivity extends BaseActivity {
         b.putIntArray("ev", v);
         b.putBoolean("auto", r.auto);
         b.putBoolean("absent", r.absent);
+        b.putBoolean("ok", r.ok);
         b.putString("note", r.note);
     }
 
     private String sign() {
-        return r.ev + "/" + r.absent + "/" + r.note;
+        return r.ev + "/" + r.absent + "/" + r.ok + "/" + r.note;
     }
 
     private Data.Now now() { return Store.now(this); }
@@ -110,21 +115,31 @@ public final class EditActivity extends BaseActivity {
         }
         String err = r.absent ? null : error(now);
         String sum;
+        boolean late = false;
         if (err != null) sum = err;
-        else if (r.absent) sum = "חיסור";
+        else if (r.absent) sum = r.ok ? "חיסור מאושר, לא מוריד בצפי התשלום" : "חיסור";
         else if (r.ev.isEmpty()) sum = "הסדר " + Calc.range(def.start, def.end) + (future ? ", עוד לא הגיע" : ". עוד לא נרשם כלום.");
         else {
             Calc.Eval v = Calc.evaluate(def, r.ev, rd == now.rd ? now.min : -1);
+            late = v.isLate;
+            v.lateOk = r.ok && late;
             String x = Report.flaws(d, v);
             sum = "היית " + Calc.words(v.study) + (x.length() > 0 ? ", " + x : "") + (r.auto ? ". היציאה נרשמה לבד." : "");
         }
         TextView s = ui.text(sum, 14, err != null ? ui.error : ui.onSurfaceVariant, false);
         s.setPadding(ui.dp(8), 0, ui.dp(8), ui.dp(6));
         col.addView(s);
+        if (late || r.absent) {
+            String what = r.absent ? "חיסור" : "איחור";
+            line(r.ok ? "ביטול האישור של ה" + what : what + " מאושר, בלי הורדה", "ok", v -> {
+                r.ok = !r.ok;
+                paint();
+            });
+        }
         if (!r.absent && !future) {
             if (r.ev.isEmpty()) line("הוספת הגעה", "add", v -> addArrival());
             else if (!Calc.isOpen(r.ev)) line("הוספת חזרה", "add", v -> addArrival());
-            if (r.ev.size() >= 2) line("הוספת יציאה באמצע", "mid", v -> addMiddle());
+            if (canMiddle()) line("הוספת יציאה באמצע", "mid", v -> addMiddle());
             line("הייתי בכל הסדר", "full", v -> full());
         }
         line(r.absent ? "ביטול החיסור" : future ? "לא אגיע (חיסור)" : "חיסור", "abs", v -> absent());
@@ -189,14 +204,23 @@ public final class EditActivity extends BaseActivity {
         }, null, null);
     }
 
+    /** גם בסדר שעוד פתוח: יצא וחזר, ועכשיו הוא בפנים. */
+    private boolean canMiddle() {
+        return !r.absent && rd <= now().rd && (r.ev.size() >= 2 || (r.ev.size() == 1 && rd == now().rd && now().min > r.ev.get(0)));
+    }
+
+    private int endOf(int i) {
+        return i + 1 < r.ev.size() ? r.ev.get(i + 1) : now().min;
+    }
+
     private void addMiddle() {
-        final int mid = (Math.max(def.start, r.ev.get(0)) + Math.min(def.end, r.ev.get(r.ev.size() - 1))) / 2;
+        final int mid = (Math.max(def.start, r.ev.get(0)) + Math.min(def.end, endOf(r.ev.size() - (Calc.isOpen(r.ev) ? 1 : 2)))) / 2;
         Dialogs.time(ui, this, "מתי יצאת?", mid % Calc.DAY, m -> {
             final int out = Calc.place(def, m, -1);
             Dialogs.time(ui, this, "מתי חזרת?", out % Calc.DAY, n -> {
                 int in = Calc.place(def, n, -1);
-                for (int i = 0; i + 1 < r.ev.size(); i += 2) {
-                    if (r.ev.get(i) <= out && out <= in && in <= r.ev.get(i + 1)) {
+                for (int i = 0; i < r.ev.size(); i += 2) {
+                    if (r.ev.get(i) <= out && out <= in && in <= endOf(i)) {
                         r.ev.add(i + 1, out);
                         r.ev.add(i + 2, in);
                         r.auto = false;
@@ -218,20 +242,20 @@ public final class EditActivity extends BaseActivity {
         r.ev.clear();
         r.ev.add(def.start);
         if (rd < now.rd || now.min >= def.end) r.ev.add(def.end);
-        r.auto = r.absent = false;
+        r.auto = r.absent = r.ok = false;
         paint();
     }
 
     private void absent() {
         if (r.absent) {
-            r.absent = false;
+            r.absent = r.ok = false;
             paint();
             return;
         }
         ui.input("סיבה לחיסור (לא חובה)", r.note, s -> {
             r.absent = true;
             r.ev.clear();
-            r.auto = false;
+            r.auto = r.ok = false;
             r.note = s;
             paint();
         });

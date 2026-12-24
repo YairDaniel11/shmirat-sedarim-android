@@ -29,6 +29,8 @@ final class Calc {
 
     static final class Eval {
         boolean hasRecord, open, isLate, noOverlap, invalid;
+        /** האיחור סומן כמאושר (למשל הסעה של הכולל). לא חלק מהחישוב עצמו. */
+        boolean lateOk;
         int lateRaw, late, early, outside, shortExit, study;
         int firstIn = -1, lastOut = -1;
         /** קטעי הנוכחות בתוך שעות הסדר, זוגות של התחלה וסוף (יציאות קצרות מאוחדות). */

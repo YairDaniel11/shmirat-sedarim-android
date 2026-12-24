@@ -24,7 +24,7 @@ final class Report {
         if (v.noOverlap) l.add("מחוץ לשעות הסדר, לא נספר");
         if (v.isLate) {
             int g = d.grade(v.late);
-            l.add("איחור " + Calc.words(v.late) + (g < 0 ? "" : ", דרגה " + Span.LETTERS[g] + "'"));
+            l.add("איחור " + Calc.words(v.late) + (v.lateOk ? ", מאושר" : g < 0 ? "" : ", דרגה " + Span.LETTERS[g] + "'"));
         }
         if (v.outside > 0) l.add("בחוץ " + Calc.words(v.outside));
         if (v.early > 0) l.add("יצאת " + Calc.words(v.early) + " לפני הסוף");
@@ -45,7 +45,7 @@ final class Report {
         Data.Rec r = d.rec(rd, id);
         String note = r == null || r.note.length() == 0 ? "" : " (" + r.note + ")";
         switch (d.status(rd, id, now)) {
-            case ABSENT: return "חיסור" + note;
+            case ABSENT: return (r.ok ? "חיסור מאושר" : "חיסור") + note;
             case MISSING: return "לא נרשם" + note;
             case UNTRACKED: return "לא נספר" + note;
             case NONE: return "אין סדר";
@@ -59,12 +59,13 @@ final class Report {
     static List<String[]> facts(Data d, Data.Sum s) {
         List<String[]> l = new ArrayList<>();
         l.add(new String[]{"איחורים", count(s.lateCount, s.late)});
+        if (s.okLate > 0) l.add(new String[]{"איחורים מאושרים", count(s.okLate, s.okLateMin)});
         if (d.grades && s.lateCount > 0) {
             l.add(new String[]{"לפי דרגות", "א' " + s.grade[0] + ", ב' " + s.grade[1] + ", ג' " + s.grade[2]});
         }
         l.add(new String[]{"יציאה מוקדמת", count(s.earlyCount, s.early)});
         l.add(new String[]{"יציאה באמצע", count(s.outCount, s.outside)});
-        l.add(new String[]{"חיסורים", String.valueOf(s.absent)});
+        l.add(new String[]{"חיסורים", s.absent + (s.okAbsent > 0 ? ", מהם מאושרים: " + s.okAbsent : "")});
         l.add(new String[]{"לא נרשם", String.valueOf(s.missing)});
         if (s.noOverlap > 0) l.add(new String[]{"מחוץ לשעות", String.valueOf(s.noOverlap)});
         return l;
@@ -138,7 +139,7 @@ final class Report {
                     Calc.Eval v = d.eval(rd, s.id, now);
                     r.addAll(Arrays.<Object>asList(times(q).replace("\u200E", ""), flaws(d, v), Calc.dur(v.study), note));
                 } else {
-                    String t = st == Data.Status.ABSENT ? "חיסור" : st == Data.Status.MISSING ? "לא נרשם"
+                    String t = st == Data.Status.ABSENT ? (q.ok ? "חיסור מאושר" : "חיסור") : st == Data.Status.MISSING ? "לא נרשם"
                             : st == Data.Status.NONE ? (off != null ? off : "אין סדר") : "";
                     r.addAll(Arrays.<Object>asList(t, "", "", note));
                 }
@@ -166,6 +167,16 @@ final class Report {
                 r.add(i == 0 ? Calc.dur(x.study) : i == 1 ? (Object) x.recorded : i == 2 ? (Object) x.days : i == 3 ? (Object) x.lateCount
                         : i == 4 ? Calc.dur(x.late) : i == 5 ? Calc.dur(x.early) : i == 6 ? Calc.dur(x.outside) : i == 7 ? (Object) x.absent : (Object) x.missing);
             }
+            sum.add(r);
+        }
+        if (all.okLate > 0) {
+            List<Object> r = row("איחורים מאושרים");
+            for (Data.Sum x : sums) r.add(x.okLate);
+            sum.add(r);
+        }
+        if (all.okAbsent > 0) {
+            List<Object> r = row("חיסורים מאושרים");
+            for (Data.Sum x : sums) r.add(x.okAbsent);
             sum.add(r);
         }
         for (int g = 0; d.grades && g < 3; g++) {

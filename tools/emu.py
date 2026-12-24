@@ -435,6 +435,133 @@ if mode == 'keys':
     refuse('אישור', 'אחרי נגיעה')
     prefs(welcomed=True)
 
+# ---------- צפי תשלום, איחור מאושר, והחיבור לעוזר ----------
+
+def money(v):
+    """מקליד סכום בחלון ומאשר"""
+    time.sleep(1)
+    sh(f'input text {v}')
+    time.sleep(.5)
+    sh('input keyevent 66')
+    time.sleep(1)
+
+
+probes = 0
+
+
+def link(want, m, **kv):
+    """קריאה לממשק של העוזר, ובדיקה של התשובה"""
+    global probes
+    probes += 1
+    x = ''.join(f' --ei {k} {v}' if isinstance(v, int) and not isinstance(v, bool) else f' --ez {k} {str(v).lower()}' if isinstance(v, bool) else f' --es {k} "{v}"' for k, v in kv.items())
+    sh(f'am broadcast -n {PKG}/.LinkProbe --es n {probes} --es m {m}{x}')
+    a = ''
+    for _ in range(8):
+        time.sleep(1)
+        l = [y for y in adb('logcat', '-d', '-v', 'time', '-s', 'SedarimLink:I').splitlines() if f'#{probes} ' in y]
+        if l:
+            a = l[-1].split(' -> ', 1)[1]
+            break
+    good = all(w in a for w in (want if isinstance(want, list) else [want]))
+    print('ok' if good else 'LINK FAILED', m, kv, '->', a)
+    if not good:
+        errors.append(f'חיבור {m} {kv}: {a[:200]}')
+
+
+demo()
+clock('122000')
+start()
+if mode == 'keys':
+    key('star')
+else:
+    tap('הגדרות')
+press('כמה מקבלים בכולל')
+time.sleep(1); shot('100-kollel-empty'); expect('הכולל שלי', 'כולל חדש'); refuse('חיסור', 'רק מה שנוסף')
+press('הוספת מרכיב'); time.sleep(1); shot('101-parts')
+tap('סכום חודשי'); time.sleep(1); shot('102-money'); money('1500')
+expect('1,500', 'סכום חודשי')
+press('הוספת מרכיב'); tap('הורדה על איחור'); time.sleep(1); shot('103-late-how'); tap('סכום לשעה'); money('20')
+expect('לשעה', 'הורדה לפי שעות')
+press('הוספת מרכיב'); tap('הורדה על חיסור'); tap('סכום קבוע'); money('40')
+press('הוספת מרכיב'); tap('שמירת סדרים'); money('200')
+press('הוספת מרכיב'); tap('הגעה בזמן'); money('2.5')
+press('הוספת מרכיב'); tap('מבחנים'); money('100')
+shot('104-kollel-full')
+refuse('הוספת מרכיב', 'כשהכול נוסף')
+press('הורדה על חיסור'); shot('105-absent-menu'); tap('הסכום'); time.sleep(1); shot('106-money-edit'); key('back')
+key('menu') if mode == 'keys' else press('שמירה')
+time.sleep(1)
+if any('ממתי זה נכון' in t for t in texts()):
+    tap('גם על חודשים')
+    time.sleep(1)
+expect('הכולל שלי', 'הגדרות אחרי שמירה')
+if mode == 'keys':
+    key('pound', 'pound', 'pound')
+else:
+    tap('סיכום')
+time.sleep(1)
+reveal('צפי תשלום'); shot('107-summary-forecast')
+tap('צפי תשלום'); time.sleep(1); shot('108-forecast')
+expect('שמירת סדרים', 'צפי'); expect('סכום חודשי', 'צפי')
+if mode == 'keys':
+    key('ok')
+else:
+    tap('תפריט')
+time.sleep(1); shot('109-forecast-menu')
+if mode == 'touch':
+    key('back'); tap('סכום חודשי')
+    time.sleep(1)
+tap('הוספת מבחן'); money('')
+time.sleep(1); shot('110-exam'); expect('מבחן אחד', 'מבחן')
+key('back')
+
+# איחור מאושר מתוך התיקון
+clock('122000')
+demo()
+start()
+if mode == 'keys':
+    key('pound', 'right', 'right', 'ok')
+    time.sleep(1); shot('111-day')
+    key('back')
+sh(f'am start -a {PKG}.action.EDIT_DAY -p {PKG} --es seder a')
+time.sleep(2); shot('112-edit-from-assistant'); expect('הגעה 9:06', 'פתיחה מהעוזר'); expect('הוספת יציאה באמצע', 'יציאה באמצע בסדר פתוח')
+key('back')
+sh(f'am start -a {PKG}.action.EDIT_DAY -p {PKG} --es seder a --es add mid')
+time.sleep(2); shot('113-mid-from-assistant'); expect('מתי יצאת', 'יציאה וחזרה מהעוזר'); tap('אישור'); time.sleep(1); expect('מתי חזרת', 'חזרה'); tap('אישור'); time.sleep(1)
+shot('114-mid-added')
+key('back'); time.sleep(1); tap('יציאה בלי לשמור')
+
+link(['ok=true', 'api=1', 'summary=היום נרשמו 1'], 'info')
+link(['"start":"16:00"', '"id":"b"'], 'sedarim')
+link(['already=true', 'time=09:06'], 'arrive', seder='a')
+link(['ok=false', 'code=too_early'], 'arrive', seder='b')
+link(['ok=false', 'code=no_leave'], 'back', seder='a')
+link(['ok=true', 'already=false', 'time=11:00'], 'leave', seder='a', time='11:00')
+link(['ok=true', 'time=11:30'], 'back', seder='a', time='11:30')
+link(['ok=true', '"open":true', 'minutes=164'], 'study', period='today')
+sh(f'am force-stop {PKG}')
+link(['ok=true', 'what=back', 'time=11:30'], 'undo')
+link(['"leave":"11:00"'], 'today')
+link(['ok=true', 'json=[]'], 'pay')
+link(['error=unsupported'], 'xyz')
+clock('164000')
+link(['late=30', 'excused=true', 'time=16:30'], 'arrive', seder='b', late_minutes=30, excused=True)
+start()
+if mode == 'touch':
+    tap('היום')
+time.sleep(1); shot('115-approved'); expect('איחור 30 דקות, מאושר', 'איחור מאושר במסך היום')
+clock('122000')
+
+if mode == 'touch':
+    # תהליך אחר: root עובר, ו-shell בלי ההרשאה נדחה
+    u = 'content call --uri content://il.ozerishi.sedarim.link --method '
+    a = sh(u + 'info'); print('CONTENT root', a)
+    if 'ok=true' not in a:
+        errors.append('חיבור מתהליך אחר: ' + a[:200])
+    a = sh(f"su shell {u}info"); print('CONTENT shell', a)
+    if 'ok=true' in a or 'ermission' not in a:
+        errors.append('חיבור בלי הרשאה לא נדחה: ' + a[:200])
+
 if mode == 'keys':
     sh('wm density 160')
     time.sleep(8)

@@ -192,6 +192,52 @@ final class Dialogs {
         return holder[0];
     }
 
+    /** סכום בשקלים, אפשר עם נקודה. במקשים כוכבית היא נקודה. מחזיר אגורות. */
+    static Dialog money(final Ui ui, final Context ctx, String title, String hint, int value, final OnTime cb) {
+        LinearLayout inner = ui.column();
+        if (hint != null) {
+            TextView h = ui.text(hint, 14, ui.onSurfaceVariant, false);
+            h.setPadding(ui.dp(16), 0, ui.dp(16), ui.dp(4));
+            inner.addView(h);
+        }
+        final EditText e = field(ui, ctx, value == 0 ? "" : Pay.money(value).replace(",", ""));
+        e.setInputType(android.text.InputType.TYPE_CLASS_NUMBER | android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        e.setHint("סכום בש\"ח");
+        e.setSelection(e.getText().length());
+        inner.addView(e, fieldLp(ui));
+        final Dialog d = base(ui, ctx, title, inner);
+        TextView ok = ui.filled("אישור");
+        ok.setOnClickListener(v -> {
+            int x = Pay.parse(e.getText().toString());
+            if (x < 0) {
+                android.widget.Toast.makeText(ctx, "צריך לכתוב מספר", android.widget.Toast.LENGTH_SHORT).show();
+                return;
+            }
+            d.dismiss();
+            cb.onTime(x);
+        });
+        final boolean[] down = new boolean[1];
+        e.setOnKeyListener((v, code, k) -> {
+            boolean press = k.getAction() == android.view.KeyEvent.ACTION_DOWN;
+            if (code == android.view.KeyEvent.KEYCODE_STAR) {
+                if (press && e.getText().toString().indexOf('.') < 0) e.append(".");
+                return true;
+            }
+            if (code != android.view.KeyEvent.KEYCODE_DPAD_CENTER) return false;
+            if (press) down[0] = true;
+            else if (down[0]) ok.performClick();
+            return true;
+        });
+        e.setOnEditorActionListener((v, act, k) -> {
+            ok.performClick();
+            return true;
+        });
+        inner.addView(ui.bar(ok, ui.cancelButton(d, null)));
+        d.show();
+        e.requestFocus();
+        return d;
+    }
+
     /** בחירת מספר בגלגל אחד, עם הסבר מעליו. altLabel = כפתור נוסף, או null. */
     static Dialog number(final Ui ui, Context ctx, String title, String hint, int min, int max, int value, final OnTime cb) {
         LinearLayout inner = ui.column();
