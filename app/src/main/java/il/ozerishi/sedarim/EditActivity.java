@@ -260,6 +260,8 @@ public final class EditActivity extends BaseActivity {
         finish();
     }
 
+    @Override boolean hasMenu() { return true; }
+
     @Override void onSoftLeft() {
         List<String> n = new ArrayList<>();
         List<Runnable> a = new ArrayList<>();

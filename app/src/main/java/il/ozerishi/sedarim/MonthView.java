@@ -225,7 +225,7 @@ final class MonthView extends View {
             case KeyEvent.KEYCODE_DPAD_UP: move(sel - 7); return true;
             case KeyEvent.KEYCODE_DPAD_DOWN:
                 // במסך מגע עם מקשים: מהשבוע האחרון יורדים לכפתורים שמתחת ללוח
-                if (sel + 7 > span.last && focusSearch(FOCUS_DOWN) != null && focusSearch(FOCUS_DOWN) != this && !BaseActivity.keypad(getContext())) return false;
+                if (sel + 7 > span.last && focusSearch(FOCUS_DOWN) != null && focusSearch(FOCUS_DOWN) != this && BaseActivity.touch(getContext())) return false;
                 move(sel + 7);
                 return true;
             case KeyEvent.KEYCODE_DPAD_CENTER:

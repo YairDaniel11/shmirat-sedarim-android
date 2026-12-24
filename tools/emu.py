@@ -111,6 +111,25 @@ def expect(text, where=''):
         print('ok', where, text)
 
 
+def refuse(text, where=''):
+    t = ' | '.join(texts())
+    if text in t:
+        errors.append(f'{where}: לא אמור להופיע "{text}"')
+        print('UNEXPECTED', where, repr(text), 'in', t[:600])
+    else:
+        print('ok', where, 'בלי', text)
+
+
+def prefs(**kv):
+    """כותב העדפות, אחרי הפעלה ראשונה."""
+    sh(f'am force-stop {PKG}')
+    x = '<map>' + ''.join(f'<boolean name="{k}" value="{str(v).lower()}" />' if isinstance(v, bool) else f'<int name="{k}" value="{v}" />' for k, v in kv.items()) + '</map>'
+    open('/tmp/sedarim.xml', 'w').write(x)
+    adb('push', '/tmp/sedarim.xml', '/data/local/tmp/sedarim.xml')
+    sh('chmod 644 /data/local/tmp/sedarim.xml')
+    sh(f"run-as {PKG} sh -c 'cat /data/local/tmp/sedarim.xml > shared_prefs/sedarim.xml'")
+
+
 SDK = int(sh('getprop ro.build.version.sdk').strip())
 
 
@@ -194,14 +213,18 @@ start()
 shot('10-today')
 expect('3:14', 'היום')
 if mode == 'keys':
+    expect('תפריט | אישור | יציאה', 'שורת המקשים')
     key('menu'); shot('11-menu'); key('back')
     key('down', 'ok'); shot('12-confirm-early'); key('back')
     key('pound')
 else:
+    refuse('יציאה', 'בלי שורת מקשים במגע')
     tap('החודש')
 time.sleep(1)
 shot('20-month')
 expect('טבת', 'החודש')
+if mode == 'touch':
+    tap('תפריט'); shot('20-dots'); expect('חזרה להיום', '3 נקודות'); key('back')
 if mode == 'keys':
     key('right'); shot('21-month-yesterday')
     key('ok'); shot('22-day-list'); key('ok')
@@ -214,6 +237,8 @@ else:
 time.sleep(1)
 shot('23-edit')
 expect('הגעה 9:08', 'תיקון')
+if mode == 'touch':
+    tap('תפריט'); expect('מחיקת הרישום', '3 נקודות בתיקון'); key('back')
 if mode == 'keys':
     key('down', 'down', 'ok'); shot('24-mid-exit'); key('back')
     key('down', 'down', 'down', 'down', 'down', 'down'); shot('25-edit-bottom')
@@ -232,10 +257,11 @@ expect('שעות', 'סיכום')
 if mode == 'keys':
     key('down', 'down', 'down', 'down'); shot('31-summary-bottom')
     key('up', 'up', 'up', 'up', 'up'); key('right'); shot('32-summary-prev'); key('left')
-    key('menu', 'down', 'down', 'down', 'ok'); shot('33-excel'); key('ok'); time.sleep(2); shot('34-excel-saved'); key('ok')
+    key('menu', 'down', 'down', 'down', 'ok'); shot('33-which'); expect('☑  סדר', 'בחירת סדרים')
+    key('up', 'ok', 'down', 'ok'); shot('33-excel'); key('ok'); time.sleep(2); shot('34-excel-saved'); key('ok')
     key('pound')
 else:
-    tap('קובץ אקסל'); shot('33-excel'); tap('שמירה'); time.sleep(2); shot('34-excel-saved'); tap('סגירה')
+    tap('קובץ אקסל'); shot('33-which'); tap("סדר ג'"); tap('אישור'); shot('33-excel'); tap('שמירה'); time.sleep(2); shot('34-excel-saved'); tap('סגירה')
     tap('הגדרות')
 time.sleep(1)
 print(sh('ls -l /sdcard/Download /sdcard/Ozer'))
@@ -379,6 +405,35 @@ else:
         sh('input swipe 200 160 40 160 200')
         time.sleep(1.5)
     shot('80-launcher')
+
+if mode == 'keys':
+    # מסך קטן עם מגע: בלי שורה, ותפריט ב-3 נקודות (הנגיעות שלמעלה כבר סימנו שיש מגע)
+    demo()
+    clock('122000')
+    prefs(welcomed=True, touched=True)
+    start()
+    shot('81-small-touch')
+    refuse('יציאה', 'מסך מגע קטן')
+    refuse('אישור', 'מסך מגע קטן')
+    tap('תפריט'); shot('82-small-touch-menu'); expect('הגדרות', '3 נקודות במסך קטן')
+    tap('החודש'); shot('83-small-touch-month')
+    reveal('מילוי של כמה ימים')
+    tap('תפריט'); tap('הגדרות')
+    press('שורת המקשים למטה'); shot('84-bar-on'); expect('מוצגת', 'הצגת השורה')
+    # מכשיר מקשים שבו הסתירו את השורה: המקשים ממשיכים לעבוד
+    prefs(welcomed=True, bar=2)
+    start()
+    shot('85-keys-hidden')
+    refuse('יציאה', 'שורה מוסתרת')
+    key('down', 'menu'); shot('86-keys-hidden-menu'); expect('סיכום', 'מקש שמאלי כשהשורה מוסתרת'); key('back')
+    key('pound'); time.sleep(1); expect('טבת', 'סולמית כשהשורה מוסתרת')
+    # הנגיעה הראשונה במכשיר מקשים מעבירה למגע
+    prefs(welcomed=True)
+    start()
+    expect('אישור | יציאה', 'לפני נגיעה')
+    tap('היום'); time.sleep(1); shot('87-first-touch')
+    refuse('אישור', 'אחרי נגיעה')
+    prefs(welcomed=True)
 
 if mode == 'keys':
     sh('wm density 160')

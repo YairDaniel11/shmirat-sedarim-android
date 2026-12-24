@@ -23,6 +23,12 @@ final class Prefs {
     static void setInt(Context c, String key, int v) { store(c).edit().putInt(key, v).apply(); }
     static void setBool(Context c, String key, boolean v) { store(c).edit().putBoolean(key, v).apply(); }
 
+    /** שורת המקשים למטה: 0 לפי המכשיר, 1 מוצגת, 2 מוסתרת. */
+    static final int BAR_AUTO = 0, BAR_SHOW = 1, BAR_HIDE = 2;
+    static int bar(Context c) { return store(c).getInt("bar", BAR_AUTO); }
+    /** נגעו פעם במסך: יש כאן מסך מגע אמיתי, גם אם יש מקשים. */
+    static boolean touched(Context c) { return store(c).getBoolean("touched", false); }
+
     /** משתנה כשמשהו שמשפיע על המראה משתנה, כדי לבנות את המסך מחדש. */
     static String looksKey(Context c) {
         return palette(c) + "/" + mode(c) + "/" + textSize(c) + "/" + Ui.systemDark(c);

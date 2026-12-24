@@ -238,6 +238,28 @@ public class DataTest {
         Data.fromJson(d.toJson());
     }
 
+    @Test public void exportOfSomeSeders() {
+        Data d = data();
+        d.punch("a", at(MON, 9, 0));
+        d.punch("a", at(MON, 13, 0));
+        d.punch("b", at(MON, 16, 0));
+        d.punch("b", at(MON, 18, 0));
+        Data.Now now = at(MON, 20, 0);
+        Span sp = Span.of(d, MON);
+        java.util.Set<String> a = java.util.Collections.singleton("a");
+        String all = Report.message(d, sp, now), one = Report.message(d, sp, now, a);
+        assertEquals(all, Report.message(d, sp, now, null));
+        assertTrue(all, all.contains("סך הכול: 6:00"));
+        assertTrue(one, one.contains("סך הכול: 4:00"));
+        assertTrue(one, one.startsWith("שמירת סדרים, " + sp.title + ", " + d.seder("a").name + "\n"));
+        assertFalse(one, one.contains(d.seder("b").name));
+        // שלוש עמודות תאריך וארבע לכל סדר; בסיכום: תווית, הסדר, וסך הכול
+        assertEquals(3 + 4, Report.sheets(d, sp, now, a).get(0).get(1).size());
+        assertEquals(3 + 4 * 3, Report.sheets(d, sp, now).get(0).get(1).size());
+        assertEquals("4:00", Report.sheets(d, sp, now, a).get(1).get(2).get(2));
+        assertEquals(2, Report.used(d, sp, new java.util.HashSet<>(Arrays.asList("a", "c"))).size());
+    }
+
     @Test public void xlsx() throws Exception {
         Data d = Data.fresh(MON);
         d.name = "א & ב";

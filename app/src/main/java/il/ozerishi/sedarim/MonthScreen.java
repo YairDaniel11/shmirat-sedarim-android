@@ -46,10 +46,10 @@ final class MonthScreen extends Screen implements MonthView.Listener {
         a.setTitles(span.title, Calc.dur(all.study) + " שעות");
         detail.removeAllViews();
         if (marking) {
-            TextView t = ui.text(cal.marked.isEmpty() ? "אישור מסמן יום, ותפריט ממלא" : cal.marked.size() == 1 ? "יום אחד מסומן" : cal.marked.size() + " ימים מסומנים", 15, ui.primary, true);
+            TextView t = ui.text(cal.marked.isEmpty() ? a.touch ? "נגיעה מסמנת יום" : "אישור מסמן יום, ותפריט ממלא" : cal.marked.size() == 1 ? "יום אחד מסומן" : cal.marked.size() + " ימים מסומנים", 15, ui.primary, true);
             t.setPadding(ui.dp(8), ui.dp(6), ui.dp(8), ui.dp(6));
             detail.addView(t);
-            if (!a.keys) {
+            if (a.touch) {
                 TextView ok = ui.filled("מילוי"), no = ui.tonal("ביטול");
                 ok.setOnClickListener(v -> fill());
                 no.setOnClickListener(v -> stop());
@@ -70,13 +70,13 @@ final class MonthScreen extends Screen implements MonthView.Listener {
                     k == MonthView.FLAW || k == MonthView.ABSENT ? MonthView.color(ui, k) : ui.onSurface, false);
             c.addView(t);
         }
-        if (!a.keys) {
+        if (a.touch) {
             c.setClickable(true);
             c.setFocusable(true);
             c.setOnClickListener(v -> onPick(a.day));
         }
         detail.addView(c, ui.margins(Ui.lp(MATCH, WRAP), 0, 5, 0, 6));
-        if (!a.keys) {
+        if (a.touch) {
             LinearLayout r = ui.row();
             r.setGravity(Gravity.CENTER);
             chip(r, "החודש הקודם", () -> onMove(span.first - 1));

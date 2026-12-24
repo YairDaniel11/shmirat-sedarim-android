@@ -16,7 +16,7 @@ import android.widget.TextView;
 import java.util.ArrayList;
 import java.util.List;
 
-/** המסך הראשי: היום, החודש, סיכום והגדרות. במקשים: תפריט, ו-✱/# עוברים ביניהם. במגע: שורת ניווט למטה. */
+/** המסך הראשי: היום, החודש, סיכום והגדרות. במקשים: תפריט, ו-✱/# עוברים ביניהם. במגע: 3 נקודות, ובמסך גדול גם שורת ניווט למטה. */
 public final class MainActivity extends BaseActivity {
     static final String[] TABS = {"היום", "החודש", "סיכום", "הגדרות"};
     static final int TODAY = 0, MONTH = 1, SUMMARY = 2, SETTINGS = 3;
@@ -122,13 +122,19 @@ public final class MainActivity extends BaseActivity {
         }
     }
 
+    @Override boolean hasMenu() { return true; }
+
+    @Override void onTouchFound() { screenNow.refresh(); }
+
     @Override void onSoftLeft() {
         final List<String> names = new ArrayList<>();
         final List<Runnable> acts = new ArrayList<>();
         screenNow.menu(names, acts);
+        final boolean own = !names.isEmpty();
         for (int i = 0; i < TABS.length; i++) {
             final int k = i;
-            if (i == tab) continue;
+            // כשיש שורת ניווט המסכים כבר מוצגים בה
+            if (i == tab || (nav != null && own)) continue;
             names.add(TABS[i]);
             acts.add(() -> show(k));
         }

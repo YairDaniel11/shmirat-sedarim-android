@@ -74,11 +74,38 @@ final class Report {
         return n == 0 ? "0" : (n == 1 ? "פעם אחת" : n + " פעמים") + ", " + Calc.dur(min);
     }
 
-    static String message(Data d, Span sp, Data.Now now) {
-        StringBuilder b = new StringBuilder("שמירת סדרים, " + sp.title + "\n");
+    /** שמות הסדרים שנבחרו, או "" כשנבחרו כולם. only = מזהים, או null לכל הסדרים. */
+    static String names(Data d, java.util.Set<String> only) {
+        List<String> l = new ArrayList<>();
+        if (only != null) for (Data.Seder s : d.seders) if (only.contains(s.id)) l.add(s.name);
+        return join(l, ", ");
+    }
+
+    private static String title(Data d, Span sp, java.util.Set<String> only) {
+        String n = names(d, only);
+        return sp.title + (n.length() == 0 ? "" : ", " + n);
+    }
+
+    /** הסדרים שהיו בחודש הזה, מתוך מה שנבחר. */
+    static List<Data.Seder> used(Data d, Span sp, java.util.Set<String> only) {
+        List<Data.Seder> l = new ArrayList<>();
+        for (Data.Seder s : d.seders) {
+            if (only != null && !only.contains(s.id)) continue;
+            boolean any = false;
+            for (long rd = sp.first; rd <= sp.last && !any; rd++) any = d.on(rd).contains(s);
+            if (any) l.add(s);
+        }
+        return l;
+    }
+
+    static String message(Data d, Span sp, Data.Now now) { return message(d, sp, now, null); }
+
+    static String message(Data d, Span sp, Data.Now now, java.util.Set<String> only) {
+        StringBuilder b = new StringBuilder("שמירת סדרים, " + title(d, sp, only) + "\n");
         if (d.name.length() > 0) b.append(d.name).append('\n');
         Data.Sum all = new Data.Sum();
         for (Data.Seder s : d.seders) {
+            if (only != null && !only.contains(s.id)) continue;
             Data.Sum x = d.sum(s.id, sp.first, sp.last, now);
             if (x.days == 0) continue;
             all.add(x);
@@ -90,16 +117,13 @@ final class Report {
         return b.toString();
     }
 
-    static List<List<List<Object>>> sheets(Data d, Span sp, Data.Now now) {
-        List<Data.Seder> used = new ArrayList<>();
-        for (Data.Seder s : d.seders) {
-            boolean any = false;
-            for (long rd = sp.first; rd <= sp.last && !any; rd++) any = d.on(rd).contains(s);
-            if (any) used.add(s);
-        }
+    static List<List<List<Object>>> sheets(Data d, Span sp, Data.Now now) { return sheets(d, sp, now, null); }
+
+    static List<List<List<Object>>> sheets(Data d, Span sp, Data.Now now, java.util.Set<String> only) {
+        List<Data.Seder> used = used(d, sp, only);
         List<List<Object>> month = new ArrayList<>();
         if (d.name.length() > 0) month.add(row(d.name));
-        month.add(row("שמירת סדרים, " + sp.title));
+        month.add(row("שמירת סדרים, " + title(d, sp, only)));
         List<Object> head = row("תאריך עברי", "תאריך", "יום");
         for (Data.Seder s : used) head.addAll(Arrays.<Object>asList(s.name, "פירוט", "שעות לימוד", "הערה"));
         month.add(head);
@@ -122,7 +146,7 @@ final class Report {
             month.add(r);
         }
         List<List<Object>> sum = new ArrayList<>();
-        sum.add(row("סיכום, " + sp.title));
+        sum.add(row("סיכום, " + title(d, sp, only)));
         List<Object> h = row("");
         List<Data.Sum> sums = new ArrayList<>();
         Data.Sum all = new Data.Sum();

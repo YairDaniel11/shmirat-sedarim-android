@@ -9,7 +9,7 @@ android {
         minSdk 19
         targetSdk 36
         versionCode 1
-        versionName "v1.0"
+        versionName "v1.1"
     }
 
     // בדיקות יחידה ב-JVM (app/src/test): מחלקות android.* הן סטאבים שמחזירים ערכי ברירת מחדל

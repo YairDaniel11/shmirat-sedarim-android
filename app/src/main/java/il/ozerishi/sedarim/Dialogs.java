@@ -106,6 +106,7 @@ final class Dialogs {
             if (first == null) first = row;
         }
         TextView ok = ui.filled("אישור");
+        ok.setTag("ok");
         ok.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 holder[0].dismiss();

@@ -7,7 +7,10 @@ import android.widget.TextView;
 
 import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /** סיכום החודש: שעות, פס לכל סדר, איחורים וחיסורים, שליחה כהודעה וקובץ אקסל. */
 final class SummaryScreen extends Screen {
@@ -136,24 +139,68 @@ final class SummaryScreen extends Screen {
         r.add(this::excel);
     }
 
-    private void send() {
-        final String s = Report.message(Store.get(a), span, Store.now(a));
-        String m = Out.text(a, s);
-        if (m != null) ui.message("הסיכום הועתק", m);
+    interface OnSeders {
+        /** null = כל הסדרים. */
+        void on(Set<String> only);
     }
 
-    private void excel() {
-        ui.choose("קובץ אקסל, " + span.title, new String[]{"שמירה בתיקיית ההורדות", "שליחה"}, 0, i -> {
-            if (i == 0) a.withStorage(() -> file(true));
-            else file(false);
+    /** אילו סדרים ייכנסו, למי שלומד בכמה כוללים. הבחירה נזכרת לפעם הבאה. */
+    private void which(final OnSeders cb) {
+        final List<Data.Seder> l = Report.used(Store.get(a), span, null);
+        if (l.size() < 2) {
+            cb.on(null);
+            return;
+        }
+        final Set<String> off = new HashSet<>(Arrays.asList(Prefs.store(a).getString("export_off", "").split(",")));
+        final String[] names = new String[l.size()];
+        final boolean[] on = new boolean[l.size()];
+        boolean any = false;
+        for (int i = 0; i < names.length; i++) {
+            names[i] = l.get(i).name;
+            on[i] = !off.contains(l.get(i).id);
+            any |= on[i];
+        }
+        if (!any) Arrays.fill(on, true);
+        android.app.Dialog w = Dialogs.multi(ui, a, "אילו סדרים לכלול?", names, on, () -> {
+            Set<String> in = new HashSet<>();
+            for (int i = 0; i < on.length; i++) {
+                if (on[i]) in.add(l.get(i).id);
+                else off.add(l.get(i).id);
+                if (on[i]) off.remove(l.get(i).id);
+            }
+            if (in.isEmpty()) {
+                ui.message("לא נבחר סדר", "צריך לסמן לפחות סדר אחד.");
+                return;
+            }
+            off.remove("");
+            Prefs.store(a).edit().putString("export_off", android.text.TextUtils.join(",", off)).apply();
+            cb.on(in.size() == on.length ? null : in);
+        });
+        // מי שלא משנה את הבחירה ממשיך בלחיצה אחת
+        View ok = w.getWindow().getDecorView().findViewWithTag("ok");
+        if (ok != null) ok.requestFocus();
+    }
+
+    private void send() {
+        which(only -> {
+            String m = Out.text(a, Report.message(Store.get(a), span, Store.now(a), only));
+            if (m != null) ui.message("הסיכום הועתק", m);
         });
     }
 
-    private void file(boolean save) {
+    private void excel() {
+        which(only -> ui.choose("קובץ אקסל, " + span.title, new String[]{"שמירה בתיקיית ההורדות", "שליחה"}, 0, i -> {
+            if (i == 0) a.withStorage(() -> file(true, only));
+            else file(false, only);
+        }));
+    }
+
+    private void file(boolean save, Set<String> only) {
         try {
             ByteArrayOutputStream o = new ByteArrayOutputStream();
-            Xlsx.write(o, new String[]{"פירוט", "סיכום"}, Report.sheets(Store.get(a), span, Store.now(a)));
-            String name = "סדרים " + span.title.replace("\"", "").replace("'", "") + ".xlsx";
+            Xlsx.write(o, new String[]{"פירוט", "סיכום"}, Report.sheets(Store.get(a), span, Store.now(a), only));
+            String n = Report.names(Store.get(a), only);
+            String name = "סדרים " + (span.title + (n.length() == 0 ? "" : ", " + n)).replaceAll("[\"'/\\\\:*?<>|]", "") + ".xlsx";
             if (save) ui.message("הקובץ נשמר", Out.save(a, name, Out.XLSX, o.toByteArray()));
             else Out.share(a, "sedarim.xlsx", Out.XLSX, o.toByteArray());
         } catch (Throwable t) {

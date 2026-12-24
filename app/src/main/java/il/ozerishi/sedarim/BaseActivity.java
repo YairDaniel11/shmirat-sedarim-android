@@ -25,8 +25,11 @@ abstract class BaseActivity extends Activity implements Softkeys.OnKey {
     LinearLayout screen;
 
     private String looks;
-    /** false במסך מגע גדול, שבו יש שורת ניווט וכפתורים על המסך במקום סרגל מקשים. */
+    /** מסך קטן או בלי מגע: פריסה צפופה, בלי שורת ניווט. */
     boolean keys;
+    /** מפעילים במגע: כפתורים על המסך, ותפריט ב-3 נקודות למעלה משמאל. */
+    boolean touch;
+    private View dots;
 
     @Override protected void onCreate(Bundle b) {
         Ui.applyTheme(this);
@@ -36,6 +39,7 @@ abstract class BaseActivity extends Activity implements Softkeys.OnKey {
         ui = new Ui(this);
         ui.styleWindow(this);
         keys = keypad(this);
+        touch = touch(this);
     }
 
     /** מכשיר מקשים: בלי מסך מגע, או מסך קטן. */
@@ -45,9 +49,60 @@ abstract class BaseActivity extends Activity implements Softkeys.OnKey {
                 || Math.min(g.screenWidthDp, g.screenHeightDp) < 320 || Math.max(g.screenWidthDp, g.screenHeightDp) < 460;
     }
 
+    /**
+     * יש מכשירי מקשים שמדווחים על מסך מגע שאין בהם, ויש מכשירים עם שניהם. לכן במסך קטן עם מקשים
+     * מתחילים כמכשיר מקשים, והנגיעה הראשונה במסך מעבירה למגע.
+     */
+    static boolean touch(android.content.Context c) {
+        if (!keypad(c)) return true;
+        return c.getResources().getConfiguration().touchscreen != android.content.res.Configuration.TOUCHSCREEN_NOTOUCH
+                && (Prefs.touched(c) || !hardKeys());
+    }
+
+    static boolean hardKeys() {
+        return android.view.KeyCharacterMap.deviceHasKey(KeyEvent.KEYCODE_DPAD_CENTER);
+    }
+
+    /** האם שורת המקשים מוצגת למטה. */
+    static boolean bar(android.content.Context c) {
+        int p = Prefs.bar(c);
+        return keypad(c) && (p == Prefs.BAR_SHOW || (p == Prefs.BAR_AUTO && !touch(c)));
+    }
+
+    /** מסך שיש לו תפריט (מקש שמאלי, או 3 נקודות במגע). */
+    boolean hasMenu() { return false; }
+
+    /** מציג או מסתיר את שורת המקשים ואת 3 הנקודות. */
+    void applyBar() {
+        touch = touch(this);
+        boolean bar = bar(this);
+        if (softkeys != null) softkeys.setVisibility(bar ? View.VISIBLE : View.GONE);
+        if (dots != null) dots.setVisibility(touch && !bar ? View.VISIBLE : View.GONE);
+    }
+
+    /** המכשיר התגלה כמכשיר מגע. */
+    void onTouchFound() { }
+
+    @Override public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        boolean first = !touch && e.getAction() == android.view.MotionEvent.ACTION_UP
+                && (e.getSource() & android.view.InputDevice.SOURCE_TOUCHSCREEN) == android.view.InputDevice.SOURCE_TOUCHSCREEN;
+        boolean r = super.dispatchTouchEvent(e);
+        if (first && screen != null) {
+            Prefs.setBool(this, "touched", true);
+            // אחרי שהלחיצה עצמה טופלה
+            screen.postDelayed(() -> {
+                if (isFinishing()) return;
+                applyBar();
+                if (touch) onTouchFound();
+            }, 150);
+        }
+        return r;
+    }
+
     @Override protected void onResume() {
         super.onResume();
         if (!looks.equals(Prefs.looksKey(this))) recreate();
+        else applyBar();
     }
 
     /** בונה את המסך: כותרת (אם title לא null), תוכן שממלא את המקום, וסרגל המקשים. */
@@ -64,20 +119,27 @@ abstract class BaseActivity extends Activity implements Softkeys.OnKey {
             titleBar.setBackgroundColor(ui.surfaceContainer);
             titleBar.setGravity(android.view.Gravity.CENTER_VERTICAL);
             titleBar.addView(titleView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            dots = null;
+            if (hasMenu()) {
+                dots = new Dots(this, ui);
+                dots.setOnClickListener(v -> onSoftLeft());
+                titleBar.addView(dots, Ui.lp(ui.dp(48), ui.dp(keys ? 40 : 48)));
+            }
             screen.addView(titleBar, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
         screen.addView(content, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
         softkeys = new Softkeys(this, ui, this);
-        if (keys) screen.addView(softkeys, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        screen.addView(softkeys, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        applyBar();
         setContentView(screen);
     }
 
-    /** כפתור בצד שמאל של שורת הכותרת (השורה RTL, ולכן הוא נוסף בסוף). */
+    /** תוספת בצד שמאל של שורת הכותרת (השורה RTL, ולכן היא נוספת בסוף). 3 הנקודות נשארות השמאליות ביותר. */
     void addTitleButton(View b) {
         if (titleBar == null) return;
         LinearLayout.LayoutParams lp = Ui.lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.setMargins(ui.dp(6), ui.dp(4), ui.dp(6), ui.dp(4));
-        titleBar.addView(b, lp);
+        titleBar.addView(b, dots == null ? -1 : titleBar.indexOfChild(dots), lp);
     }
 
     void setTitleText(String t) {

@@ -81,9 +81,9 @@ final class TodayScreen extends Screen {
         LinearLayout r = ui.card(ui.primaryContainer);
         r.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
         TextView t = ui.text((l.in ? "נרשמה הגעה, " : "נרשמה יציאה, ") + Calc.hm(l.min), 15, ui.onPrimaryContainer, true);
-        TextView b = ui.text(a.keys ? "0 לביטול" : "ביטול", 15, ui.onPrimaryContainer, true);
+        TextView b = ui.text(!a.touch ? "0 לביטול" : "ביטול", 15, ui.onPrimaryContainer, true);
         b.setPadding(ui.dp(10), ui.dp(6), ui.dp(6), ui.dp(6));
-        if (!a.keys) b.setPaintFlags(b.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
+        if (a.touch) b.setPaintFlags(b.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
         b.setClickable(true);
         b.setFocusable(false);
         b.setOnClickListener(v -> undo());
@@ -179,7 +179,7 @@ final class TodayScreen extends Screen {
         if (nl >= 0) c.addView(ui.text(line.substring(nl + 1), 14, color != fg ? color : ui.onSurfaceVariant, false));
 
         String act = action(d, s.id, now);
-        if (act != null && (cur || !a.keys)) {
+        if (act != null && (cur || a.touch)) {
             TextView b = cur ? ui.filled(act) : ui.tonal(act);
             b.setFocusable(false);
             b.setOnClickListener(x -> punch(s.id));

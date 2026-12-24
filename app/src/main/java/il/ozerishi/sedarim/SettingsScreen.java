@@ -112,6 +112,17 @@ final class SettingsScreen extends Screen {
         row("רקע", Prefs.MODE_NAMES[Prefs.mode(a)], () -> ui.choose("רקע", Prefs.MODE_NAMES, Prefs.mode(a), i -> looks("mode", i)));
         row("גודל הכתב", Prefs.SIZE_NAMES[Prefs.textSize(a)], () -> ui.choose("גודל הכתב", Prefs.SIZE_NAMES, Prefs.textSize(a), i -> looks("size", i)));
 
+        // שורת המקשים קיימת רק במסך קטן, ובמגע בלי מקשים אין בה צורך
+        final boolean bar = BaseActivity.bar(a);
+        if (BaseActivity.keypad(a) && (bar || BaseActivity.hardKeys())) {
+            row("שורת המקשים למטה", bar ? "מוצגת" : "מוסתרת", () -> {
+                Prefs.setInt(a, "bar", bar ? Prefs.BAR_HIDE : Prefs.BAR_SHOW);
+                a.applyBar();
+                refresh();
+                if (bar) a.toast("השורה הוסתרה. המקשים ממשיכים לעבוד: השמאלי לתפריט, הימני לחזרה.");
+            });
+        }
+
         section("גיבוי");
         row("גיבוי לבד", Prefs.autoBackup(a) ? "פועל, אחרי כל שינוי" : "כבוי", () -> {
             Prefs.setBool(a, "auto_backup", !Prefs.autoBackup(a));
@@ -325,7 +336,9 @@ final class SettingsScreen extends Screen {
                 + "שבת וחג\n"
                 + "אין בהם תזכורות, והם לא נחשבים חסרים. בערב שבת ובערב חג אין סדר שמתחיל אחרי 15:30.\n\n"
                 + "מעבר בין המסכים\n"
-                + "כוכבית וסולמית, או תפריט.", true);
+                + "במקשים: כוכבית וסולמית, או התפריט במקש השמאלי. במגע: 3 הנקודות למעלה.\n\n"
+                + "שורת המקשים\n"
+                + "במכשיר מקשים אפשר להסתיר את השורה שלמטה, בהגדרות, תחת מראה. המקשים ממשיכים לעבוד.", true);
     }
 
     private void about() {
