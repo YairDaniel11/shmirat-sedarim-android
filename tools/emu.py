@@ -501,22 +501,26 @@ if any('ממתי זה נכון' in t for t in texts()):
     time.sleep(1)
 expect('הכולל שלי', 'הגדרות אחרי שמירה')
 if mode == 'keys':
-    key('pound', 'pound', 'pound')
+    # מכשיר מקשים שלא נגעו בו: הכול במקשים
+    prefs(welcomed=True, keyed=True)
+    start()
+    key('pound', 'pound', 'up', 'up', 'up', 'down')
+    time.sleep(1); shot('107-summary-forecast')
+    key('ok')
+    time.sleep(1); shot('108-forecast'); expect('סכום חודשי', 'צפי'); expect('תפריט | בחירה | חזרה', 'שורת המקשים בצפי')
+    key('down', 'down', 'down', 'down', 'down'); shot('108-forecast-bottom'); expect('1,560.84', 'סוף הצפי במקשים')
+    key('ok'); time.sleep(1); shot('109-forecast-menu'); expect('הוספת מבחן', 'תפריט הצפי')
+    key('ok'); time.sleep(1); key('ok')
 else:
     tap('סיכום')
-time.sleep(1)
-reveal('צפי תשלום'); shot('107-summary-forecast')
-tap('צפי תשלום'); time.sleep(1); shot('108-forecast')
-expect('שמירת סדרים', 'צפי'); expect('סכום חודשי', 'צפי')
-if mode == 'keys':
-    key('ok')
-else:
-    tap('תפריט')
-time.sleep(1); shot('109-forecast-menu')
-if mode == 'touch':
+    time.sleep(1)
+    reveal('צפי תשלום'); shot('107-summary-forecast')
+    tap('צפי תשלום'); time.sleep(1); shot('108-forecast')
+    expect('שמירת סדרים', 'צפי'); expect('סכום חודשי', 'צפי')
+    tap('תפריט'); time.sleep(1); shot('109-forecast-menu')
     key('back'); tap('סכום חודשי')
     time.sleep(1)
-tap('הוספת מבחן'); money('')
+    tap('הוספת מבחן'); money('')
 time.sleep(1); shot('110-exam'); expect('מבחן אחד', 'מבחן')
 key('back')
 
