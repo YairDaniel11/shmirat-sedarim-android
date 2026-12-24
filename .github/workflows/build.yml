@@ -21,12 +21,17 @@ on:
         description: 'לשמור את הצילומים גם בענף זמני'
         type: boolean
         default: false
+      publish:
+        description: 'פרסום, רק אחרי אישור מפורש של בעל המאגר: שם הגרסה, למשל v1.1. מפרסם את הטיוטה הציבורית שלה שכבר עברה את הבדיקות, בלי לבנות מחדש'
+        type: string
+        default: ''
 
 permissions:
   contents: write
 
 jobs:
   build:
+    if: ${{ !inputs.publish }}
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
@@ -149,3 +154,35 @@ jobs:
           gh release create "draft-${{ github.run_number }}" shmirat-sedarim.apk --repo "${{ github.repository }}" --draft \
             --target "${{ github.sha }}" --title "שמירת סדרים, טיוטה ${{ github.run_number }}" \
             --notes "טיוטה פרטית לבדיקה."
+
+  # פרסום: רק בהפעלה ידנית שבה נכתב שם הגרסה, ורק אחרי אישור מפורש של בעל המאגר. לא רץ בשום push.
+  # מתפרסמת הטיוטה עצמה, כלומר אותו APK שעבר את הבדיקות, בתג על הקומיט שלו.
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Publish the tested draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ inputs.publish }}
+          R: repos/${{ github.repository }}
+        run: |
+          set -euo pipefail
+          stop() { echo "::error::$1"; exit 1; }
+          [[ "$V" =~ ^v[0-9]+(\.[0-9]+)+$ ]] || stop "שם הגרסה צריך להיות כמו v1.1"
+          gh api "$R/releases?per_page=100" > all.json
+          [ "$(jq --arg v "$V" '[.[] | select(.tag_name == $v and (.draft | not))] | length' all.json)" = 0 ] || stop "$V כבר פורסמה"
+          [ "$(gh api "$R/git/matching-refs/tags/$V" --jq "[.[] | select(.ref == \"refs/tags/$V\")] | length")" = 0 ] || stop "התג $V כבר קיים"
+          jq --arg v "$V" '[.[] | select(.tag_name == $v and .draft)]' all.json > drafts.json
+          [ "$(jq length drafts.json)" = 1 ] || stop "צריכה להיות בדיוק טיוטה אחת של $V"
+          [ "$(jq -r '.[0].assets | map(.name) | join(",")' drafts.json)" = shmirat-sedarim.apk ] || stop "בטיוטה צריך להיות רק shmirat-sedarim.apk"
+          [ "$(jq -r '.[0].body | length' drafts.json)" -gt 100 ] || stop "לטיוטה אין תיאור"
+          SHA=$(jq -r '.[0].target_commitish' drafts.json)
+          [ "$(gh api "$R/actions/workflows/build.yml/runs?head_sha=$SHA&event=workflow_dispatch&status=success" --jq .total_count)" -gt 0 ] || stop "אין בנייה מוצלחת של הקומיט $SHA"
+          gh api -X PATCH "$R/releases/$(jq -r '.[0].id' drafts.json)" -F draft=false -f make_latest=true --jq '"\(.html_url) \(.tag_name) \(.target_commitish)"'
+          curl -fsSL --retry 5 --retry-all-errors -o public.apk "https://github.com/${{ github.repository }}/releases/download/$V/shmirat-sedarim.apk"
+          [ "sha256:$(sha256sum public.apk | cut -d' ' -f1)" = "$(jq -r '.[0].assets[0].digest' drafts.json)" ] || stop "הקובץ שיורד שונה מהקובץ שנבדק"
+          [ "$(gh api "$R/releases/latest" --jq .tag_name)" = "$V" ] || stop "$V פורסמה, אבל לא מסומנת כאחרונה"
