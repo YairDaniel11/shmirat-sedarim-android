@@ -615,6 +615,8 @@ if release:
     urllib.request.urlretrieve('https://github.com/YairDaniel11/shmirat-sedarim-android/releases/download/v1.0/shmirat-sedarim.apk', '/tmp/public.apk')
     adb('uninstall', PKG)
     print('PUBLIC', adb('install', '/tmp/public.apk'))
+    if SDK >= 33:
+        sh(f'pm grant {PKG} android.permission.POST_NOTIFICATIONS')
     clock('122000')
     start()
     key('down', 'right', 'ok') if mode == 'keys' else tap('מתאים לי')
