@@ -59,6 +59,7 @@ public final class ForecastActivity extends BaseActivity {
         m.setGravity(Gravity.CENTER);
         col.addView(m, ui.margins(Ui.lp(MATCH, WRAP), 0, 0, 0, 6));
         int total = 0, n = 0;
+        View first = null;
         for (final Pay.Kollel k : d.kollels) {
             Pay.Forecast x = Pay.forecast(d, k, sp, now);
             if (x == null) continue;
@@ -66,6 +67,7 @@ public final class ForecastActivity extends BaseActivity {
             total += x.total;
             LinearLayout c = ui.column();
             c.setTag(k.id);
+            if (first == null) first = c;
             c.setFocusable(true);
             c.setClickable(true);
             c.setBackgroundDrawable(ui.states(ui.surfaceContainer, ui.onSurface, 14));
@@ -88,12 +90,13 @@ public final class ForecastActivity extends BaseActivity {
             col.addView(note("כאן יופיע כמה צפוי להתקבל מהכולל החודש. קודם מגדירים מה מקבלים בכולל, מה יורד ומה נוסף."));
             TextView b = ui.filled("הגדרת התשלום");
             b.setTag("set");
+            first = b;
             b.setOnClickListener(v -> PayActivity.pick(this, ui));
             col.addView(b, ui.margins(Ui.lp(MATCH, WRAP), 0, 10, 0, 0));
         } else col.addView(note("זה חישוב משוער לפי הרישומים וההגדרות שלך. הסכום שקובע הוא של הכולל."));
         View g = tag == null ? null : col.findViewWithTag(tag);
-        if (g == null) g = col.getFocusables(View.FOCUS_DOWN).get(0);
-        g.requestFocus();
+        if (g == null) g = first;
+        if (g != null) g.requestFocus();
     }
 
     /** הפעולות של כולל אחד. */
@@ -142,6 +145,7 @@ public final class ForecastActivity extends BaseActivity {
     @Override void onSoftLeft() {
         View f = getCurrentFocus();
         if (f != null && f.getTag() instanceof String && Store.get(this).kollel((String) f.getTag()) != null) menu((String) f.getTag());
+        else if (Store.get(this).kollels.size() == 1) menu(Store.get(this).kollels.get(0).id);
         else PayActivity.pick(this, ui);
     }
 }

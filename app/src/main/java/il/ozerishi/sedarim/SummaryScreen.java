@@ -156,12 +156,12 @@ final class SummaryScreen extends Screen {
         r.add(() -> go(false));
         n.add("החודש הבא");
         r.add(() -> go(true));
-        n.add("צפי תשלום");
-        r.add(() -> ForecastActivity.open(a, a.day));
         n.add("שליחה כהודעה");
         r.add(this::send);
         n.add("קובץ אקסל");
         r.add(this::excel);
+        n.add("צפי תשלום");
+        r.add(() -> ForecastActivity.open(a, a.day));
     }
 
     interface OnSeders {
