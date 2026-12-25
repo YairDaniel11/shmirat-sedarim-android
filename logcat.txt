@@ -1,0 +1,861 @@
+12-23 12:20:00.010 D/AndroidRuntime(10255): 
+12-23 12:20:00.010 D/AndroidRuntime(10255): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:00.020 D/AndroidRuntime(10255): CheckJNI is ON
+12-23 12:20:00.060 D/AndroidRuntime(10255): Calling main entry com.android.commands.am.Am
+12-23 12:20:00.100 D/AndroidRuntime(10255): Shutting down VM
+12-23 12:20:01.330 D/AndroidRuntime(10267): 
+12-23 12:20:01.330 D/AndroidRuntime(10267): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:01.330 D/AndroidRuntime(10267): CheckJNI is ON
+12-23 12:20:01.370 D/AndroidRuntime(10267): Calling main entry com.android.commands.am.Am
+12-23 12:20:01.380 W/InputDispatcher( 1561): channel 'ad534148 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:01.380 E/InputDispatcher( 1561): channel 'ad534148 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:01.380 W/InputDispatcher( 1561): Attempted to unregister already unregistered input channel 'ad534148 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:01.380 D/AndroidRuntime(10267): Shutting down VM
+12-23 12:20:01.620 D/AndroidRuntime(10285): 
+12-23 12:20:01.620 D/AndroidRuntime(10285): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:01.630 D/AndroidRuntime(10285): CheckJNI is ON
+12-23 12:20:01.670 D/AndroidRuntime(10285): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:02.720 D/AndroidRuntime(10285): Shutting down VM
+12-23 12:20:02.950 D/AndroidRuntime(10299): 
+12-23 12:20:02.950 D/AndroidRuntime(10299): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:02.950 D/AndroidRuntime(10299): CheckJNI is ON
+12-23 12:20:02.990 D/AndroidRuntime(10299): Calling main entry com.android.commands.am.Am
+12-23 12:20:03.000 D/AndroidRuntime(10299): Shutting down VM
+12-23 12:20:03.040 I/dalvikvm(10310): Could not find method il.ozerishi.sedarim.BaseActivity.checkSelfPermission, referenced from method il.ozerishi.sedarim.BaseActivity.askNotifications
+12-23 12:20:03.040 W/dalvikvm(10310): VFY: unable to resolve virtual method 400: Lil/ozerishi/sedarim/BaseActivity;.checkSelfPermission (Ljava/lang/String;)I
+12-23 12:20:03.040 I/dalvikvm(10310): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:03.040 I/dalvikvm(10310): Could not find method il.ozerishi.sedarim.BaseActivity.checkSelfPermission, referenced from method il.ozerishi.sedarim.BaseActivity.withStorage
+12-23 12:20:03.040 W/dalvikvm(10310): VFY: unable to resolve virtual method 400: Lil/ozerishi/sedarim/BaseActivity;.checkSelfPermission (Ljava/lang/String;)I
+12-23 12:20:03.040 I/dalvikvm(10310): Could not find method android.widget.ScrollView.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.Ui.open
+12-23 12:20:03.040 I/dalvikvm(10310): Could not find method android.view.Window.setStatusBarColor, referenced from method il.ozerishi.sedarim.Ui.styleWindow
+12-23 12:20:03.070 I/dalvikvm(10310): Could not find method android.app.AlarmManager.canScheduleExactAlarms, referenced from method il.ozerishi.sedarim.Reminders.canExact
+12-23 12:20:03.070 E/dalvikvm(10310): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:03.070 W/dalvikvm(10310): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:03.070 I/dalvikvm(10310): Could not find method android.app.Notification$Builder.setCategory, referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:03.070 E/dalvikvm(10310): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:03.070 W/dalvikvm(10310): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:03.070 I/dalvikvm(10310): Could not find method android.app.AlarmManager.setExactAndAllowWhileIdle, referenced from method il.ozerishi.sedarim.Reminders.update
+12-23 12:20:03.070 I/dalvikvm(10310): Could not find method android.app.AlarmManager.setAndAllowWhileIdle, referenced from method il.ozerishi.sedarim.Reminders.update
+12-23 12:20:03.070 D/dalvikvm(10310): DexOpt: unable to opt direct call 0x0028 at 0x4a in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:03.070 D/dalvikvm(10310): DexOpt: unable to opt direct call 0x001c at 0x5c in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:03.070 D/dalvikvm(10310): DexOpt: unable to opt direct call 0x0091 at 0x2d in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:03.450 I/ActivityManager( 1561): Displayed il.ozerishi.sedarim/.MainActivity: +445ms
+12-23 12:20:06.230 D/AndroidRuntime(10325): 
+12-23 12:20:06.230 D/AndroidRuntime(10325): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:06.230 D/AndroidRuntime(10325): CheckJNI is ON
+12-23 12:20:02.690 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 4317
+12-23 12:20:02.700 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=4328 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:06.270 D/AndroidRuntime(10325): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:07.340 D/AndroidRuntime(10325): Shutting down VM
+12-23 12:20:07.570 D/AndroidRuntime(10339): 
+12-23 12:20:07.570 D/AndroidRuntime(10339): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:01.360 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 5891
+12-23 12:20:07.570 D/AndroidRuntime(10339): CheckJNI is ON
+12-23 12:20:02.960 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 5922
+12-23 12:20:02.970 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=5933 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:07.610 D/AndroidRuntime(10339): Calling main entry com.android.commands.input.Input
+12-23 12:20:07.620 I/dalvikvm(10310): Could not find method il.ozerishi.sedarim.MonthView.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.MonthView.<init>
+12-23 12:20:07.620 W/dalvikvm(10310): VFY: unable to resolve virtual method 1011: Lil/ozerishi/sedarim/MonthView;.setDefaultFocusHighlightEnabled (Z)V
+12-23 12:20:07.650 D/AndroidRuntime(10339): Shutting down VM
+12-23 12:20:08.230 D/AndroidRuntime(10350): 
+12-23 12:20:08.230 D/AndroidRuntime(10350): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:08.230 D/AndroidRuntime(10350): CheckJNI is ON
+12-23 12:20:08.270 D/AndroidRuntime(10350): Calling main entry com.android.commands.input.Input
+12-23 12:20:08.280 D/AndroidRuntime(10350): Shutting down VM
+12-23 12:20:08.850 D/AndroidRuntime(10361): 
+12-23 12:20:08.850 D/AndroidRuntime(10361): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:08.850 D/AndroidRuntime(10361): CheckJNI is ON
+12-23 12:20:02.670 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 8265
+12-23 12:20:02.680 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=8276 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:08.900 D/AndroidRuntime(10361): Calling main entry com.android.commands.input.Input
+12-23 12:20:08.910 D/AndroidRuntime(10361): Shutting down VM
+12-23 12:20:09.480 D/AndroidRuntime(10372): 
+12-23 12:20:09.480 D/AndroidRuntime(10372): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:09.480 D/AndroidRuntime(10372): CheckJNI is ON
+12-23 12:20:09.530 D/AndroidRuntime(10372): Calling main entry com.android.commands.input.Input
+12-23 12:20:01.380 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 10267
+12-23 12:20:01.380 I/ActivityManager( 1561): Killing 9941:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:01.380 W/ActivityManager( 1561): Force removing ActivityRecord{ad166ee8 u0 il.ozerishi.sedarim/.MainActivity t16}: app died, no saved state
+12-23 12:20:09.540 D/AndroidRuntime(10372): Shutting down VM
+12-23 12:20:01.380 I/WindowState( 1561): WIN DEATH: Window{ad534148 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:10.980 I/ActivityManager( 1561): START u0 {cmp=il.ozerishi.sedarim/.SederActivity} from pid 4328
+12-23 12:20:03.000 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 10299
+12-23 12:20:03.010 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=10310 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:12.380 D/AndroidRuntime(10388): 
+12-23 12:20:12.380 D/AndroidRuntime(10388): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:12.390 D/AndroidRuntime(10388): CheckJNI is ON
+12-23 12:20:12.430 D/AndroidRuntime(10388): Calling main entry com.android.commands.input.Input
+12-23 12:20:12.440 D/AndroidRuntime(10388): Shutting down VM
+12-23 12:20:13.010 D/AndroidRuntime(10402): 
+12-23 12:20:13.010 D/AndroidRuntime(10402): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:13.010 D/AndroidRuntime(10402): CheckJNI is ON
+12-23 12:20:13.050 D/AndroidRuntime(10402): Calling main entry com.android.commands.am.Am
+12-23 12:20:13.060 D/AndroidRuntime(10402): Shutting down VM
+12-23 12:20:13.060 I/ActivityManager( 1561): START u0 {act=il.ozerishi.sedarim.action.EDIT_DAY flg=0x10000000 pkg=il.ozerishi.sedarim cmp=il.ozerishi.sedarim/.OpenSeder (has extras)} from pid 10310
+12-23 12:20:13.070 I/SedarimLink(10310): #1 open -> opened
+12-23 12:20:13.110 I/ActivityManager( 1561): Displayed il.ozerishi.sedarim/.OpenSeder: +49ms
+12-23 12:20:17.580 D/AndroidRuntime(10420): 
+12-23 12:20:17.580 D/AndroidRuntime(10420): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:09.700 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 11114
+12-23 12:20:17.580 D/AndroidRuntime(10420): CheckJNI is ON
+12-23 12:20:09.700 I/ActivityManager( 1561): Killing 10749:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:09.700 W/ActivityManager( 1561): Force removing ActivityRecord{ad395328 u0 il.ozerishi.sedarim/.MainActivity t18}: app died, no saved state
+12-23 12:20:09.710 I/WindowState( 1561): WIN DEATH: Window{ad18adc0 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:09.840 E/AndroidRuntime( 1946): FATAL EXCEPTION: AsyncTask #2
+12-23 12:20:09.840 E/AndroidRuntime( 1946): Process: com.android.launcher, PID: 1946
+12-23 12:20:09.840 E/AndroidRuntime( 1946): java.lang.RuntimeException: An error occured while executing doInBackground()
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at android.os.AsyncTask$3.done(AsyncTask.java:300)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at java.util.concurrent.FutureTask.finishCompletion(FutureTask.java:355)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at java.util.concurrent.FutureTask.setException(FutureTask.java:222)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at java.util.concurrent.FutureTask.run(FutureTask.java:242)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1112)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:587)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at java.lang.Thread.run(Thread.java:841)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): Caused by: java.lang.IllegalArgumentException: width and height must be > 0
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at android.graphics.Bitmap.createBitmap(Bitmap.java:807)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at android.graphics.Bitmap.createBitmap(Bitmap.java:786)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at android.graphics.Bitmap.createBitmap(Bitmap.java:753)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at com.android.launcher2.WidgetPreviewLoader.getPreview(WidgetPreviewLoader.java:213)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at com.android.launcher2.AppsCustomizePagedView.loadWidgetPreviewsInBackground(AppsCustomizePagedView.java:1298)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at com.android.launcher2.AppsCustomizePagedView.access$100(AppsCustomizePagedView.java:148)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at com.android.launcher2.AppsCustomizePagedView$5.run(AppsCustomizePagedView.java:1130)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at com.android.launcher2.AppsCustomizeAsyncTask.doInBackground(AppsCustomizePagedView.java:123)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at com.android.launcher2.AppsCustomizeAsyncTask.doInBackground(AppsCustomizePagedView.java:113)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at android.os.AsyncTask$2.call(AsyncTask.java:288)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	at java.util.concurrent.FutureTask.run(FutureTask.java:237)
+12-23 12:20:09.840 E/AndroidRuntime( 1946): 	... 3 more
+12-23 12:20:17.620 D/AndroidRuntime(10420): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:18.680 D/AndroidRuntime(10420): Shutting down VM
+12-23 12:20:18.910 D/AndroidRuntime(10434): 
+12-23 12:20:18.910 D/AndroidRuntime(10434): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:02.740 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 11184
+12-23 12:20:02.760 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=11195 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:18.910 D/AndroidRuntime(10434): CheckJNI is ON
+12-23 12:20:14.330 W/ActivityManager( 1561): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 12:20:14.340 W/ActivityManager( 1561): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 12:20:14.360 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=-1: uninstall pkg
+12-23 12:20:14.360 I/ActivityManager( 1561): Killing 11195:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:14.360 W/ActivityManager( 1561): Force removing ActivityRecord{ad2ccb98 u0 il.ozerishi.sedarim/.MainActivity t20}: app died, no saved state
+12-23 12:20:18.950 D/AndroidRuntime(10434): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:14.360 I/WindowState( 1561): WIN DEATH: Window{ad3c1de0 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:14.370 I/PackageManager( 1561): Package il.ozerishi.sedarim codePath changed from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk; Retaining data and using new
+12-23 12:20:20.000 D/AndroidRuntime(10434): Shutting down VM
+12-23 12:20:14.410 W/PackageManager( 1561): Code path for pkg : il.ozerishi.sedarim changing from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk
+12-23 12:20:20.220 D/AndroidRuntime(10448): 
+12-23 12:20:20.220 D/AndroidRuntime(10448): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:14.410 W/PackageManager( 1561): Resource path for pkg : il.ozerishi.sedarim changing from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk
+12-23 12:20:14.410 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=-1: update pkg
+12-23 12:20:20.230 D/AndroidRuntime(10448): CheckJNI is ON
+12-23 12:20:20.270 D/AndroidRuntime(10448): Calling main entry com.android.commands.input.Input
+12-23 12:20:20.270 D/AndroidRuntime(10448): Shutting down VM
+12-23 12:20:14.430 W/PackageManager( 1561): Unknown permission android.permission.POST_NOTIFICATIONS in package il.ozerishi.sedarim
+12-23 12:20:20.850 D/AndroidRuntime(10461): 
+12-23 12:20:20.850 D/AndroidRuntime(10461): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:14.430 W/PackageManager( 1561): Unknown permission android.permission.SCHEDULE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:14.430 W/PackageManager( 1561): Unknown permission android.permission.USE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:20.850 D/AndroidRuntime(10461): CheckJNI is ON
+12-23 12:20:14.430 W/PackageManager( 1561): Unknown permission android.permission.USE_FULL_SCREEN_INTENT in package il.ozerishi.sedarim
+12-23 12:20:14.440 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: pkg removed
+12-23 12:20:14.440 D/BackupManagerService( 1561): Received broadcast Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 12:20:14.460 D/BackupManagerService( 1561): Received broadcast Intent { act=android.intent.action.PACKAGE_ADDED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 12:20:20.890 D/AndroidRuntime(10461): Calling main entry com.android.commands.am.Am
+12-23 12:20:20.890 D/AndroidRuntime(10461): Shutting down VM
+12-23 12:20:20.890 I/ActivityManager( 1561): START u0 {act=il.ozerishi.sedarim.action.EDIT_DAY flg=0x10000000 pkg=il.ozerishi.sedarim cmp=il.ozerishi.sedarim/.OpenSeder (has extras)} from pid 10310
+12-23 12:20:20.900 I/SedarimLink(10310): #2 open -> opened
+12-23 12:20:20.910 I/dalvikvm(10310): Could not find method il.ozerishi.sedarim.Wheel.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.Wheel.<init>
+12-23 12:20:20.910 W/dalvikvm(10310): VFY: unable to resolve virtual method 1973: Lil/ozerishi/sedarim/Wheel;.setDefaultFocusHighlightEnabled (Z)V
+12-23 12:20:20.950 I/ActivityManager( 1561): Displayed il.ozerishi.sedarim/.OpenSeder: +58ms
+12-23 12:20:21.440 I/ActivityManager( 1561): START u0 {cmp=il.ozerishi.sedarim/.PayActivity (has extras)} from pid 8276
+12-23 12:20:14.560 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for broadcast il.ozerishi.sedarim/.RemindReceiver: pid=11310 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:16.320 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 11359
+12-23 12:20:23.500 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 2368
+12-23 12:20:23.530 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=2380 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:25.450 D/AndroidRuntime(10479): 
+12-23 12:20:25.450 D/AndroidRuntime(10479): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:25.450 D/AndroidRuntime(10479): CheckJNI is ON
+12-23 12:20:25.490 D/AndroidRuntime(10479): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:26.520 D/AndroidRuntime(10479): Shutting down VM
+12-23 12:20:26.530 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=-1: uninstall pkg
+12-23 12:20:26.530 I/ActivityManager( 1561): Killing 11310:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:26.530 W/ActivityManager( 1561): Force removing ActivityRecord{ad2ccb98 u0 il.ozerishi.sedarim/.MainActivity t21}: app died, no saved state
+12-23 12:20:26.530 I/WindowState( 1561): WIN DEATH: Window{ad71cfa8 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:26.530 W/PackageManager( 1561): Couldn't delete native library directory /data/app-lib/il.ozerishi.sedarim
+12-23 12:20:26.530 I/PackageManager( 1561): Removing old permission: il.ozerishi.permission.LINK from package il.ozerishi.sedarim
+12-23 12:20:26.550 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: pkg removed
+12-23 12:20:26.580 D/BackupManagerService( 1561): Received broadcast Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 12:20:26.750 D/AndroidRuntime(10493): 
+12-23 12:20:26.750 D/AndroidRuntime(10493): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:26.750 D/AndroidRuntime(10493): CheckJNI is ON
+12-23 12:20:26.800 D/AndroidRuntime(10493): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:26.890 W/ActivityManager( 1561): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 12:20:26.890 W/ActivityManager( 1561): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 12:20:27.830 D/AndroidRuntime(10493): Shutting down VM
+12-23 12:20:26.940 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10053 user=-1: update pkg
+12-23 12:20:28.050 D/AndroidRuntime(10507): 
+12-23 12:20:28.050 D/AndroidRuntime(10507): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:28.060 D/AndroidRuntime(10507): CheckJNI is ON
+12-23 12:20:28.100 D/AndroidRuntime(10507): Calling main entry com.android.commands.input.Input
+12-23 12:20:28.110 D/AndroidRuntime(10507): Shutting down VM
+12-23 12:20:26.950 W/PackageManager( 1561): Unknown permission android.permission.POST_NOTIFICATIONS in package il.ozerishi.sedarim
+12-23 12:20:26.950 W/PackageManager( 1561): Unknown permission android.permission.SCHEDULE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:26.950 W/PackageManager( 1561): Unknown permission android.permission.USE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:26.950 W/PackageManager( 1561): Unknown permission android.permission.USE_FULL_SCREEN_INTENT in package il.ozerishi.sedarim
+12-23 12:20:26.960 D/BackupManagerService( 1561): Received broadcast Intent { act=android.intent.action.PACKAGE_ADDED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 12:20:28.570 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 11474
+12-23 12:20:28.590 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=11485 uid=10053 gids={50053, 1028, 1015}
+12-23 12:20:30.130 D/AndroidRuntime(10521): 
+12-23 12:20:30.130 D/AndroidRuntime(10521): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:30.130 D/AndroidRuntime(10521): CheckJNI is ON
+12-23 12:20:30.180 D/AndroidRuntime(10521): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:31.210 D/AndroidRuntime(10521): Shutting down VM
+12-23 12:20:31.440 D/AndroidRuntime(10535): 
+12-23 12:20:31.440 D/AndroidRuntime(10535): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:31.440 D/AndroidRuntime(10535): CheckJNI is ON
+12-23 12:20:31.480 D/AndroidRuntime(10535): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:32.510 D/AndroidRuntime(10535): Shutting down VM
+12-23 12:20:32.740 D/AndroidRuntime(10549): 
+12-23 12:20:32.740 D/AndroidRuntime(10549): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:32.740 D/AndroidRuntime(10549): CheckJNI is ON
+12-23 12:20:32.780 D/AndroidRuntime(10549): Calling main entry com.android.commands.input.Input
+12-23 12:20:32.790 D/AndroidRuntime(10549): Shutting down VM
+12-23 12:20:36.080 D/AndroidRuntime(10568): 
+12-23 12:20:36.080 D/AndroidRuntime(10568): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:36.080 D/AndroidRuntime(10568): CheckJNI is ON
+12-23 12:20:02.670 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 11599
+12-23 12:20:02.680 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=11610 uid=10054 gids={50054, 1028, 1015}
+12-23 12:20:36.120 D/AndroidRuntime(10568): Calling main entry com.android.commands.input.Input
+12-23 12:20:36.130 D/AndroidRuntime(10568): Shutting down VM
+12-23 12:20:13.180 W/ActivityManager( 1561): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 12:20:13.180 W/ActivityManager( 1561): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 12:20:37.700 D/AndroidRuntime(10579): 
+12-23 12:20:37.700 D/AndroidRuntime(10579): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:13.190 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10054 user=-1: uninstall pkg
+12-23 12:20:13.190 I/ActivityManager( 1561): Killing 11610:il.ozerishi.sedarim/u0a54 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:37.700 D/AndroidRuntime(10579): CheckJNI is ON
+12-23 12:20:13.190 W/ActivityManager( 1561): Force removing ActivityRecord{ad65a000 u0 il.ozerishi.sedarim/.MainActivity t23}: app died, no saved state
+12-23 12:20:13.190 I/WindowState( 1561): WIN DEATH: Window{ad4fbe30 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:13.200 I/PackageManager( 1561): Package il.ozerishi.sedarim codePath changed from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk; Retaining data and using new
+12-23 12:20:13.250 W/PackageManager( 1561): Code path for pkg : il.ozerishi.sedarim changing from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk
+12-23 12:20:13.250 W/PackageManager( 1561): Resource path for pkg : il.ozerishi.sedarim changing from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk
+12-23 12:20:13.250 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10054 user=-1: update pkg
+12-23 12:20:37.740 D/AndroidRuntime(10579): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:38.770 D/AndroidRuntime(10579): Shutting down VM
+12-23 12:20:38.930 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10053 user=-1: uninstall pkg
+12-23 12:20:38.930 I/ActivityManager( 1561): Killing 11485:il.ozerishi.sedarim/u0a53 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:38.930 W/ActivityManager( 1561): Force removing ActivityRecord{ad65d330 u0 il.ozerishi.sedarim/.MainActivity t22}: app died, no saved state
+12-23 12:20:38.930 I/WindowState( 1561): WIN DEATH: Window{ad598eb8 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:38.930 W/PackageManager( 1561): Couldn't delete native library directory /data/app-lib/il.ozerishi.sedarim
+12-23 12:20:38.930 I/PackageManager( 1561): Removing old permission: il.ozerishi.permission.LINK from package il.ozerishi.sedarim
+12-23 12:20:38.930 I/WindowState( 1561): WIN DEATH: Window{ad4b53e8 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:38.950 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10053 user=0: pkg removed
+12-23 12:20:38.980 D/BackupManagerService( 1561): Received broadcast Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 12:20:38.990 W/WindowManager( 1561): This window was lost: Window{ad598eb8 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity EXITING}
+12-23 12:20:38.990 W/WindowManager( 1561): mOwnerUid=10053 mShowToOwnerOnly=true package=il.ozerishi.sedarim appop=NONE
+12-23 12:20:38.990 W/WindowManager( 1561): mToken=AppWindowToken{ad64d430 token=Token{ad65d490 ActivityRecord{ad65d330 u0 il.ozerishi.sedarim/.MainActivity t22}}}
+12-23 12:20:38.990 W/WindowManager( 1561): mRootToken=AppWindowToken{ad64d430 token=Token{ad65d490 ActivityRecord{ad65d330 u0 il.ozerishi.sedarim/.MainActivity t22}}}
+12-23 12:20:38.990 W/WindowManager( 1561): mAppToken=AppWindowToken{ad64d430 token=Token{ad65d490 ActivityRecord{ad65d330 u0 il.ozerishi.sedarim/.MainActivity t22}}}
+12-23 12:20:38.990 W/WindowManager( 1561): WindowStateAnimator{ad599448 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}:
+12-23 12:20:38.990 W/WindowManager( 1561):   mSurface=Surface(name=il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity)
+12-23 12:20:39.000 D/AndroidRuntime(10595): 
+12-23 12:20:39.000 D/AndroidRuntime(10595): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:39.000 D/AndroidRuntime(10595): CheckJNI is ON
+12-23 12:20:13.260 W/PackageManager( 1561): Unknown permission android.permission.POST_NOTIFICATIONS in package il.ozerishi.sedarim
+12-23 12:20:39.040 D/AndroidRuntime(10595): Calling main entry com.android.commands.input.Input
+12-23 12:20:13.260 W/PackageManager( 1561): Unknown permission android.permission.SCHEDULE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:13.260 W/PackageManager( 1561): Unknown permission android.permission.USE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:13.260 W/PackageManager( 1561): Unknown permission android.permission.USE_FULL_SCREEN_INTENT in package il.ozerishi.sedarim
+12-23 12:20:39.050 D/AndroidRuntime(10595): Shutting down VM
+12-23 12:20:13.270 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10054 user=0: pkg removed
+12-23 12:20:13.290 D/BackupManagerService( 1561): Received broadcast Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 12:20:13.290 D/BackupManagerService( 1561): Received broadcast Intent { act=android.intent.action.PACKAGE_ADDED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 12:20:13.330 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for broadcast il.ozerishi.sedarim/.RemindReceiver: pid=11724 uid=10054 gids={50054, 1028, 1015}
+12-23 12:20:39.340 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10054 user=-1: update pkg
+12-23 12:20:39.350 W/PackageManager( 1561): Unknown permission android.permission.POST_NOTIFICATIONS in package il.ozerishi.sedarim
+12-23 12:20:39.350 W/PackageManager( 1561): Unknown permission android.permission.SCHEDULE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:39.350 W/PackageManager( 1561): Unknown permission android.permission.USE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:39.350 W/PackageManager( 1561): Unknown permission android.permission.USE_FULL_SCREEN_INTENT in package il.ozerishi.sedarim
+12-23 12:20:39.370 D/BackupManagerService( 1561): Received broadcast Intent { act=android.intent.action.PACKAGE_ADDED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 12:20:40.070 D/AndroidRuntime(10609): 
+12-23 12:20:40.070 D/AndroidRuntime(10609): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:40.070 D/AndroidRuntime(10609): CheckJNI is ON
+12-23 12:20:14.900 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 11759
+12-23 12:20:40.120 D/AndroidRuntime(10609): Calling main entry com.android.commands.am.Am
+12-23 12:20:40.120 D/AndroidRuntime(10609): Shutting down VM
+12-23 12:20:40.120 I/SedarimLink(10310): #3 info -> api=2; ok=true; summary=היום נרשמו 1 מתוך 3 סדרים; version=v1.2; 
+12-23 12:20:41.410 D/AndroidRuntime(10623): 
+12-23 12:20:41.410 D/AndroidRuntime(10623): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:41.410 D/AndroidRuntime(10623): CheckJNI is ON
+12-23 12:20:41.450 D/AndroidRuntime(10623): Calling main entry com.android.commands.am.Am
+12-23 12:20:41.460 D/AndroidRuntime(10623): Shutting down VM
+12-23 12:20:41.460 I/SedarimLink(10310): #4 sedarim -> api=2; json=[{"id":"a","today":true,"start":"09:00","end":"13:00","name":"סדר א'"},{"id":"b","today":true,"start":"16:00","end":"19:00","name":"סדר ב'"},{"id":"c","today":true,"start":"20:00","end":"21:30","name":"סדר ג'"}]; ok=true; 
+12-23 12:20:42.750 D/AndroidRuntime(10639): 
+12-23 12:20:42.750 D/AndroidRuntime(10639): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:42.750 D/AndroidRuntime(10639): CheckJNI is ON
+12-23 12:20:42.800 D/AndroidRuntime(10639): Calling main entry com.android.commands.am.Am
+12-23 12:20:42.800 D/AndroidRuntime(10639): Shutting down VM
+12-23 12:20:42.800 I/SedarimLink(10310): #5 arrive -> after=6; already=true; api=2; closed=; excused=false; late=0; name=סדר א'; ok=true; time=09:06; 
+12-23 12:20:44.090 D/AndroidRuntime(10654): 
+12-23 12:20:44.090 D/AndroidRuntime(10654): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:44.090 D/AndroidRuntime(10654): CheckJNI is ON
+12-23 12:20:44.130 D/AndroidRuntime(10654): Calling main entry com.android.commands.am.Am
+12-23 12:20:44.140 D/AndroidRuntime(10654): Shutting down VM
+12-23 12:20:44.140 I/SedarimLink(10310): #6 arrive -> api=2; code=too_early; error=סדר ב' מתחיל רק ב-16:00. לא רשמתי הגעה.; name=; ok=false; 
+12-23 12:20:44.610 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 2563
+12-23 12:20:44.610 I/ActivityManager( 1561): Killing 2380:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:44.610 W/ActivityManager( 1561): Force removing ActivityRecord{ad2ccb98 u0 il.ozerishi.sedarim/.MainActivity t4}: app died, no saved state
+12-23 12:20:44.620 I/WindowState( 1561): WIN DEATH: Window{ad817978 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:45.430 D/AndroidRuntime(10669): 
+12-23 12:20:45.430 D/AndroidRuntime(10669): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:45.430 D/AndroidRuntime(10669): CheckJNI is ON
+12-23 12:20:45.480 D/AndroidRuntime(10669): Calling main entry com.android.commands.am.Am
+12-23 12:20:45.480 D/AndroidRuntime(10669): Shutting down VM
+12-23 12:20:45.480 I/SedarimLink(10310): #7 back -> api=2; code=no_leave; error=לא זוהתה יציאה באמצע סדר א'.; name=סדר א'; ok=false; 
+12-23 12:20:46.220 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 2595
+12-23 12:20:46.230 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=2606 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:46.260 I/ActivityManager( 1561): START u0 {cmp=il.ozerishi.sedarim/.PeriodActivity} from pid 4328
+12-23 12:20:46.770 D/AndroidRuntime(10684): 
+12-23 12:20:46.770 D/AndroidRuntime(10684): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:46.770 D/AndroidRuntime(10684): CheckJNI is ON
+12-23 12:20:46.820 D/AndroidRuntime(10684): Calling main entry com.android.commands.am.Am
+12-23 12:20:46.820 D/AndroidRuntime(10684): Shutting down VM
+12-23 12:20:46.860 I/dalvikvm(10310): Could not find method il.ozerishi.sedarim.RemindActivity.setShowWhenLocked, referenced from method il.ozerishi.sedarim.RemindActivity.onCreate
+12-23 12:20:46.860 W/dalvikvm(10310): VFY: unable to resolve virtual method 1355: Lil/ozerishi/sedarim/RemindActivity;.setShowWhenLocked (Z)V
+12-23 12:20:46.860 I/SedarimLink(10310): #8 leave -> already=false; api=2; name=סדר א'; ok=true; time=11:00; 
+12-23 12:20:48.120 D/AndroidRuntime(10699): 
+12-23 12:20:48.120 D/AndroidRuntime(10699): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:48.120 D/AndroidRuntime(10699): CheckJNI is ON
+12-23 12:20:48.160 D/AndroidRuntime(10699): Calling main entry com.android.commands.am.Am
+12-23 12:20:48.160 D/AndroidRuntime(10699): Shutting down VM
+12-23 12:20:48.190 I/SedarimLink(10310): #9 back -> already=false; api=2; name=סדר א'; ok=true; time=11:30; 
+12-23 12:20:49.450 D/AndroidRuntime(10714): 
+12-23 12:20:49.450 D/AndroidRuntime(10714): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:49.460 D/AndroidRuntime(10714): CheckJNI is ON
+12-23 12:20:49.500 D/AndroidRuntime(10714): Calling main entry com.android.commands.am.Am
+12-23 12:20:49.510 D/AndroidRuntime(10714): Shutting down VM
+12-23 12:20:49.510 I/SedarimLink(10310): #10 study -> api=2; json=[{"open":true,"seder":"a","minutes":164,"name":"סדר א'"}]; minutes=164; ok=true; 
+12-23 12:20:50.790 D/AndroidRuntime(10727): 
+12-23 12:20:50.790 D/AndroidRuntime(10727): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:50.790 D/AndroidRuntime(10727): CheckJNI is ON
+12-23 12:20:50.830 D/AndroidRuntime(10727): Calling main entry com.android.commands.am.Am
+12-23 12:20:50.830 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 10727
+12-23 12:20:50.830 I/ActivityManager( 1561): Killing 10310:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:50.830 W/ActivityManager( 1561): Force removing ActivityRecord{ad61f5f8 u0 il.ozerishi.sedarim/.MainActivity t17}: app died, no saved state
+12-23 12:20:50.840 W/InputDispatcher( 1561): channel 'ad18af90 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:50.840 E/InputDispatcher( 1561): channel 'ad18af90 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:50.840 W/InputDispatcher( 1561): Attempted to unregister already unregistered input channel 'ad18af90 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:50.840 D/AndroidRuntime(10727): Shutting down VM
+12-23 12:20:50.840 I/WindowState( 1561): WIN DEATH: Window{ad18af90 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:51.060 D/AndroidRuntime(10738): 
+12-23 12:20:51.060 D/AndroidRuntime(10738): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:51.060 D/AndroidRuntime(10738): CheckJNI is ON
+12-23 12:20:51.110 D/AndroidRuntime(10738): Calling main entry com.android.commands.am.Am
+12-23 12:20:51.130 D/AndroidRuntime(10738): Shutting down VM
+12-23 12:20:51.130 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for broadcast il.ozerishi.sedarim/.LinkProbe: pid=10749 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:51.140 I/dalvikvm(10749): Could not find method android.app.AlarmManager.canScheduleExactAlarms, referenced from method il.ozerishi.sedarim.Reminders.canExact
+12-23 12:20:51.140 E/dalvikvm(10749): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:51.140 W/dalvikvm(10749): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:51.140 I/dalvikvm(10749): Could not find method android.app.Notification$Builder.setCategory, referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:51.140 E/dalvikvm(10749): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:51.140 W/dalvikvm(10749): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:51.140 I/dalvikvm(10749): Could not find method android.app.AlarmManager.setExactAndAllowWhileIdle, referenced from method il.ozerishi.sedarim.Reminders.update
+12-23 12:20:51.140 I/dalvikvm(10749): Could not find method android.app.AlarmManager.setAndAllowWhileIdle, referenced from method il.ozerishi.sedarim.Reminders.update
+12-23 12:20:51.140 D/dalvikvm(10749): DexOpt: unable to opt direct call 0x0028 at 0x4a in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:51.140 D/dalvikvm(10749): DexOpt: unable to opt direct call 0x001c at 0x5c in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:51.140 D/dalvikvm(10749): DexOpt: unable to opt direct call 0x0091 at 0x2d in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:51.170 I/SedarimLink(10749): #11 undo -> api=2; name=סדר א'; ok=true; time=11:30; what=back; 
+12-23 12:20:52.430 D/AndroidRuntime(10766): 
+12-23 12:20:52.430 D/AndroidRuntime(10766): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:52.430 D/AndroidRuntime(10766): CheckJNI is ON
+12-23 12:20:52.470 D/AndroidRuntime(10766): Calling main entry com.android.commands.am.Am
+12-23 12:20:52.470 D/AndroidRuntime(10766): Shutting down VM
+12-23 12:20:52.480 I/SedarimLink(10749): #12 today -> api=2; json=[{"arrive":"09:06","absent":false,"seder":"a","excused":false,"leave":"11:00","late":0,"name":"סדר א'"},{"arrive":"","absent":false,"seder":"b","excused":false,"leave":"","late":0,"name":"סדר ב'"},{"arrive":"","absent":false,"seder":"c","excused":false,"leave":"","late":0,"name":"סדר ג'"}]; ok=true; 
+12-23 12:20:53.770 D/AndroidRuntime(10780): 
+12-23 12:20:53.770 D/AndroidRuntime(10780): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:53.770 D/AndroidRuntime(10780): CheckJNI is ON
+12-23 12:20:53.820 D/AndroidRuntime(10780): Calling main entry com.android.commands.am.Am
+12-23 12:20:53.820 D/AndroidRuntime(10780): Shutting down VM
+12-23 12:20:53.820 I/SedarimLink(10749): #13 pay -> api=2; json=[]; ok=true; 
+12-23 12:20:55.120 D/AndroidRuntime(10794): 
+12-23 12:20:55.120 D/AndroidRuntime(10794): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:55.120 D/AndroidRuntime(10794): CheckJNI is ON
+12-23 12:20:55.160 D/AndroidRuntime(10794): Calling main entry com.android.commands.am.Am
+12-23 12:20:55.170 D/AndroidRuntime(10794): Shutting down VM
+12-23 12:20:55.170 I/SedarimLink(10749): #14 xyz -> api=2; code=unsupported; error=unsupported; ok=false; 
+12-23 12:20:56.470 D/AndroidRuntime(10810): 
+12-23 12:20:56.470 D/AndroidRuntime(10810): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:56.470 D/AndroidRuntime(10810): CheckJNI is ON
+12-23 12:20:56.510 D/AndroidRuntime(10810): Calling main entry com.android.commands.am.Am
+12-23 12:20:56.520 D/AndroidRuntime(10810): Shutting down VM
+12-23 12:20:56.520 I/SedarimLink(10749): #15 sedarim -> api=2; json=[{"id":"a","today":true,"start":"09:00","end":"13:00","name":"סדר א'"},{"id":"b","today":true,"start":"16:00","end":"19:00","name":"סדר ב'"},{"id":"c","today":true,"start":"20:00","end":"21:30","name":"סדר ג'"}]; ok=true; 
+12-23 12:20:57.810 D/AndroidRuntime(10825): 
+12-23 12:20:57.810 D/AndroidRuntime(10825): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:57.810 D/AndroidRuntime(10825): CheckJNI is ON
+12-23 12:20:57.850 D/AndroidRuntime(10825): Calling main entry com.android.commands.am.Am
+12-23 12:20:57.850 D/AndroidRuntime(10825): Shutting down VM
+12-23 12:20:57.850 I/SedarimLink(10749): #16 today -> api=2; json=[{"arrive":"09:08","absent":false,"seder":"a","excused":false,"leave":"12:40","late":0,"name":"סדר א'"},{"arrive":"16:00","absent":false,"seder":"b","excused":false,"leave":"19:00","late":0,"name":"סדר ב'"},{"arrive":"20:02","absent":false,"seder":"c","excused":false,"leave":"21:30","late":0,"name":"סדר ג'"}]; ok=true; 
+12-23 12:20:58.220 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 6447
+12-23 12:20:58.220 I/ActivityManager( 1561): Killing 5933:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:58.220 W/ActivityManager( 1561): Force removing ActivityRecord{ad479818 u0 il.ozerishi.sedarim/.MainActivity t10}: app died, no saved state
+12-23 12:20:58.220 I/WindowState( 1561): WIN DEATH: Window{ad64dc20 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:59.140 D/AndroidRuntime(10840): 
+12-23 12:20:59.140 D/AndroidRuntime(10840): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:59.140 D/AndroidRuntime(10840): CheckJNI is ON
+12-23 12:20:59.190 D/AndroidRuntime(10840): Calling main entry com.android.commands.am.Am
+12-23 12:20:59.190 D/AndroidRuntime(10840): Shutting down VM
+12-23 12:20:59.190 I/SedarimLink(10749): #17 absent -> api=2; code=future; error=היום הזה עוד לא הגיע.; name=; ok=false; 
+12-23 12:20:59.830 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 6478
+12-23 12:20:59.840 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=6489 uid=10052 gids={50052, 1028, 1015}
+12-23 12:21:00.480 D/AndroidRuntime(10855): 
+12-23 12:21:00.480 D/AndroidRuntime(10855): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:21:00.480 D/AndroidRuntime(10855): CheckJNI is ON
+12-23 12:21:00.530 D/AndroidRuntime(10855): Calling main entry com.android.commands.am.Am
+12-23 12:21:00.530 D/AndroidRuntime(10855): Shutting down VM
+12-23 12:21:00.570 I/dalvikvm(10749): Could not find method il.ozerishi.sedarim.RemindActivity.setShowWhenLocked, referenced from method il.ozerishi.sedarim.RemindActivity.onCreate
+12-23 12:21:00.570 W/dalvikvm(10749): VFY: unable to resolve virtual method 1355: Lil/ozerishi/sedarim/RemindActivity;.setShowWhenLocked (Z)V
+12-23 12:21:00.570 I/SedarimLink(10749): #18 absent -> already=false; api=2; name=סדר ג'; ok=true; time=; 
+12-23 12:21:01.820 D/AndroidRuntime(10868): 
+12-23 12:21:01.820 D/AndroidRuntime(10868): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:21:01.820 D/AndroidRuntime(10868): CheckJNI is ON
+12-23 12:21:01.860 D/AndroidRuntime(10868): Calling main entry com.android.commands.am.Am
+12-23 12:21:01.870 D/AndroidRuntime(10868): Shutting down VM
+12-23 12:21:01.870 I/SedarimLink(10749): #19 today -> api=2; json=[{"arrive":"09:06","absent":false,"seder":"a","excused":false,"leave":"11:00","late":0,"name":"סדר א'"},{"arrive":"","absent":false,"seder":"b","excused":false,"leave":"","late":0,"name":"סדר ב'"},{"arrive":"","absent":true,"seder":"c","excused":false,"leave":"","late":0,"name":"סדר ג'"}]; ok=true; 
+12-23 12:21:03.160 D/AndroidRuntime(10882): 
+12-23 12:21:03.160 D/AndroidRuntime(10882): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:21:03.160 D/AndroidRuntime(10882): CheckJNI is ON
+12-23 12:21:03.200 D/AndroidRuntime(10882): Calling main entry com.android.commands.am.Am
+12-23 12:21:03.210 D/AndroidRuntime(10882): Shutting down VM
+12-23 12:21:03.240 I/SedarimLink(10749): #20 undo -> api=2; name=סדר ג'; ok=true; time=; what=absent; 
+12-23 12:21:04.510 D/AndroidRuntime(10898): 
+12-23 12:21:04.510 D/AndroidRuntime(10898): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:21:04.520 D/AndroidRuntime(10898): CheckJNI is ON
+12-23 12:21:04.560 D/AndroidRuntime(10898): Calling main entry com.android.commands.am.Am
+12-23 12:21:04.570 D/AndroidRuntime(10898): Shutting down VM
+12-23 12:21:04.570 I/SedarimLink(10749): #21 absent -> api=2; code=has_arrival; error=רשומה היום הגעה לסדר א' ב-9:06. לא רשמתי חיסור. אפשר לשנות בתוך האפליקציה.; name=; ok=false; 
+12-23 12:21:05.860 D/AndroidRuntime(10911): 
+12-23 12:21:05.860 D/AndroidRuntime(10911): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:21:05.860 D/AndroidRuntime(10911): CheckJNI is ON
+12-23 12:21:05.900 D/AndroidRuntime(10911): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:21:06.940 D/AndroidRuntime(10911): Shutting down VM
+12-23 12:21:07.170 D/AndroidRuntime(10925): 
+12-23 12:21:07.170 D/AndroidRuntime(10925): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:21:07.170 D/AndroidRuntime(10925): CheckJNI is ON
+12-23 12:21:07.210 D/AndroidRuntime(10925): Calling main entry com.android.commands.am.Am
+12-23 12:21:07.210 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 10925
+12-23 12:21:07.220 D/AndroidRuntime(10925): Shutting down VM
+12-23 12:21:07.230 I/dalvikvm(10749): Could not find method il.ozerishi.sedarim.BaseActivity.checkSelfPermission, referenced from method il.ozerishi.sedarim.BaseActivity.askNotifications
+12-23 12:21:07.230 W/dalvikvm(10749): VFY: unable to resolve virtual method 400: Lil/ozerishi/sedarim/BaseActivity;.checkSelfPermission (Ljava/lang/String;)I
+12-23 12:21:07.230 I/dalvikvm(10749): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:21:07.230 I/dalvikvm(10749): Could not find method il.ozerishi.sedarim.BaseActivity.checkSelfPermission, referenced from method il.ozerishi.sedarim.BaseActivity.withStorage
+12-23 12:21:07.230 W/dalvikvm(10749): VFY: unable to resolve virtual method 400: Lil/ozerishi/sedarim/BaseActivity;.checkSelfPermission (Ljava/lang/String;)I
+12-23 12:21:07.240 I/dalvikvm(10749): Could not find method android.widget.ScrollView.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.Ui.open
+12-23 12:21:07.240 I/dalvikvm(10749): Could not find method android.view.Window.setStatusBarColor, referenced from method il.ozerishi.sedarim.Ui.styleWindow
+12-23 12:21:07.630 I/ActivityManager( 1561): Displayed il.ozerishi.sedarim/.MainActivity: +399ms
+12-23 12:21:08.330 I/ActivityManager( 1561): START u0 {cmp=il.ozerishi.sedarim/.EditActivity (has extras)} from pid 2606
+12-23 12:21:10.440 D/AndroidRuntime(10936): 
+12-23 12:21:10.440 D/AndroidRuntime(10936): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:21:10.440 D/AndroidRuntime(10936): CheckJNI is ON
+12-23 12:21:10.480 D/AndroidRuntime(10936): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:21:11.550 D/AndroidRuntime(10936): Shutting down VM
+12-23 12:21:11.770 D/AndroidRuntime(10952): 
+12-23 12:21:11.770 D/AndroidRuntime(10952): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:21:11.770 D/AndroidRuntime(10952): CheckJNI is ON
+12-23 12:21:11.820 D/AndroidRuntime(10952): Calling main entry com.android.commands.am.Am
+12-23 12:21:11.830 D/AndroidRuntime(10952): Shutting down VM
+12-23 12:21:11.830 I/SedarimLink(10749): #22 open -> opened
+12-23 12:21:11.830 I/ActivityManager( 1561): START u0 {act=il.ozerishi.sedarim.action.EDIT_DAY flg=0x10000000 pkg=il.ozerishi.sedarim cmp=il.ozerishi.sedarim/.OpenSeder (has extras)} from pid 10749
+12-23 12:21:11.880 I/ActivityManager( 1561): Displayed il.ozerishi.sedarim/.OpenSeder: +48ms
+12-23 12:21:14.410 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 6614
+12-23 12:21:14.410 I/ActivityManager( 1561): Killing 6489:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:21:14.410 W/ActivityManager( 1561): Force removing ActivityRecord{ad78fdf8 u0 il.ozerishi.sedarim/.MainActivity t11}: app died, no saved state
+12-23 12:21:14.410 I/WindowState( 1561): WIN DEATH: Window{ad46f948 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:21:16.000 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 6645
+12-23 12:21:16.020 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=6656 uid=10052 gids={50052, 1028, 1015}
+12-23 12:21:16.370 D/AndroidRuntime(10970): 
+12-23 12:21:16.370 D/AndroidRuntime(10970): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:21:16.380 D/AndroidRuntime(10970): CheckJNI is ON
+12-23 12:21:16.410 D/AndroidRuntime(10970): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:21:17.470 I/AccessibilityNodeInfoDumper(10970): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@14e63; boundsInParent: Rect(0, 0 - 228, 38); boundsInScreen: Rect(6, 299 - 234, 337); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:21:17.480 D/AndroidRuntime(10970): Shutting down VM
+12-23 12:21:17.710 D/AndroidRuntime(10984): 
+12-23 12:21:17.710 D/AndroidRuntime(10984): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:21:17.710 D/AndroidRuntime(10984): CheckJNI is ON
+12-23 12:21:17.750 D/AndroidRuntime(10984): Calling main entry com.android.commands.input.Input
+12-23 12:21:17.750 D/AndroidRuntime(10984): Shutting down VM
+12-23 12:21:27.910 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 6744
+12-23 12:21:27.910 I/ActivityManager( 1561): Killing 6656:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:21:27.910 W/ActivityManager( 1561): Force removing ActivityRecord{ad3687d0 u0 il.ozerishi.sedarim/.MainActivity t12}: app died, no saved state
+12-23 12:21:27.910 I/WindowState( 1561): WIN DEATH: Window{ad476138 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:21:29.510 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 6775
+12-23 12:21:29.520 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=6786 uid=10052 gids={50052, 1028, 1015}
+12-23 12:21:35.420 I/ActivityManager( 1561): START u0 {cmp=il.ozerishi.sedarim/.EditActivity (has extras)} from pid 6786
+12-23 12:21:54.440 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 7065
+12-23 12:21:54.440 I/ActivityManager( 1561): Killing 6786:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:21:54.440 W/ActivityManager( 1561): Force removing ActivityRecord{ad110ce0 u0 il.ozerishi.sedarim/.EditActivity t13}: app died, no saved state
+12-23 12:21:54.440 I/WindowState( 1561): WIN DEATH: Window{ad48ba68 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:21:54.450 I/ActivityManager( 1561):   Force finishing activity ActivityRecord{ad75f160 u0 il.ozerishi.sedarim/.MainActivity t13}
+12-23 12:21:54.450 I/WindowState( 1561): WIN DEATH: Window{ad5e2190 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.EditActivity}
+12-23 12:21:56.040 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 7096
+12-23 12:21:56.060 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=7107 uid=10052 gids={50052, 1028, 1015}
+12-23 12:22:05.310 I/ActivityManager( 1561): START u0 {cmp=il.ozerishi.sedarim/.SederActivity (has extras)} from pid 2606
+12-23 12:22:07.560 I/ActivityManager( 1561): START u0 {cmp=il.ozerishi.sedarim/.SederActivity} from pid 7107
+12-23 12:22:33.100 I/ActivityManager( 1561): START u0 {cmp=il.ozerishi.sedarim/.PayActivity (has extras)} from pid 8276
+12-23 12:22:57.050 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 9899
+12-23 12:22:57.050 I/ActivityManager( 1561): Killing 8276:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:22:57.050 W/ActivityManager( 1561): Force removing ActivityRecord{ad4b2fe8 u0 il.ozerishi.sedarim/.MainActivity t15}: app died, no saved state
+12-23 12:22:57.060 I/WindowState( 1561): WIN DEATH: Window{ad3cb888 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:22:57.210 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 5858
+12-23 12:22:57.210 I/ActivityManager( 1561): Killing 4328:il.ozerishi.sedarim/u0a52 (adj 7): stop il.ozerishi.sedarim
+12-23 12:22:57.210 I/ActivityManager( 1561):   Force finishing activity ActivityRecord{ad64ffe8 u0 il.ozerishi.sedarim/.MainActivity t9}
+12-23 12:22:57.210 I/WindowState( 1561): WIN DEATH: Window{ad395670 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:22:58.660 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 9930
+12-23 12:22:58.680 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=9941 uid=10052 gids={50052, 1028, 1015}
+12-23 12:23:09.390 I/ActivityManager( 1561): START u0 {cmp=il.ozerishi.sedarim/.ForecastActivity (has extras)} from pid 9941
+12-23 12:23:46.490 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 8201
+12-23 12:23:46.490 I/ActivityManager( 1561): Killing 7107:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:23:46.490 W/ActivityManager( 1561): Force removing ActivityRecord{ad3687d0 u0 il.ozerishi.sedarim/.MainActivity t14}: app died, no saved state
+12-23 12:23:46.490 I/WindowState( 1561): WIN DEATH: Window{ad5be5b0 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:23:46.780 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 8218
+12-23 12:59:02.710 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 3912
+12-23 16:00:00.000 I/ActivityManager( 1561): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid 2606
+12-23 16:00:00.040 I/ActivityManager( 1561): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid -1
+12-23 16:00:20.430 W/ActivityManager( 1561): Duplicate finish request for ActivityRecord{ad2ccb98 u0 il.ozerishi.sedarim/.RemindActivity t6 f}
+12-23 16:00:20.440 W/ActivityManager( 1561): Duplicate finish request for ActivityRecord{ad2ccb98 u0 il.ozerishi.sedarim/.RemindActivity t6 f}
+12-23 16:00:24.370 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 4089
+12-23 16:40:00.030 D/AndroidRuntime(10999): 
+12-23 16:40:00.030 D/AndroidRuntime(10999): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 16:40:00.030 D/AndroidRuntime(10999): CheckJNI is ON
+12-23 16:40:00.080 D/AndroidRuntime(10999): Calling main entry com.android.commands.am.Am
+12-23 16:40:00.130 D/AndroidRuntime(10999): Shutting down VM
+12-23 16:40:00.470 I/dalvikvm(10749): Could not find method il.ozerishi.sedarim.MonthView.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.MonthView.<init>
+12-23 16:40:00.470 W/dalvikvm(10749): VFY: unable to resolve virtual method 1011: Lil/ozerishi/sedarim/MonthView;.setDefaultFocusHighlightEnabled (Z)V
+12-23 16:40:01.350 D/AndroidRuntime(11014): 
+12-23 16:40:01.350 D/AndroidRuntime(11014): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 16:40:01.360 D/AndroidRuntime(11014): CheckJNI is ON
+12-23 16:40:01.400 D/AndroidRuntime(11014): Calling main entry com.android.commands.am.Am
+12-23 16:40:01.400 D/AndroidRuntime(11014): Shutting down VM
+12-23 16:40:01.430 I/SedarimLink(10749): #23 arrive -> after=30; already=false; api=2; closed=; excused=true; late=30; name=סדר ב'; ok=true; time=16:30; 
+12-23 16:40:02.710 D/AndroidRuntime(11027): 
+12-23 16:40:02.710 D/AndroidRuntime(11027): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 16:40:02.710 D/AndroidRuntime(11027): CheckJNI is ON
+12-23 16:40:02.750 D/AndroidRuntime(11027): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 16:40:03.810 D/AndroidRuntime(11027): Shutting down VM
+12-23 16:40:04.030 D/AndroidRuntime(11041): 
+12-23 16:40:04.030 D/AndroidRuntime(11041): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 16:40:04.040 D/AndroidRuntime(11041): CheckJNI is ON
+12-23 16:40:04.080 D/AndroidRuntime(11041): Calling main entry com.android.commands.am.Am
+12-23 16:40:04.080 D/AndroidRuntime(11041): Shutting down VM
+12-23 16:40:04.080 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 11041
+12-23 16:40:07.310 D/AndroidRuntime(11053): 
+12-23 16:40:07.310 D/AndroidRuntime(11053): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 16:40:07.310 D/AndroidRuntime(11053): CheckJNI is ON
+12-23 16:40:07.350 D/AndroidRuntime(11053): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 16:40:08.420 I/AccessibilityNodeInfoDumper(11053): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20a14; boundsInParent: Rect(0, 0 - 228, 29); boundsInScreen: Rect(6, 306 - 234, 335); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: סדר אחד בשבוע האחרון לא נרשם; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 16:40:08.420 D/AndroidRuntime(11053): Shutting down VM
+12-23 16:40:10.920 D/AndroidRuntime(11072): 
+12-23 16:40:10.920 D/AndroidRuntime(11072): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 16:40:10.920 D/AndroidRuntime(11072): CheckJNI is ON
+12-23 16:40:10.960 D/AndroidRuntime(11072): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 16:40:12.010 I/AccessibilityNodeInfoDumper(11072): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20a14; boundsInParent: Rect(0, 0 - 228, 29); boundsInScreen: Rect(6, 306 - 234, 335); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: סדר אחד בשבוע האחרון לא נרשם; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 16:40:12.020 D/AndroidRuntime(11072): Shutting down VM
+12-23 12:20:00.020 D/AndroidRuntime(11089): 
+12-23 12:20:00.020 D/AndroidRuntime(11089): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:00.020 D/AndroidRuntime(11089): CheckJNI is ON
+12-23 12:20:00.070 D/AndroidRuntime(11089): Calling main entry com.android.commands.am.Am
+12-23 12:20:00.130 D/AndroidRuntime(11089): Shutting down VM
+12-23 12:20:01.350 D/AndroidRuntime(11101): 
+12-23 12:20:01.350 D/AndroidRuntime(11101): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:01.350 D/AndroidRuntime(11101): CheckJNI is ON
+12-23 12:20:01.400 D/AndroidRuntime(11101): Calling main entry com.android.commands.wm.Wm
+12-23 12:20:01.420 D/AndroidRuntime(11101): Shutting down VM
+12-23 12:20:09.650 D/AndroidRuntime(11114): 
+12-23 12:20:09.650 D/AndroidRuntime(11114): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:09.650 D/AndroidRuntime(11114): CheckJNI is ON
+12-23 12:20:09.700 D/AndroidRuntime(11114): Calling main entry com.android.commands.am.Am
+12-23 12:20:09.700 W/InputDispatcher( 1561): channel 'ad18adc0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:09.700 E/InputDispatcher( 1561): channel 'ad18adc0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:09.710 W/InputDispatcher( 1561): Attempted to unregister already unregistered input channel 'ad18adc0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:09.710 D/AndroidRuntime(11114): Shutting down VM
+12-23 12:20:09.910 D/AndroidRuntime( 1946): Shutting down VM
+12-23 12:20:00.030 D/AndroidRuntime(11152): 
+12-23 12:20:00.030 D/AndroidRuntime(11152): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:00.030 D/AndroidRuntime(11152): CheckJNI is ON
+12-23 12:20:00.090 D/AndroidRuntime(11152): Calling main entry com.android.commands.am.Am
+12-23 12:20:00.120 D/AndroidRuntime(11152): Shutting down VM
+12-23 12:20:01.350 D/AndroidRuntime(11170): 
+12-23 12:20:01.350 D/AndroidRuntime(11170): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:01.350 D/AndroidRuntime(11170): CheckJNI is ON
+12-23 12:20:01.390 D/AndroidRuntime(11170): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:02.470 D/AndroidRuntime(11170): Shutting down VM
+12-23 12:20:02.690 D/AndroidRuntime(11184): 
+12-23 12:20:02.690 D/AndroidRuntime(11184): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:02.690 D/AndroidRuntime(11184): CheckJNI is ON
+12-23 12:20:02.730 D/AndroidRuntime(11184): Calling main entry com.android.commands.am.Am
+12-23 12:20:02.750 D/AndroidRuntime(11184): Shutting down VM
+12-23 12:20:02.780 I/dalvikvm(11195): Could not find method il.ozerishi.sedarim.BaseActivity.checkSelfPermission, referenced from method il.ozerishi.sedarim.BaseActivity.askNotifications
+12-23 12:20:02.780 W/dalvikvm(11195): VFY: unable to resolve virtual method 400: Lil/ozerishi/sedarim/BaseActivity;.checkSelfPermission (Ljava/lang/String;)I
+12-23 12:20:02.780 I/dalvikvm(11195): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:02.780 I/dalvikvm(11195): Could not find method il.ozerishi.sedarim.BaseActivity.checkSelfPermission, referenced from method il.ozerishi.sedarim.BaseActivity.withStorage
+12-23 12:20:02.780 W/dalvikvm(11195): VFY: unable to resolve virtual method 400: Lil/ozerishi/sedarim/BaseActivity;.checkSelfPermission (Ljava/lang/String;)I
+12-23 12:20:02.780 I/dalvikvm(11195): Could not find method android.widget.ScrollView.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.Ui.open
+12-23 12:20:02.780 I/dalvikvm(11195): Could not find method android.view.Window.setStatusBarColor, referenced from method il.ozerishi.sedarim.Ui.styleWindow
+12-23 12:20:02.810 I/dalvikvm(11195): Could not find method android.app.AlarmManager.canScheduleExactAlarms, referenced from method il.ozerishi.sedarim.Reminders.canExact
+12-23 12:20:02.810 E/dalvikvm(11195): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:02.810 W/dalvikvm(11195): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:02.810 I/dalvikvm(11195): Could not find method android.app.Notification$Builder.setCategory, referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:02.810 E/dalvikvm(11195): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:02.810 W/dalvikvm(11195): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:02.810 I/dalvikvm(11195): Could not find method android.app.AlarmManager.setExactAndAllowWhileIdle, referenced from method il.ozerishi.sedarim.Reminders.update
+12-23 12:20:02.810 I/dalvikvm(11195): Could not find method android.app.AlarmManager.setAndAllowWhileIdle, referenced from method il.ozerishi.sedarim.Reminders.update
+12-23 12:20:02.810 D/dalvikvm(11195): DexOpt: unable to opt direct call 0x0028 at 0x4a in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:02.810 D/dalvikvm(11195): DexOpt: unable to opt direct call 0x001c at 0x5c in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:02.810 D/dalvikvm(11195): DexOpt: unable to opt direct call 0x0091 at 0x2d in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:03.170 I/ActivityManager( 1561): Displayed il.ozerishi.sedarim/.MainActivity: +426ms
+12-23 12:20:05.970 D/AndroidRuntime(11210): 
+12-23 12:20:05.970 D/AndroidRuntime(11210): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:05.970 D/AndroidRuntime(11210): CheckJNI is ON
+12-23 12:20:06.010 D/AndroidRuntime(11210): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:07.080 I/AccessibilityNodeInfoDumper(11210): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e90e; boundsInParent: Rect(0, 0 - 196, 29); boundsInScreen: Rect(22, 288 - 218, 317); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:07.080 I/AccessibilityNodeInfoDumper(11210): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bc02; boundsInParent: Rect(0, 0 - 196, 24); boundsInScreen: Rect(22, 317 - 218, 341); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: עוד לא התחיל; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:07.080 I/AccessibilityNodeInfoDumper(11210): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bfc3; boundsInParent: Rect(0, 0 - 224, 57); boundsInScreen: Rect(8, 358 - 232, 415); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: סדר אחד בשבוע האחרון לא נרשם; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:07.080 D/AndroidRuntime(11210): Shutting down VM
+12-23 12:20:08.580 D/AndroidRuntime(11229): 
+12-23 12:20:08.580 D/AndroidRuntime(11229): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:08.580 D/AndroidRuntime(11229): CheckJNI is ON
+12-23 12:20:08.620 D/AndroidRuntime(11229): Calling main entry com.android.commands.input.Input
+12-23 12:20:08.630 I/dalvikvm(11195): Could not find method il.ozerishi.sedarim.MonthView.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.MonthView.<init>
+12-23 12:20:08.630 W/dalvikvm(11195): VFY: unable to resolve virtual method 1011: Lil/ozerishi/sedarim/MonthView;.setDefaultFocusHighlightEnabled (Z)V
+12-23 12:20:08.670 D/AndroidRuntime(11229): Shutting down VM
+12-23 12:20:10.470 D/AndroidRuntime(11245): 
+12-23 12:20:10.470 D/AndroidRuntime(11245): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:10.470 D/AndroidRuntime(11245): CheckJNI is ON
+12-23 12:20:10.510 D/AndroidRuntime(11245): Calling main entry com.android.commands.input.Input
+12-23 12:20:10.590 D/AndroidRuntime(11245): Shutting down VM
+12-23 12:20:12.390 D/AndroidRuntime(11261): 
+12-23 12:20:12.390 D/AndroidRuntime(11261): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:12.390 D/AndroidRuntime(11261): CheckJNI is ON
+12-23 12:20:12.440 D/AndroidRuntime(11261): Calling main entry com.android.commands.input.Input
+12-23 12:20:12.440 I/dalvikvm(11195): Could not find method android.app.NotificationManager.areNotificationsEnabled, referenced from method il.ozerishi.sedarim.SettingsScreen.blocked
+12-23 12:20:12.440 I/dalvikvm(11195): Could not find method android.app.NotificationManager.canUseFullScreenIntent, referenced from method il.ozerishi.sedarim.SettingsScreen.blocked
+12-23 12:20:12.480 D/AndroidRuntime(11261): Shutting down VM
+12-23 12:20:14.290 D/AndroidRuntime(11280): 
+12-23 12:20:14.290 D/AndroidRuntime(11280): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:14.290 D/AndroidRuntime(11280): CheckJNI is ON
+12-23 12:20:14.330 D/AndroidRuntime(11280): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:14.360 W/InputDispatcher( 1561): channel 'ad3c1de0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:14.360 E/InputDispatcher( 1561): channel 'ad3c1de0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:14.360 W/InputDispatcher( 1561): Attempted to unregister already unregistered input channel 'ad3c1de0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:14.370 I/PackageManager( 1561): Running dexopt on: il.ozerishi.sedarim
+12-23 12:20:14.450 D/AndroidRuntime(11280): Shutting down VM
+12-23 12:20:14.580 E/dalvikvm(11310): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:14.580 W/dalvikvm(11310): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:14.580 E/dalvikvm(11310): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:14.580 W/dalvikvm(11310): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:14.580 D/dalvikvm(11310): DexOpt: unable to opt direct call 0x0028 at 0x45 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:14.580 D/dalvikvm(11310): DexOpt: unable to opt direct call 0x001c at 0x57 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:14.580 D/dalvikvm(11310): DexOpt: unable to opt direct call 0x008e at 0x29 in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:14.690 D/AndroidRuntime(11331): 
+12-23 12:20:14.690 D/AndroidRuntime(11331): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:14.690 D/AndroidRuntime(11331): CheckJNI is ON
+12-23 12:20:14.730 D/AndroidRuntime(11331): Calling main entry com.android.commands.input.Input
+12-23 12:20:14.750 D/AndroidRuntime(11331): Shutting down VM
+12-23 12:20:14.970 D/AndroidRuntime(11345): 
+12-23 12:20:14.970 D/AndroidRuntime(11345): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:14.970 D/AndroidRuntime(11345): CheckJNI is ON
+12-23 12:20:15.010 D/AndroidRuntime(11345): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:16.050 D/AndroidRuntime(11345): Shutting down VM
+12-23 12:20:16.270 D/AndroidRuntime(11359): 
+12-23 12:20:16.270 D/AndroidRuntime(11359): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:16.280 D/AndroidRuntime(11359): CheckJNI is ON
+12-23 12:20:16.320 D/AndroidRuntime(11359): Calling main entry com.android.commands.am.Am
+12-23 12:20:16.320 D/AndroidRuntime(11359): Shutting down VM
+12-23 12:20:16.340 I/dalvikvm(11310): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:16.760 I/ActivityManager( 1561): Displayed il.ozerishi.sedarim/.MainActivity: +416ms
+12-23 12:20:19.550 D/AndroidRuntime(11370): 
+12-23 12:20:19.550 D/AndroidRuntime(11370): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:19.550 D/AndroidRuntime(11370): CheckJNI is ON
+12-23 12:20:19.590 D/AndroidRuntime(11370): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:20.660 I/AccessibilityNodeInfoDumper(11370): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e914; boundsInParent: Rect(0, 0 - 196, 29); boundsInScreen: Rect(22, 288 - 218, 317); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:20.660 I/AccessibilityNodeInfoDumper(11370): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bc08; boundsInParent: Rect(0, 0 - 196, 24); boundsInScreen: Rect(22, 317 - 218, 341); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: עוד לא התחיל; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:20.660 I/AccessibilityNodeInfoDumper(11370): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bfc9; boundsInParent: Rect(0, 0 - 224, 57); boundsInScreen: Rect(8, 358 - 232, 415); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: סדר אחד בשבוע האחרון לא נרשם; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:20.660 D/AndroidRuntime(11370): Shutting down VM
+12-23 12:20:25.170 D/AndroidRuntime(11389): 
+12-23 12:20:25.170 D/AndroidRuntime(11389): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:25.170 D/AndroidRuntime(11389): CheckJNI is ON
+12-23 12:20:25.210 D/AndroidRuntime(11389): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:26.240 I/AccessibilityNodeInfoDumper(11389): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@e914; boundsInParent: Rect(0, 0 - 196, 28); boundsInScreen: Rect(22, 285 - 218, 313); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:26.240 I/AccessibilityNodeInfoDumper(11389): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bc08; boundsInParent: Rect(0, 0 - 196, 24); boundsInScreen: Rect(22, 313 - 218, 337); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: עוד לא התחיל; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:26.240 I/AccessibilityNodeInfoDumper(11389): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bfc9; boundsInParent: Rect(0, 0 - 224, 55); boundsInScreen: Rect(8, 354 - 232, 409); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: סדר אחד בשבוע האחרון לא נרשם; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:26.240 D/AndroidRuntime(11389): Shutting down VM
+12-23 12:20:26.480 D/AndroidRuntime(11409): 
+12-23 12:20:26.480 D/AndroidRuntime(11409): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:26.480 D/AndroidRuntime(11409): CheckJNI is ON
+12-23 12:20:26.520 D/AndroidRuntime(11409): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:26.530 W/InputDispatcher( 1561): channel 'ad71cfa8 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:26.530 E/InputDispatcher( 1561): channel 'ad71cfa8 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:26.530 W/InputDispatcher( 1561): Attempted to unregister already unregistered input channel 'ad71cfa8 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:26.570 D/VoicemailCleanupService( 1746): Cleaning up data for package: il.ozerishi.sedarim
+12-23 12:20:26.620 D/AndroidRuntime(11409): Shutting down VM
+12-23 12:20:26.840 D/AndroidRuntime(11444): 
+12-23 12:20:26.840 D/AndroidRuntime(11444): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:26.850 D/AndroidRuntime(11444): CheckJNI is ON
+12-23 12:20:26.890 D/AndroidRuntime(11444): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:26.910 I/PackageManager( 1561): Running dexopt on: il.ozerishi.sedarim
+12-23 12:20:26.980 D/AndroidRuntime(11444): Shutting down VM
+12-23 12:20:27.210 D/AndroidRuntime(11460): 
+12-23 12:20:27.210 D/AndroidRuntime(11460): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:27.210 D/AndroidRuntime(11460): CheckJNI is ON
+12-23 12:20:27.250 D/AndroidRuntime(11460): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:28.300 D/AndroidRuntime(11460): Shutting down VM
+12-23 12:20:28.530 D/AndroidRuntime(11474): 
+12-23 12:20:28.530 D/AndroidRuntime(11474): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:28.530 D/AndroidRuntime(11474): CheckJNI is ON
+12-23 12:20:28.570 D/AndroidRuntime(11474): Calling main entry com.android.commands.am.Am
+12-23 12:20:28.580 D/AndroidRuntime(11474): Shutting down VM
+12-23 12:20:28.600 I/dalvikvm(11485): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:28.620 E/dalvikvm(11485): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:28.620 W/dalvikvm(11485): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:28.620 E/dalvikvm(11485): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:28.620 W/dalvikvm(11485): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:28.620 D/dalvikvm(11485): DexOpt: unable to opt direct call 0x0028 at 0x45 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:28.620 D/dalvikvm(11485): DexOpt: unable to opt direct call 0x001c at 0x57 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:28.620 D/dalvikvm(11485): DexOpt: unable to opt direct call 0x008e at 0x29 in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:29.070 I/ActivityManager( 1561): Displayed il.ozerishi.sedarim/.MainActivity: +497ms
+12-23 12:20:31.800 D/AndroidRuntime(11500): 
+12-23 12:20:31.800 D/AndroidRuntime(11500): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:31.800 D/AndroidRuntime(11500): CheckJNI is ON
+12-23 12:20:31.840 D/AndroidRuntime(11500): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:32.880 D/AndroidRuntime(11500): Shutting down VM
+12-23 12:20:37.380 D/AndroidRuntime(11519): 
+12-23 12:20:37.380 D/AndroidRuntime(11519): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:37.380 D/AndroidRuntime(11519): CheckJNI is ON
+12-23 12:20:37.420 D/AndroidRuntime(11519): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:38.450 D/AndroidRuntime(11519): Shutting down VM
+12-23 12:20:38.880 D/AndroidRuntime(11535): 
+12-23 12:20:38.880 D/AndroidRuntime(11535): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:38.880 D/AndroidRuntime(11535): CheckJNI is ON
+12-23 12:20:38.920 D/AndroidRuntime(11535): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:38.930 W/InputDispatcher( 1561): channel 'ad598eb8 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:38.930 E/InputDispatcher( 1561): channel 'ad598eb8 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:38.930 W/InputDispatcher( 1561): channel 'ad4b53e8 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:38.930 E/InputDispatcher( 1561): channel 'ad4b53e8 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:38.930 W/InputDispatcher( 1561): Attempted to unregister already unregistered input channel 'ad598eb8 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:38.930 W/InputDispatcher( 1561): Attempted to unregister already unregistered input channel 'ad4b53e8 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:38.990 D/VoicemailCleanupService( 1746): Cleaning up data for package: il.ozerishi.sedarim
+12-23 12:20:39.010 D/AndroidRuntime(11535): Shutting down VM
+12-23 12:20:39.240 D/AndroidRuntime(11555): 
+12-23 12:20:39.240 D/AndroidRuntime(11555): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:39.240 D/AndroidRuntime(11555): CheckJNI is ON
+12-23 12:20:39.280 D/AndroidRuntime(11555): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:39.310 I/PackageManager( 1561): Running dexopt on: il.ozerishi.sedarim
+12-23 12:20:39.390 D/AndroidRuntime(11555): Shutting down VM
+12-23 12:20:00.020 D/AndroidRuntime(11573): 
+12-23 12:20:00.020 D/AndroidRuntime(11573): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:00.020 D/AndroidRuntime(11573): CheckJNI is ON
+12-23 12:20:00.060 D/AndroidRuntime(11573): Calling main entry com.android.commands.am.Am
+12-23 12:20:00.090 D/AndroidRuntime(11573): Shutting down VM
+12-23 12:20:01.310 D/AndroidRuntime(11585): 
+12-23 12:20:01.310 D/AndroidRuntime(11585): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:01.310 D/AndroidRuntime(11585): CheckJNI is ON
+12-23 12:20:01.350 D/AndroidRuntime(11585): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:02.400 D/AndroidRuntime(11585): Shutting down VM
+12-23 12:20:02.630 D/AndroidRuntime(11599): 
+12-23 12:20:02.630 D/AndroidRuntime(11599): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:02.630 D/AndroidRuntime(11599): CheckJNI is ON
+12-23 12:20:02.670 D/AndroidRuntime(11599): Calling main entry com.android.commands.am.Am
+12-23 12:20:02.670 D/AndroidRuntime(11599): Shutting down VM
+12-23 12:20:02.700 I/dalvikvm(11610): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:02.730 E/dalvikvm(11610): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:02.730 W/dalvikvm(11610): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:02.730 E/dalvikvm(11610): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:02.730 W/dalvikvm(11610): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:02.730 D/dalvikvm(11610): DexOpt: unable to opt direct call 0x0027 at 0x45 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:02.730 D/dalvikvm(11610): DexOpt: unable to opt direct call 0x001b at 0x57 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:02.730 D/dalvikvm(11610): DexOpt: unable to opt direct call 0x008c at 0x29 in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:03.150 I/ActivityManager( 1561): Displayed il.ozerishi.sedarim/.MainActivity: +472ms
+12-23 12:20:05.900 D/AndroidRuntime(11626): 
+12-23 12:20:05.900 D/AndroidRuntime(11626): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:05.900 D/AndroidRuntime(11626): CheckJNI is ON
+12-23 12:20:05.950 D/AndroidRuntime(11626): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:06.990 D/AndroidRuntime(11626): Shutting down VM
+12-23 12:20:07.220 D/AndroidRuntime(11640): 
+12-23 12:20:07.220 D/AndroidRuntime(11640): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:07.220 D/AndroidRuntime(11640): CheckJNI is ON
+12-23 12:20:07.260 D/AndroidRuntime(11640): Calling main entry com.android.commands.input.Input
+12-23 12:20:07.270 D/AndroidRuntime(11640): Shutting down VM
+12-23 12:20:07.840 D/AndroidRuntime(11651): 
+12-23 12:20:07.840 D/AndroidRuntime(11651): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:07.840 D/AndroidRuntime(11651): CheckJNI is ON
+12-23 12:20:07.890 D/AndroidRuntime(11651): Calling main entry com.android.commands.input.Input
+12-23 12:20:07.900 D/AndroidRuntime(11651): Shutting down VM
+12-23 12:20:08.470 D/AndroidRuntime(11665): 
+12-23 12:20:08.470 D/AndroidRuntime(11665): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:08.470 D/AndroidRuntime(11665): CheckJNI is ON
+12-23 12:20:08.510 D/AndroidRuntime(11665): Calling main entry com.android.commands.input.Input
+12-23 12:20:08.520 D/AndroidRuntime(11665): Shutting down VM
+12-23 12:20:10.090 D/AndroidRuntime(11679): 
+12-23 12:20:10.090 D/AndroidRuntime(11679): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:10.090 D/AndroidRuntime(11679): CheckJNI is ON
+12-23 12:20:10.130 D/AndroidRuntime(11679): Calling main entry com.android.commands.input.Input
+12-23 12:20:10.200 D/AndroidRuntime(11679): Shutting down VM
+12-23 12:20:11.780 D/AndroidRuntime(11690): 
+12-23 12:20:11.780 D/AndroidRuntime(11690): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:11.780 D/AndroidRuntime(11690): CheckJNI is ON
+12-23 12:20:11.820 D/AndroidRuntime(11690): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:12.880 I/AccessibilityNodeInfoDumper(11690): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@119ec; boundsInParent: Rect(0, 0 - 224, 71); boundsInScreen: Rect(8, 288 - 232, 359); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_LONG_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:12.880 I/AccessibilityNodeInfoDumper(11690): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@128f0; boundsInParent: Rect(0, 0 - 224, 71); boundsInScreen: Rect(8, 367 - 232, 438); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_LONG_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:12.890 D/AndroidRuntime(11690): Shutting down VM
+12-23 12:20:13.130 D/AndroidRuntime(11711): 
+12-23 12:20:13.130 D/AndroidRuntime(11711): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:13.130 D/AndroidRuntime(11711): CheckJNI is ON
+12-23 12:20:13.170 D/AndroidRuntime(11711): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:13.190 W/InputDispatcher( 1561): channel 'ad4fbe30 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:13.190 E/InputDispatcher( 1561): channel 'ad4fbe30 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:13.190 W/InputDispatcher( 1561): Attempted to unregister already unregistered input channel 'ad4fbe30 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:13.210 I/PackageManager( 1561): Running dexopt on: il.ozerishi.sedarim
+12-23 12:20:13.300 D/AndroidRuntime(11711): Shutting down VM
+12-23 12:20:13.360 E/dalvikvm(11724): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:13.360 W/dalvikvm(11724): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:13.360 E/dalvikvm(11724): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:13.360 W/dalvikvm(11724): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:13.360 D/dalvikvm(11724): DexOpt: unable to opt direct call 0x0028 at 0x45 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:13.360 D/dalvikvm(11724): DexOpt: unable to opt direct call 0x001c at 0x57 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:13.360 D/dalvikvm(11724): DexOpt: unable to opt direct call 0x008e at 0x29 in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:13.540 D/AndroidRuntime(11745): 
+12-23 12:20:13.540 D/AndroidRuntime(11745): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:13.540 D/AndroidRuntime(11745): CheckJNI is ON
+12-23 12:20:13.580 D/AndroidRuntime(11745): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:14.620 D/AndroidRuntime(11745): Shutting down VM
+12-23 12:20:14.850 D/AndroidRuntime(11759): 
+12-23 12:20:14.850 D/AndroidRuntime(11759): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:14.850 D/AndroidRuntime(11759): CheckJNI is ON
+12-23 12:20:14.890 D/AndroidRuntime(11759): Calling main entry com.android.commands.am.Am
+12-23 12:20:14.900 I/dalvikvm(11724): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:14.900 D/AndroidRuntime(11759): Shutting down VM
+12-23 12:20:15.310 I/ActivityManager( 1561): Displayed il.ozerishi.sedarim/.MainActivity: +413ms
+12-23 12:20:18.130 D/AndroidRuntime(11770): 
+12-23 12:20:18.130 D/AndroidRuntime(11770): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:18.130 D/AndroidRuntime(11770): CheckJNI is ON
+12-23 12:20:18.170 D/AndroidRuntime(11770): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:19.240 I/AccessibilityNodeInfoDumper(11770): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b497; boundsInParent: Rect(0, 0 - 224, 71); boundsInScreen: Rect(8, 301 - 232, 372); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_LONG_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:19.240 D/AndroidRuntime(11770): Shutting down VM
+12-23 12:20:23.740 D/AndroidRuntime(11789): 
+12-23 12:20:23.740 D/AndroidRuntime(11789): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:23.740 D/AndroidRuntime(11789): CheckJNI is ON
+12-23 12:20:23.780 D/AndroidRuntime(11789): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:24.820 I/AccessibilityNodeInfoDumper(11789): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b497; boundsInParent: Rect(0, 0 - 224, 70); boundsInScreen: Rect(8, 297 - 232, 367); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_LONG_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:24.830 D/AndroidRuntime(11789): Shutting down VM
+12-23 19:00:00.000 I/ActivityManager( 1561): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid 2606
+12-23 19:00:00.010 I/ActivityManager( 1561): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid -1
+12-23 20:15:00.080 I/ActivityManager( 1561): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid 2606
+12-23 20:15:01.430 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 4185
+12-23 20:15:01.430 I/ActivityManager( 1561): Killing 2606:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 20:15:01.430 W/ActivityManager( 1561): Force removing ActivityRecord{ad5483b0 u0 il.ozerishi.sedarim/.RemindActivity t7}: app died, no saved state
+12-23 20:15:01.430 I/ActivityManager( 1561):   Force finishing activity ActivityRecord{ad48ac30 u0 il.ozerishi.sedarim/.MainActivity t5}
+12-23 20:15:01.440 I/WindowState( 1561): WIN DEATH: Window{ad18adc0 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 20:15:01.440 I/WindowState( 1561): WIN DEATH: Window{ad528340 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.RemindActivity}
+12-23 20:15:03.040 I/ActivityManager( 1561): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 4210
+12-23 20:15:03.060 I/ActivityManager( 1561): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=4221 uid=10052 gids={50052, 1028, 1015}
+12-23 20:15:14.260 I/ActivityManager( 1561): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 4270
+12-23 20:15:14.260 I/ActivityManager( 1561): Killing 4221:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 20:15:14.260 W/ActivityManager( 1561): Force removing ActivityRecord{ad77b380 u0 il.ozerishi.sedarim/.MainActivity t8}: app died, no saved state
+12-23 20:15:14.270 I/WindowState( 1561): WIN DEATH: Window{ad554068 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
