@@ -468,7 +468,9 @@ if mode == 'keys':
     key('pound', 'ok', 'ok'); time.sleep(1)
     walk('שמירה', 'תיקון סדר'); shot('88-edit-save')
     key('right'); focus('ביטול', 'ימינה משמירה'); key('left'); focus('שמירה', 'שמאלה מביטול')
-    key('back', 'back', 'star', 'star'); time.sleep(1)
+    prefs(welcomed=True, keyed=True)
+    start()
+    key('star'); time.sleep(1); expect('הגדרות', 'מסך ההגדרות')
     press('הוספת סדר'); time.sleep(1)
     walk('שמירה', 'סדר חדש'); shot('88-new-save')
     key('back'); time.sleep(1)
@@ -547,7 +549,7 @@ if any('ממתי זה נכון' in t for t in texts()):
     time.sleep(1)
 expect('הכולל שלי', 'הגדרות אחרי שמירה')
 # מחיקה: המיקוד על "ביטול"
-press('הכולל שלי'); time.sleep(1); press('מחיקת הכולל'); time.sleep(1); shot('106-delete')
+press('הכולל שלי'); time.sleep(1); tap('הכולל שלי'); time.sleep(1); press('מחיקת הכולל'); time.sleep(1); shot('106-delete')
 if mode == 'keys':
     focus('ביטול', 'מחיקת כולל')
 tap('ביטול'); expect('מחיקת הכולל', 'ביטול המחיקה'); key('back'); time.sleep(1)
