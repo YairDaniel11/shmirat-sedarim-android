@@ -24,7 +24,8 @@ import java.util.concurrent.TimeoutException;
  * המערכת לא אוכפת הרשאות על call(), ולכן הבדיקה כאן, בכל קריאה.
  */
 public final class LinkProvider extends ContentProvider {
-    static final int API = 1;
+    /** 2: ימים שעברו (date) וחיסור (absent). */
+    static final int API = 2;
     static final String PERMISSION = "il.ozerishi.permission.LINK";
 
     @Override public boolean onCreate() { return true; }
@@ -89,19 +90,20 @@ public final class LinkProvider extends ContentProvider {
         Data d = Store.get(c);
         Bundle b = ok();
         try {
+            long rd = Link.day(now, str(in, "date"));
             switch (method) {
                 case "info":
                     b.putString("version", c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName);
                     b.putString("summary", Link.summary(d, now));
                     return b;
                 case "sedarim":
-                    b.putString("json", Link.seders(d, now).toString());
+                    b.putString("json", Link.seders(d, rd).toString());
                     return b;
                 case "today":
-                    b.putString("json", Link.today(d, now).toString());
+                    b.putString("json", Link.today(d, now, rd).toString());
                     return b;
                 case "arrive": {
-                    Link.Did o = Link.arrive(d, now, str(in, "seder"), str(in, "time"), minutes(in), Boolean.parseBoolean(str(in, "excused")));
+                    Link.Did o = Link.arrive(d, now, rd, str(in, "seder"), str(in, "time"), minutes(in), Boolean.parseBoolean(str(in, "excused")));
                     save(c, o, true);
                     b.putInt("late", o.late);
                     b.putInt("after", o.after);
@@ -110,13 +112,18 @@ public final class LinkProvider extends ContentProvider {
                     return result(b, o);
                 }
                 case "leave": {
-                    Link.Did o = Link.leave(d, now, str(in, "seder"), str(in, "time"));
+                    Link.Did o = Link.leave(d, now, rd, str(in, "seder"), str(in, "time"));
                     save(c, o, false);
                     return result(b, o);
                 }
                 case "back": {
-                    Link.Did o = Link.back(d, now, str(in, "seder"), str(in, "time"));
+                    Link.Did o = Link.back(d, now, rd, str(in, "seder"), str(in, "time"));
                     save(c, o, true);
+                    return result(b, o);
+                }
+                case "absent": {
+                    Link.Did o = Link.absent(d, now, rd, str(in, "seder"));
+                    save(c, o, false);
                     return result(b, o);
                 }
                 case "study": {
@@ -169,11 +176,12 @@ public final class LinkProvider extends ContentProvider {
 
     private static void save(Context c, Link.Did o, boolean in) throws JSONException {
         if (o.undo == null) return;
-        Prefs.store(c).edit().putString("link_log", Link.push(log(c), o.undo).toString()).commit();
+        long today = Store.now(c).rd;
+        Prefs.store(c).edit().putString("link_log", Link.push(log(c), o.undo, today).toString()).commit();
         Store.last = null;
-        // הביטול במסך "היום" מכיר לחיצה פשוטה: בלי אישור איחור, ובלי תיקון של יציאה שנרשמה לבד
+        // הביטול במסך "היום" מכיר לחיצה פשוטה של היום: בלי אישור איחור או חיסור, ובלי תיקון של יציאה שנרשמה לבד
         JSONObject before = o.undo.getJSONObject("before").getJSONObject(o.undo.getString("id"));
-        if (!o.what.equals("excuse") && !before.optBoolean("auto")) {
+        if (o.rd == today && !o.what.equals("excuse") && !o.what.equals("absent") && !before.optBoolean("auto")) {
             Store.Last l = new Store.Last();
             l.rd = o.rd;
             l.id = o.undo.getString("id");

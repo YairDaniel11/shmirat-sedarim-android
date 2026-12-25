@@ -2,27 +2,32 @@
 
 `content://il.ozerishi.sedarim.link`, דרך `ContentResolver.call(uri, method, null, extras)` בלבד. מוגן בהרשאה `il.ozerishi.permission.LINK` (`signature`), ולכן פתוח רק לאפליקציה שחתומה באותו מפתח. מגרסה 1.1.
 
-כל תשובה היא `Bundle` עם `ok` ו-`api` (1). בסירוב `ok=false`, `error` הוא משפט בעברית להקראה (או `unsupported` למתודה לא מוכרת), ו-`code` קבוע. שעות: `"HH:mm"`. `json`: מחרוזת של מערך.
+כל תשובה היא `Bundle` עם `ok` ו-`api` (2; בגרסה 1.1 זה 1). בסירוב `ok=false`, `error` הוא משפט בעברית להקראה (או `unsupported` למתודה לא מוכרת), ו-`code` קבוע. שעות: `"HH:mm"`. `json`: מחרוזת של מערך.
 
 | מתודה | פרמטרים | מחזירה |
 |---|---|---|
 | `info` | | `version`, `summary` |
-| `sedarim` | | `json`: `[{id, name, start, end, today}]`, לפי הסדר ביום. `today`: האם מתקיים היום |
-| `arrive` | `seder`, `time` או `late_minutes` (רשות; בלעדיהם עכשיו), `excused` | `name`, `time`, `late` (מה שנספר), `after` (כמה אחרי ההתחלה), `excused`, `already`, `closed` (סדר אחר שהיה פתוח ונסגר) |
-| `leave` | `seder` (רשות: הסדר הפתוח), `time` | `name`, `time`, `already` |
-| `back` | `seder`, `time` | `name`, `time`, `already`. בלי יציאה רשומה: `code=no_leave`, `name` |
-| `today` | | `json`: `[{seder, name, arrive, leave, late, excused, absent}]` |
+| `sedarim` | `date` | `json`: `[{id, name, start, end, today}]`, לפי הסדר ביום. `today`: האם מתקיים ביום הזה |
+| `arrive` | `seder`, `date`, `time` או `late_minutes` (רשות; בלעדיהם עכשיו), `excused` | `name`, `time`, `late` (מה שנספר), `after` (כמה אחרי ההתחלה), `excused`, `already`, `closed` (סדר אחר שהיה פתוח ונסגר) |
+| `leave` | `seder` (רשות היום: הסדר הפתוח), `date`, `time` | `name`, `time`, `already` |
+| `back` | `seder`, `date`, `time` | `name`, `time`, `already`. בלי יציאה רשומה: `code=no_leave`, `name` |
+| `absent` | `seder`, `date` | `name`, `already`. מ-`api` 2 |
+| `today` | `date` | `json`: `[{seder, name, arrive, leave, late, excused, absent}]` |
 | `study` | `period`: `today` / `yesterday` / `week` / `month`, `seder` | `minutes`, `json`: `[{seder, name, minutes, open}]` |
 | `pay` | `period`: `month` / `last_month`, `kollel` (השם כמו שנשמע) | `json`: `[{kollel, amount, lines, notes}]`, בשקלים. ריק כשלא הוגדר תשלום. שם שלא נמצא: `code=no_kollel`, ו-`json` עם השמות |
-| `undo` | `seder` | `name`, `what` (`arrive` / `leave` / `back` / `excuse`), `time` |
+| `undo` | `seder` | `name`, `what` (`arrive` / `leave` / `back` / `excuse` / `absent`), `time` (ריק בחיסור) |
+
+`date` (מ-`api` 2): `"yyyy-MM-dd"`, רשות. בלעדיו היום. יום שעוד לא הגיע: `future`, תאריך לא תקין: `bad_date`.
 
 כללים:
+- ביום שעבר צריך לומר שעה (או `late_minutes`), אחרת `need_time`. הסדר לא נשאר פתוח: היציאה נרשמת לבד בשעת הסוף, ו-`leave` עם שעה מתקן אותה.
+- חיסור לא דורס הגעה רשומה: `has_arrival`.
 - הגעה רשומה לא נדרסת: `already=true` והשעה הרשומה. `excused=true` רק מסמן את האיחור כמאושר.
 - מה שהאפליקציה הייתה שואלת עליו לא נרשם, וחוזר סירוב: `not_today`, `absent`, `too_early` (יותר משעה לפני), `ended`, `future`.
 - יציאה שנרשמה לבד בסוף הסדר מתוקנת כשנאמרת שעה.
-- `undo` מבטל רק מה שנרשם היום דרך העוזר (עד 10 פעולות), ורק אם הרישום לא השתנה מאז (`changed`).
+- `undo` מבטל רק מה שנאמר היום לעוזר, גם על יום שעבר (עד 10 פעולות), ורק אם הרישום לא השתנה מאז (`changed`).
 - שאר הקודים: `no_seder`, `bad_time`, `no_arrival`, `none_open`, `before_arrival`, `before_exit`, `other_open`, `nothing`, `bad_period`, `no_answer`, `internal`.
 
 מסכים שהעוזר יכול לפתוח (אותה הרשאה, `setPackage("il.ozerishi.sedarim")`):
-- `il.ozerishi.sedarim.action.EDIT_DAY`, extra `seder`: תיקון הסדר של היום. עם `add="mid"` נפתחת מיד השאלה מתי יצאת ומתי חזרת.
+- `il.ozerishi.sedarim.action.EDIT_DAY`, extra `seder`, ו-`date` (מ-`api` 2): תיקון הסדר של היום, או של היום הזה. עם `add="mid"` נפתחת מיד השאלה מתי יצאת ומתי חזרת.
 - `il.ozerishi.sedarim.action.FORECAST`: פירוט צפי התשלום.

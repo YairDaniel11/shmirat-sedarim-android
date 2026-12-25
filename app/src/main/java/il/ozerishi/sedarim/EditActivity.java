@@ -23,8 +23,13 @@ public final class EditActivity extends BaseActivity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
-        // מהעוזר (OpenSeder) מגיע seder, והיום הוא היום
+        // מהעוזר (OpenSeder) מגיעים seder ו-date; בלי date היום הוא היום
         rd = getIntent().getLongExtra("rd", Store.now(this).rd);
+        try {
+            rd = getIntent().hasExtra("date") ? Link.day(Store.now(this), getIntent().getStringExtra("date")) : rd;
+        } catch (Link.No e) {
+            Files.log("תאריך מהעוזר: " + e.code);
+        }
         id = getIntent().getStringExtra("id");
         if (id == null) id = getIntent().getStringExtra("seder");
         d = Store.get(this);

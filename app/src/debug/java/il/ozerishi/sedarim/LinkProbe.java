@@ -16,7 +16,7 @@ public final class LinkProbe extends BroadcastReceiver {
                 Bundle in = i.getExtras() == null ? new Bundle() : i.getExtras();
                 if ("open".equals(in.getString("m"))) {
                     c.startActivity(new Intent("il.ozerishi.sedarim.action." + in.getString("screen")).setPackage(c.getPackageName())
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("seder", in.getString("seder")).putExtra("add", in.getString("add")));
+                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK).putExtra("seder", in.getString("seder")).putExtra("add", in.getString("add")).putExtra("date", in.getString("date")));
                     Log.i("SedarimLink", in(i) + " -> opened");
                     return;
                 }

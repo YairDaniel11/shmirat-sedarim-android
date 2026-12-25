@@ -68,56 +68,81 @@ final class Link {
         return s;
     }
 
-    private static int minute(Data d, String id, Data.Now now, String time, int prev) throws No {
-        if (time == null || time.trim().length() == 0) return now.min;
-        int t = Calc.place(d.def(id, now.rd), parse(time), prev);
-        if (t > now.min) throw new No("future", "השעה " + Calc.hm(t) + " עוד לא הגיעה.");
+    /** "yyyy-MM-dd" ליום; בלי תאריך - היום. ימים שעוד לא הגיעו נדחים. */
+    static long day(Data.Now now, String date) throws No {
+        if (date == null) return now.rd;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d{4})-(\\d{1,2})-(\\d{1,2})").matcher(date.trim());
+        int y = 0, mo = 0, dd = 0;
+        if (m.matches()) {
+            y = Integer.parseInt(m.group(1));
+            mo = Integer.parseInt(m.group(2));
+            dd = Integer.parseInt(m.group(3));
+        }
+        if (mo < 1 || mo > 12 || dd < 1 || dd > 31) throw new No("bad_date", "לא הבנתי באיזה יום מדובר.");
+        long rd = HebDate.fixedFromGregorian(y, mo, dd);
+        if (rd > now.rd) throw new No("future", "היום הזה עוד לא הגיע.");
+        return rd;
+    }
+
+    private static String when(Data.Now now, long rd) {
+        return rd == now.rd ? "היום" : rd == now.rd - 1 ? "אתמול" : "ביום " + Span.dayTitle(rd);
+    }
+
+    /** ביום שעבר אין "עכשיו", ולכן צריך לומר שעה. */
+    private static int minute(Data d, String id, Data.Now now, long rd, String time, int prev) throws No {
+        if (time == null || time.trim().length() == 0) {
+            if (rd == now.rd) return now.min;
+            throw new No("need_time", "באיזו שעה? ביום שעבר צריך לומר גם את השעה.");
+        }
+        int t = Calc.place(d.def(id, rd), parse(time), prev);
+        if (rd == now.rd && t > now.min) throw new No("future", "השעה " + Calc.hm(t) + " עוד לא הגיעה.");
         return t;
     }
 
     /** late = איחור שנאמר בדקות, או -1. הוא קובע את שעת ההגעה, כשלא נאמרה שעה. */
-    static Did arrive(Data d, Data.Now now, String id, String time, int late, boolean excused) throws No {
+    static Did arrive(Data d, Data.Now now, long rd, String id, String time, int late, boolean excused) throws No {
         Data.Seder s = seder(d, id);
-        Calc.Def f = d.def(id, now.rd);
-        Data.Rec r = d.rec(now.rd, id);
+        Calc.Def f = d.def(id, rd);
+        Data.Rec r = d.rec(rd, id);
         Did o = new Did();
         o.name = s.name;
-        o.rd = now.rd;
+        o.rd = rd;
         if (r != null && !r.ev.isEmpty()) {
             o.already = true;
             o.min = r.ev.get(0);
-            Calc.Eval v = d.eval(now.rd, id, now);
+            Calc.Eval v = d.eval(rd, id, now);
             if (excused && v.isLate && !r.ok) {
-                Map<String, Data.Rec> before = copy(d, now.rd, id);
+                Map<String, Data.Rec> before = copy(d, rd, id);
                 r.ok = true;
                 done(d, o, "excuse", id, before);
             }
         } else {
-            if (f == null || !d.runs(id, now.rd)) throw new No("not_today", "היום " + s.name + " לא מתקיים. אפשר לרשום אותו בתוך האפליקציה.");
-            if (r != null && r.absent) throw new No("absent", s.name + " מסומן היום כחיסור. אפשר לשנות בתוך האפליקציה.");
+            if (f == null || !d.runs(id, rd)) throw new No("not_today", s.name + " לא מתקיים " + when(now, rd) + ". אפשר לרשום אותו בתוך האפליקציה.");
+            if (r != null && r.absent) throw new No("absent", s.name + " מסומן " + when(now, rd) + " כחיסור. אפשר לשנות בתוך האפליקציה.");
             if (time == null && late >= 0) {
                 o.min = f.start + late;
-                if (o.min > now.min) throw new No("future", "איחור כזה הוא הגעה ב-" + Calc.hm(o.min) + ", והשעה עוד לא הגיעה.");
-            } else o.min = minute(d, id, now, time, -1);
+                if (rd == now.rd && o.min > now.min) throw new No("future", "איחור כזה הוא הגעה ב-" + Calc.hm(o.min) + ", והשעה עוד לא הגיעה.");
+            } else o.min = minute(d, id, now, rd, time, -1);
             if (o.min >= f.end) throw new No("ended", s.name + " נגמר ב-" + Calc.hm(f.end) + ". באיזו שעה הייתה ההגעה?");
             if (o.min < f.start - 60) throw new No("too_early", s.name + " מתחיל רק ב-" + Calc.hm(f.start) + ". לא רשמתי הגעה.");
             // סדר אחר שנשאר פתוח נסגר, כמו בלחיצה באפליקציה
             String other = null;
-            for (Data.Seder x : d.seders) {
-                Data.Rec q = d.rec(now.rd, x.id);
+            if (rd == now.rd) for (Data.Seder x : d.seders) {
+                Data.Rec q = d.rec(rd, x.id);
                 if (x.id.equals(id) || q == null || !Calc.isOpen(q.ev) || q.ev.get(q.ev.size() - 1) > o.min) continue;
                 other = x.id;
                 o.closed = x.name;
             }
-            Map<String, Data.Rec> before = copy(d, now.rd, id, other);
-            if (other != null) d.rec(now.rd, other).ev.add(o.min);
-            r = d.edit(now.rd, id);
+            Map<String, Data.Rec> before = copy(d, rd, id, other);
+            if (other != null) d.rec(rd, other).ev.add(o.min);
+            r = d.edit(rd, id);
             r.ev.add(o.min);
             r.auto = r.absent = r.ok = false;
-            r.ok = excused && d.eval(now.rd, id, now).isLate;
+            if (rd != now.rd) end(r, f);
+            r.ok = excused && d.eval(rd, id, now).isLate;
             done(d, o, "arrive", id, before);
         }
-        Calc.Eval v = d.eval(now.rd, id, now);
+        Calc.Eval v = d.eval(rd, id, now);
         o.late = v.late;
         o.after = v.lateRaw;
         o.excused = v.lateOk;
@@ -126,20 +151,20 @@ final class Link {
     }
 
     /** id = null: הסדר שפתוח עכשיו. */
-    static Did leave(Data d, Data.Now now, String id, String time) throws No {
-        if (id == null) {
+    static Did leave(Data d, Data.Now now, long rd, String id, String time) throws No {
+        if (id == null && rd == now.rd) {
             for (Data.Seder x : d.seders) {
-                Data.Rec q = d.rec(now.rd, x.id);
+                Data.Rec q = d.rec(rd, x.id);
                 if (q != null && Calc.isOpen(q.ev)) id = x.id;
             }
             if (id == null) throw new No("none_open", "אין סדר פתוח עכשיו.");
         }
         Data.Seder s = seder(d, id);
-        Data.Rec r = d.rec(now.rd, id);
-        if (r == null || r.ev.isEmpty()) throw new No("no_arrival", "עוד לא נרשמה היום הגעה ל" + s.name + ".");
+        Data.Rec r = d.rec(rd, id);
+        if (r == null || r.ev.isEmpty()) throw new No("no_arrival", "לא רשומה " + when(now, rd) + " הגעה ל" + s.name + ".");
         Did o = new Did();
         o.name = s.name;
-        o.rd = now.rd;
+        o.rd = rd;
         int last = r.ev.get(r.ev.size() - 1);
         boolean open = Calc.isOpen(r.ev);
         // יציאה שנרשמה לבד בסוף הסדר היא ניחוש, ושעה שנאמרה מתקנת אותה
@@ -149,9 +174,9 @@ final class Link {
             o.min = last;
         } else {
             int in = open ? last : r.ev.get(r.ev.size() - 2);
-            o.min = minute(d, id, now, time, in);
+            o.min = minute(d, id, now, rd, time, in);
             if (o.min < in) throw new No("before_arrival", "ההגעה ל" + s.name + " רשומה ב-" + Calc.hm(in) + ", אחרי " + Calc.hm(o.min) + ".");
-            Map<String, Data.Rec> before = copy(d, now.rd, id);
+            Map<String, Data.Rec> before = copy(d, rd, id);
             if (fix) r.ev.remove(r.ev.size() - 1);
             r.ev.add(o.min);
             r.auto = false;
@@ -168,13 +193,13 @@ final class Link {
     }
 
     /** חזרה אחרי יציאה באמצע. בלי יציאה רשומה - no_leave, והעוזר מציע לפתוח את מסך התיקון. */
-    static Did back(Data d, Data.Now now, String id, String time) throws No {
+    static Did back(Data d, Data.Now now, long rd, String id, String time) throws No {
         Data.Seder s = seder(d, id);
-        Data.Rec r = d.rec(now.rd, id);
-        if (r == null || r.ev.isEmpty()) throw new No("no_arrival", "עוד לא נרשמה היום הגעה ל" + s.name + ".");
+        Data.Rec r = d.rec(rd, id);
+        if (r == null || r.ev.isEmpty()) throw new No("no_arrival", "לא רשומה " + when(now, rd) + " הגעה ל" + s.name + ".");
         Did o = new Did();
         o.name = s.name;
-        o.rd = now.rd;
+        o.rd = rd;
         int last = r.ev.get(r.ev.size() - 1);
         if (Calc.isOpen(r.ev)) {
             if (r.ev.size() == 1) throw noLeave(s);
@@ -182,19 +207,50 @@ final class Link {
             o.min = last;
         } else {
             if (r.auto) throw noLeave(s);
-            Calc.Def f = d.def(id, now.rd);
-            o.min = minute(d, id, now, time, last);
+            Calc.Def f = d.def(id, rd);
+            o.min = minute(d, id, now, rd, time, last);
             if (o.min >= f.end) throw new No("ended", s.name + " נגמר ב-" + Calc.hm(f.end) + ". באיזו שעה הייתה החזרה?");
             if (o.min < last) throw new No("before_exit", "היציאה מ" + s.name + " רשומה ב-" + Calc.hm(last) + ", אחרי " + Calc.hm(o.min) + ".");
             for (Data.Seder x : d.seders) {
-                Data.Rec q = d.rec(now.rd, x.id);
+                Data.Rec q = d.rec(rd, x.id);
                 if (q != null && Calc.isOpen(q.ev)) throw new No("other_open", x.name + " עוד פתוח. קודם צריך לרשום ממנו יציאה.");
             }
-            Map<String, Data.Rec> before = copy(d, now.rd, id);
+            Map<String, Data.Rec> before = copy(d, rd, id);
             r.ev.add(o.min);
+            if (rd != now.rd) end(r, f);
             done(d, o, "back", id, before);
         }
         o.time = hhmm(o.min);
+        return o;
+    }
+
+    /** ביום שעבר סדר לא נשאר פתוח: היציאה בשעת הסוף, כמו כשהאפליקציה סוגרת לבד, ושעה שתיאמר תתקן אותה. */
+    private static void end(Data.Rec r, Calc.Def f) {
+        r.ev.add(f.end);
+        r.auto = true;
+    }
+
+    /** חיסור. לא דורס הגעה רשומה. */
+    static Did absent(Data d, Data.Now now, long rd, String id) throws No {
+        Data.Seder s = seder(d, id);
+        Data.Rec r = d.rec(rd, id);
+        Did o = new Did();
+        o.name = s.name;
+        o.rd = rd;
+        o.time = "";
+        if (r != null && r.absent) {
+            o.already = true;
+            return o;
+        }
+        if (r != null && !r.ev.isEmpty()) {
+            throw new No("has_arrival", "רשומה " + when(now, rd) + " הגעה ל" + s.name + " ב-" + Calc.hm(r.ev.get(0)) + ". לא רשמתי חיסור. אפשר לשנות בתוך האפליקציה.");
+        }
+        if (d.def(id, rd) == null || !d.runs(id, rd)) throw new No("not_today", s.name + " לא מתקיים " + when(now, rd) + ". לא רשמתי חיסור.");
+        Map<String, Data.Rec> before = copy(d, rd, id);
+        r = d.edit(rd, id);
+        r.absent = true;
+        r.auto = r.ok = false;
+        done(d, o, "absent", id, before);
         return o;
     }
 
@@ -224,11 +280,16 @@ final class Link {
         }
     }
 
-    /** מוסיף פעולה לרשימה שנשמרת. נשמרות רק פעולות של היום. */
-    static JSONArray push(JSONArray log, JSONObject x) throws JSONException {
+    /** היום שבו הפעולה נעשתה. rd הוא היום שעליו נרשם, ויכול להיות יום שעבר. */
+    private static long made(JSONObject x) throws JSONException {
+        return x.optLong("on", x.getLong("rd"));
+    }
+
+    /** מוסיף פעולה לרשימה שנשמרת. נשמרות רק פעולות שנעשו היום. */
+    static JSONArray push(JSONArray log, JSONObject x, long today) throws JSONException {
         List<JSONObject> l = new ArrayList<>();
-        for (int i = 0; i < log.length(); i++) if (log.getJSONObject(i).getLong("rd") == x.getLong("rd")) l.add(log.getJSONObject(i));
-        l.add(x);
+        for (int i = 0; i < log.length(); i++) if (made(log.getJSONObject(i)) == today) l.add(log.getJSONObject(i));
+        l.add(x.put("on", today));
         JSONArray o = new JSONArray();
         for (int i = Math.max(0, l.size() - KEEP); i < l.size(); i++) o.put(l.get(i));
         return o;
@@ -241,26 +302,27 @@ final class Link {
         JSONObject x = null;
         for (int i = log.length() - 1; i >= 0; i--) {
             JSONObject q = log.getJSONObject(i);
-            if (x == null && q.getLong("rd") == now.rd && (id == null || id.equals(q.getString("id")))) x = q;
+            if (x == null && made(q) == now.rd && (id == null || id.equals(q.getString("id")))) x = q;
             else left.put(q);
         }
         Data.Seder s = x == null ? null : d.seder(x.getString("id"));
         if (s == null) throw new No("nothing", "אין היום רישום של העוזר שאפשר לבטל" + (id == null ? "." : " ב" + d.seder(id).name + "."));
+        final long rd = x.getLong("rd");
         JSONObject before = x.getJSONObject("before"), after = x.getJSONObject("after");
         List<String> ids = new ArrayList<>();
         for (java.util.Iterator<String> it = after.keys(); it.hasNext(); ) ids.add(it.next());
         for (String k : ids) {
-            if (!Data.same(Data.recFrom(after.getJSONObject(k)), d.rec(now.rd, k))) {
+            if (!Data.same(Data.recFrom(after.getJSONObject(k)), d.rec(rd, k))) {
                 throw new No("changed", "הרישום של " + s.name + " השתנה מאז. אפשר לתקן אותו בתוך האפליקציה.");
             }
         }
-        for (String k : ids) d.put(now.rd, k, Data.recFrom(before.getJSONObject(k)));
+        for (String k : ids) d.put(rd, k, Data.recFrom(before.getJSONObject(k)));
         Did o = new Did();
         o.name = s.name;
         o.what = x.getString("what");
-        o.rd = now.rd;
+        o.rd = rd;
         o.min = x.getInt("min");
-        o.time = hhmm(o.min);
+        o.time = "absent".equals(o.what) ? "" : hhmm(o.min);
         JSONArray l = new JSONArray();
         for (int i = left.length() - 1; i >= 0; i--) l.put(left.get(i));
         o.undo = new JSONObject().put("log", l);
@@ -270,29 +332,28 @@ final class Link {
     // ---------- שאלות ----------
 
     /** הסדרים שפועלים, לפי הסדר ביום. */
-    static JSONArray seders(Data d, Data.Now now) throws JSONException {
+    static JSONArray seders(Data d, final long rd) throws JSONException {
         List<Data.Seder> l = new ArrayList<>();
         for (Data.Seder s : d.seders) {
-            Data.Hours h = d.rule(now.rd).s.get(s.id);
+            Data.Hours h = d.rule(rd).s.get(s.id);
             if (h != null && h.on) l.add(s);
         }
         final Data x = d;
-        final long rd = now.rd;
         Collections.sort(l, (a, b) -> x.def(a.id, rd).start - x.def(b.id, rd).start);
         JSONArray o = new JSONArray();
         for (Data.Seder s : l) {
-            Calc.Def f = d.def(s.id, now.rd);
-            o.put(new JSONObject().put("id", s.id).put("name", s.name).put("start", hhmm(f.start)).put("end", hhmm(f.end)).put("today", d.runs(s.id, now.rd)));
+            Calc.Def f = d.def(s.id, rd);
+            o.put(new JSONObject().put("id", s.id).put("name", s.name).put("start", hhmm(f.start)).put("end", hhmm(f.end)).put("today", d.runs(s.id, rd)));
         }
         return o;
     }
 
-    static JSONArray today(Data d, Data.Now now) throws JSONException {
+    static JSONArray today(Data d, Data.Now now, long rd) throws JSONException {
         JSONArray o = new JSONArray();
-        for (Data.Seder s : d.on(now.rd)) {
-            Data.Rec r = d.rec(now.rd, s.id);
+        for (Data.Seder s : d.on(rd)) {
+            Data.Rec r = d.rec(rd, s.id);
             boolean has = r != null && !r.ev.isEmpty();
-            Calc.Eval v = d.eval(now.rd, s.id, now);
+            Calc.Eval v = d.eval(rd, s.id, now);
             o.put(new JSONObject().put("seder", s.id).put("name", s.name).put("arrive", has ? hhmm(r.ev.get(0)) : "")
                     .put("leave", has && !Calc.isOpen(r.ev) ? hhmm(r.ev.get(r.ev.size() - 1)) : "")
                     .put("late", v.late).put("excused", r != null && r.ok && (v.lateOk || r.absent)).put("absent", r != null && r.absent));
