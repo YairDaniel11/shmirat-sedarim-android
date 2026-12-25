@@ -615,6 +615,7 @@ link(['ok=true', 'already=false', 'name=סדר ג'], 'absent', seder='c')
 link(['"absent":true'], 'today')
 link(['ok=true', 'what=absent'], 'undo')
 link(['ok=false', 'code=has_arrival'], 'absent', seder='a')
+start()  # מאנדרואיד 10 אי אפשר לפתוח מסך מהרקע, והעוזר פותח מהמסך שלו
 link('opened', 'open', screen='EDIT_DAY', seder='a', date='2026-12-22')
 time.sleep(2); shot('116-yesterday-from-assistant'); expect('שלישי', 'יום שעבר מהעוזר'); key('back')
 clock('164000')
