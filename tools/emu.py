@@ -700,7 +700,8 @@ if SDK >= 34:
     if 'רטט בלבד' not in log:
         errors.append('מצב שקט: לא נרשם רטט בלבד')
 open(f'{out}/logcat.txt', 'w', encoding='utf8').write('\n'.join(l for l in log.splitlines() if 'edarim' in l or 'AndroidRuntime' in l))
-if 'FATAL EXCEPTION' in log and PKG in log[log.find('FATAL EXCEPTION'):][:4000]:
+# רק קריסה של האפליקציה: מסך הבית של 4.4 המדומה קורס לפעמים לבד
+if any(f'Process: {PKG}' in x[:400] for x in log.split('FATAL EXCEPTION')[1:]):
     errors.append('קריסה')
     print(log[log.find('FATAL EXCEPTION') - 200:][:4000])
 print(sh('cat /sdcard/Ozer/sedarim-log.txt') if SDK < 29 else '')
