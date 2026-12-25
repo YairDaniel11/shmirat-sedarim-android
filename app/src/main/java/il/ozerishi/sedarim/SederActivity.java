@@ -266,14 +266,14 @@ public final class SederActivity extends BaseActivity {
     }
 
     private void delete() {
-        ui.confirm("מחיקת הסדר", name + " יימחק מההגדרות.", "מחיקה", "ביטול", () -> {
+        ui.confirmRisky("מחיקת הסדר", name + " יימחק מההגדרות.", "מחיקה", () -> {
             Data d = Store.get(this);
             d.seders.remove(d.seder(id));
             for (Data.Rule r : d.rules) r.s.remove(id);
             for (Data.Period p : d.periods) p.hours.remove(id);
             for (Pay.Kollel k : d.kollels) k.seders.remove(id);
             done();
-        }, null);
+        });
     }
 
     @Override void onSoftLeft() {

@@ -18,6 +18,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -264,11 +265,34 @@ final class Ui {
     }
 
     /**
+     * שורת כפתורים שהכניסה אליה, מלמעלה או מלמטה, היא תמיד לכפתור הראשי. בלי זה חץ למטה מגיע לכפתור הקרוב,
+     * ובשורה מימין לשמאל זה "ביטול". בתוך השורה עוברים בחצים לצדדים.
+     */
+    static final class Bar extends LinearLayout {
+        View main;
+
+        Bar(Context c) {
+            super(c);
+            setOrientation(HORIZONTAL);
+        }
+
+        @Override public void addFocusables(java.util.ArrayList<View> l, int direction, int mode) {
+            if (main == null || hasFocus() || !main.isFocusable()) super.addFocusables(l, direction, mode);
+            else main.addFocusables(l, direction, mode);
+        }
+
+        @Override protected boolean onRequestFocusInDescendants(int direction, android.graphics.Rect r) {
+            return main != null && main.requestFocus(direction, r) || super.onRequestFocusInDescendants(direction, r);
+        }
+    }
+
+    /**
      * שורת כפתורים לחלון: כל הכפתורים באותו רוחב ומתחלקים על כל הרוחב. הסדר משמאל לימין (פריסה קבועה,
      * בלי קשר לכיוון הטקסט): אישור/שמירה משמאל, כפתור נוסף באמצע, ביטול מימין.
      */
-    LinearLayout bar(TextView... leftToRight) {
-        LinearLayout b = row();
+    Bar bar(TextView... leftToRight) {
+        Bar b = new Bar(ctx);
+        b.main = leftToRight[0];
         if (Build.VERSION.SDK_INT >= 17) b.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         b.setPadding(dp(16), dp(4), dp(16), dp(4));
         for (int i = 0; i < leftToRight.length; i++) {
@@ -386,46 +410,88 @@ final class Ui {
         return d;
     }
 
-    /** הודעה עם כפתור סגירה (למשל אודות). */
+    /** הודעה עם כפתור סגירה. טקסט ארוך (עזרה, אודות) נפתח בתחילתו. */
     Dialog message(String title, CharSequence body) {
-        return message(title, body, false);
-    }
-
-    /**
-     * fromTop: טקסט ארוך (למשל הסבר ועזרה) - המיקוד על הגלילה ולא על "סגירה", כדי שהתצוגה תתחיל מלמעלה
-     * ומקשי החצים יגללו (בסוף הטקסט - חץ למטה מגיע לכפתור).
-     */
-    Dialog message(String title, CharSequence body, boolean fromTop) {
         LinearLayout inner = column();
         TextView t = text(body, 15, onSurfaceVariant, false);
         t.setPadding(dp(16), 0, dp(16), dp(12));
         inner.addView(t);
-        final ScrollView sv = new ScrollView(ctx);
+        ScrollView sv = new ScrollView(ctx);
         sv.addView(inner);
-        if (fromTop) {
-            sv.setFocusable(true);
-            sv.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
-        }
         final Dialog d = base(title, sv);
         TextView ok = filled("סגירה");
         ok.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { d.dismiss(); }
         });
         inner.addView(bar(ok));
-        d.show();
-        if (fromTop) {
-            sv.requestFocus();
-            sv.post(new Runnable() {
-                @Override public void run() { sv.scrollTo(0, 0); }
-            });
-        } else {
-            ok.requestFocus();
-        }
+        open(d, sv, ok);
         return d;
     }
 
-    /** שאלה עם שני כפתורים (למשל "עדכן כעת" / "אחר כך"). */
-    Dialog confirm(String title, String body, String yes, String no, final Runnable onYes, final Runnable onNo) {
+    /**
+     * פותח חלון של טקסט וכפתורים. כשהכול נכנס בחלון, המיקוד על הכפתור. כשצריך לגלול, המיקוד על הטקסט:
+     * החלון נפתח בתחילתו, החצים גוללים, ובסוף הטקסט חץ למטה מגיע לכפתורים.
+     */
+    private void open(Dialog d, final ScrollView sv, final View button) {
+        sv.setFocusable(true);
+        sv.setFocusableInTouchMode(true);
+        sv.setDescendantFocusability(ViewGroup.FOCUS_BEFORE_DESCENDANTS);
+        if (Build.VERSION.SDK_INT >= 26) sv.setDefaultFocusHighlightEnabled(false);
+        sv.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            private boolean done;
+
+            @Override public void onGlobalLayout() {
+                if (done || sv.getHeight() == 0) return;
+                done = true;
+                if (sv.getChildAt(0).getHeight() > sv.getHeight()) return;
+                sv.setFocusable(false);
+                first(button);
+            }
+        });
+        d.show();
+        sv.requestFocus();
+    }
+
+    /**
+     * המיקוד הראשון של חלון. במכשיר מקשים הוא מוצג גם אחרי נגיעה במסך, כך שהלחיצה הראשונה כבר פועלת עליו.
+     * כשהמיקוד עובר הלאה הכפתור חוזר להיות רגיל, אחרת נגיעה בו הייתה רק ממקדת.
+     */
+    void first(View v) {
+        if (BaseActivity.keypad(ctx)) {
+            v.setFocusableInTouchMode(true);
+            v.setOnFocusChangeListener((x, has) -> {
+                if (!has) x.setFocusableInTouchMode(false);
+            });
+        }
+        v.requestFocus();
+    }
+
+    /** טקסט שבו שורה שמתחילה ב-# היא כותרת: מודגשת ובצבע הטקסט הראשי. */
+    CharSequence headed(String s) {
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+        for (String line : s.split("\n", -1)) {
+            if (b.length() > 0) b.append('\n');
+            boolean h = line.startsWith("#");
+            int from = b.length();
+            b.append(h ? line.substring(1) : line);
+            if (!h) continue;
+            b.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), from, b.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            b.setSpan(new android.text.style.ForegroundColorSpan(onSurface), from, b.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        return b;
+    }
+
+    /** שאלה עם שני כפתורים, והמיקוד על הראשון (למשל "לשנות שעות" / "מתאים לי"). */
+    Dialog confirm(String title, String body, String yes, String no, Runnable onYes, Runnable onNo) {
+        return confirm(title, body, yes, no, onYes, onNo, false);
+    }
+
+    /** שאלה לפני מחיקה או החלפה של רישומים: המיקוד על "ביטול", כדי שלחיצה בלי כוונה לא תמחק. */
+    Dialog confirmRisky(String title, String body, String yes, Runnable onYes) {
+        return confirm(title, body, yes, "ביטול", onYes, null, true);
+    }
+
+    private Dialog confirm(String title, String body, String yes, String no, final Runnable onYes, final Runnable onNo, boolean risky) {
         LinearLayout inner = column();
         TextView t = text(body, 15, onSurfaceVariant, false);
         t.setPadding(dp(16), 0, dp(16), dp(12));
@@ -452,9 +518,10 @@ final class Ui {
                 if (onNo != null) onNo.run();
             }
         });
-        inner.addView(bar(ok, later));
-        d.show();
-        ok.requestFocus();
+        Bar bar = bar(ok, later);
+        if (risky) bar.main = later;
+        inner.addView(bar);
+        open(d, sv, bar.main);
         return d;
     }
 

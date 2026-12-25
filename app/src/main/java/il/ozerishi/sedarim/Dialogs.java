@@ -112,9 +112,6 @@ final class Dialogs {
         }
         TextView ok = ui.filled("אישור");
         ok.setTag("ok");
-        // מהשורה האחרונה יורדים לאישור, ולא לביטול
-        ok.setId(1);
-        inner.getChildAt(items.length - 1).setNextFocusDownId(1);
         ok.setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) {
                 holder[0].dismiss();

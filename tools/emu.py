@@ -120,6 +120,32 @@ def refuse(text, where=''):
         print('ok', where, 'בלי', text)
 
 
+def focused():
+    """הכיתוב של מה שבמיקוד"""
+    for n in dump().iter('node'):
+        if n.get('focused') == 'true':
+            return ' '.join(x.get('text') for x in n.iter('node') if x.get('text'))
+    return ''
+
+
+def focus(text, where):
+    f = focused()
+    if f != text:
+        errors.append(f'{where}: המיקוד על "{f[:40]}" ולא על "{text}"')
+        print('FOCUS FAILED', where, repr(f[:200]), 'instead of', repr(text))
+    else:
+        print('ok', where, 'מיקוד על', text)
+
+
+def walk(text, where, most=40):
+    """יורד בחצים עד סוף המסך: שורת הכפתורים צריכה להתחיל בכפתור הראשי"""
+    for _ in range(most):
+        if focused() in (text, 'ביטול'):
+            break
+        key('down')
+    focus(text, where)
+
+
 def prefs(**kv):
     """כותב העדפות, אחרי הפעלה ראשונה."""
     sh(f'am force-stop {PKG}')
@@ -301,6 +327,8 @@ else:
 time.sleep(1)
 expect('נרשמה יציאה', 'יציאה')
 shot('50-left')
+if mode == 'keys':
+    tap('היום')  # נגיעה לפני התזכורת: המיקוד צריך להיות על "הגעתי" גם אז, והלחיצה הראשונה רושמת
 sh('input keyevent 3')
 clock('155950')
 print(sh(f'dumpsys alarm | grep -A3 {PKG} | head -20'))
@@ -308,6 +336,7 @@ time.sleep(25)
 shot('51-reminder')
 if mode == 'keys':
     expect('הגעת?', 'תזכורת')
+    focus('הגעתי', 'תזכורת')
     key('ok')
 else:
     sh('cmd statusbar expand-notifications')
@@ -433,6 +462,20 @@ if mode == 'keys':
     expect('אישור | יציאה', 'לפני נגיעה')
     tap('היום'); time.sleep(1); shot('87-first-touch')
     refuse('אישור', 'אחרי נגיעה')
+    # המיקוד הראשון: שורת הכפתורים מתחילה בשמירה, וטקסט ארוך נפתח בתחילתו
+    prefs(welcomed=True, keyed=True)
+    start()
+    key('pound', 'ok', 'ok'); time.sleep(1)
+    walk('שמירה', 'תיקון סדר'); shot('88-edit-save')
+    key('right'); focus('ביטול', 'ימינה משמירה'); key('left'); focus('שמירה', 'שמאלה מביטול')
+    key('back', 'back', 'star', 'star'); time.sleep(1)
+    press('הוספת סדר'); time.sleep(1)
+    walk('שמירה', 'סדר חדש'); shot('88-new-save')
+    key('back'); time.sleep(1)
+    press('עזרה'); time.sleep(1); shot('89-help'); refuse('סגירה', 'עזרה נפתחת בתחילתה')
+    key('down', 'down'); shot('89-help-down'); walk('סגירה', 'סוף העזרה'); shot('89-help-end'); key('ok'); time.sleep(1)
+    press('אודות'); time.sleep(1); refuse('סגירה', 'אודות נפתח בתחילתו'); walk('סגירה', 'סוף האודות'); shot('89-about-end'); key('ok'); time.sleep(1)
+    refuse('סגירה', 'אודות נסגר')
     prefs(welcomed=True)
 
 # ---------- צפי תשלום, איחור מאושר, והחיבור לעוזר ----------
@@ -503,6 +546,12 @@ if any('ממתי זה נכון' in t for t in texts()):
     tap('גם על חודשים')
     time.sleep(1)
 expect('הכולל שלי', 'הגדרות אחרי שמירה')
+# מחיקה: המיקוד על "ביטול"
+press('הכולל שלי'); time.sleep(1); press('מחיקת הכולל'); time.sleep(1); shot('106-delete')
+if mode == 'keys':
+    focus('ביטול', 'מחיקת כולל')
+tap('ביטול'); expect('מחיקת הכולל', 'ביטול המחיקה'); key('back'); time.sleep(1)
+expect('הכולל שלי', 'הכולל לא נמחק')
 if mode == 'keys':
     # מכשיר מקשים שלא נגעו בו: הכול במקשים
     prefs(welcomed=True, keyed=True)
@@ -610,9 +659,9 @@ if release:
     time.sleep(3)
     shot('91-release-fresh')
     expect('9:00', 'התקנה נקייה של release')
-    # עדכון מעל הגרסה הציבורית 1.0, עם רישום שנעשה בה
+    # עדכון מעל הגרסה הציבורית 1.1, עם רישום שנעשה בה
     import urllib.request
-    urllib.request.urlretrieve('https://github.com/YairDaniel11/shmirat-sedarim-android/releases/download/v1.0/shmirat-sedarim.apk', '/tmp/public.apk')
+    urllib.request.urlretrieve('https://github.com/YairDaniel11/shmirat-sedarim-android/releases/download/v1.1/shmirat-sedarim.apk', '/tmp/public.apk')
     adb('uninstall', PKG)
     print('PUBLIC', adb('install', '/tmp/public.apk'))
     if SDK >= 33:
@@ -623,7 +672,7 @@ if release:
     time.sleep(1)
     key('ok') if mode == 'keys' else tap('הגעתי')
     time.sleep(1)
-    expect('בפנים מ-12:2', 'רישום בגרסה 1.0')
+    expect('בפנים מ-12:2', 'רישום בגרסה 1.1')
     print(sh(f'dumpsys package {PKG} | grep versionName'))
     print('UPDATE', adb('install', '-r', release))
     print(sh(f'dumpsys package {PKG} | grep versionName'))

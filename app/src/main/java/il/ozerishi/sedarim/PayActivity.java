@@ -335,12 +335,12 @@ public final class PayActivity extends BaseActivity {
     }
 
     private void delete() {
-        ui.confirm("מחיקת הכולל", name + " וצפי התשלום שלו יימחקו. הרישומים של הסדרים נשארים.", "מחיקה", "ביטול", () -> {
+        ui.confirmRisky("מחיקת הכולל", name + " וצפי התשלום שלו יימחקו. הרישומים של הסדרים נשארים.", "מחיקה", () -> {
             Data d = Store.get(this);
             d.kollels.remove(d.kollel(id));
             Store.save(this);
             finish();
-        }, null);
+        });
     }
 
     @Override void onSoftLeft() {

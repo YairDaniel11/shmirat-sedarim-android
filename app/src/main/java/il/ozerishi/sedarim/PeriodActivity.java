@@ -101,11 +101,11 @@ public final class PeriodActivity extends BaseActivity {
                 });
             }
         }
-        if (index >= 0) row("מחיקת התקופה", "", () -> ui.confirm("מחיקת התקופה", "השעות הרגילות יחזרו לימים האלה. הרישומים נשארים.", "מחיקה", "ביטול", () -> {
+        if (index >= 0) row("מחיקת התקופה", "", () -> ui.confirmRisky("מחיקת התקופה", "השעות הרגילות יחזרו לימים האלה. הרישומים נשארים.", "מחיקה", () -> {
             d.periods.remove(index);
             Store.save(this);
             finish();
-        }, null));
+        }));
         TextView ok = ui.filled("שמירה"), no = ui.tonal("ביטול");
         ok.setOnClickListener(v -> save());
         no.setOnClickListener(v -> finish());

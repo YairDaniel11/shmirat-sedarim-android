@@ -263,8 +263,8 @@ final class MonthScreen extends Screen implements MonthView.Listener {
         for (long x : cal.marked) for (Data.Seder s : which) if (Data.written(d.rec(x, s.id))) has++;
         if (kind == 3) {
             if (has == 0) a.toast("אין רישומים בימים המסומנים");
-            else ui.confirm("מחיקת רישומים", "יימחקו " + (has == 1 ? "רישום אחד" : has + " רישומים") + " מהימים המסומנים.", "מחיקה", "ביטול",
-                    () -> apply(d, now, which, kind, in, out, true), null);
+            else ui.confirmRisky("מחיקת רישומים", "יימחקו " + (has == 1 ? "רישום אחד" : has + " רישומים") + " מהימים המסומנים.", "מחיקה",
+                    () -> apply(d, now, which, kind, in, out, true));
         } else if (has > 0) {
             ui.choose((has == 1 ? "סדר אחד כבר רשום" : has + " סדרים כבר רשומים") + " בימים האלה", new String[]{"למלא רק מה שחסר", "להחליף גם אותם"}, 0,
                     i -> apply(d, now, which, kind, in, out, i == 1));

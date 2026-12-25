@@ -20,6 +20,8 @@ import android.widget.Toast;
 public final class RemindActivity extends Activity {
     private static RemindActivity open;
     private String key;
+    private Ui ui;
+    private View main;
 
     static void close() {
         if (open != null) open.finish();
@@ -55,11 +57,12 @@ public final class RemindActivity extends Activity {
             finish();
             return;
         }
-        Ui ui = new Ui(this);
+        ui = new Ui(this);
         getWindow().setBackgroundDrawable(new ColorDrawable(0x99000000));
         LinearLayout card = ui.card(ui.surfaceHigh);
         if (Build.VERSION.SDK_INT >= 17) card.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
         card.setClickable(true);
+        card.setFocusable(false);
         card.addView(ui.text(t[0], 21, ui.onSurface, true));
         TextView sub = ui.text(t[1], 16, ui.onSurfaceVariant, false);
         sub.setPadding(0, ui.dp(2), 0, ui.dp(12));
@@ -84,7 +87,14 @@ public final class RemindActivity extends Activity {
         root.addView(card, new FrameLayout.LayoutParams(w, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
         root.setBackgroundColor(Color.TRANSPARENT);
         setContentView(root);
-        yes.requestFocus();
+        main = yes;
+        ui.first(yes);
+    }
+
+    /** המסך נדלק או נפתח מעל אפליקציה אחרת: המיקוד מתחיל תמיד ב"הגעתי". */
+    @Override public void onWindowFocusChanged(boolean has) {
+        super.onWindowFocusChanged(has);
+        if (has && main != null) ui.first(main);
     }
 
     private void on(View v, final String what) {
