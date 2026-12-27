@@ -1,0 +1,740 @@
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@19d4e; boundsInParent: Rect(0, 0 - 216, 17); boundsInScreen: Rect(12, 751 - 228, 768); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: 10 דקות; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1a10f; boundsInParent: Rect(0, 0 - 240, 47); boundsInScreen: Rect(0, 773 - 240, 820); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1a4d0; boundsInParent: Rect(0, 0 - 216, 20); boundsInScreen: Rect(12, 778 - 228, 798); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: בדיקת תזכורת; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1a891; boundsInParent: Rect(0, 0 - 216, 17); boundsInScreen: Rect(12, 798 - 228, 815); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: רטט וצליל, כמו בתזכורת אמיתית; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1ac52; boundsInParent: Rect(0, 0 - 216, 17); boundsInScreen: Rect(12, 1162 - 228, 1179); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: מגיבוי, או מהתוסף "שמירת סדרים" לאוצריא; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1b013; boundsInParent: Rect(0, 0 - 240, 27); boundsInScreen: Rect(0, 819 - 240, 846); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: מראה; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1b3d4; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 846 - 240, 892); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1b795; boundsInParent: Rect(0, 0 - 216, 19); boundsInScreen: Rect(12, 851 - 228, 870); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: צבע; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1bb56; boundsInParent: Rect(0, 0 - 216, 17); boundsInScreen: Rect(12, 870 - 228, 887); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: כחול; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1bf17; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 892 - 240, 938); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1c2d8; boundsInParent: Rect(0, 0 - 216, 19); boundsInScreen: Rect(12, 897 - 228, 916); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: רקע; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1c699; boundsInParent: Rect(0, 0 - 216, 17); boundsInScreen: Rect(12, 916 - 228, 933); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: לפי המערכת; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1ca5a; boundsInParent: Rect(0, 0 - 240, 47); boundsInScreen: Rect(0, 938 - 240, 985); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1ce1b; boundsInParent: Rect(0, 0 - 216, 20); boundsInScreen: Rect(12, 943 - 228, 963); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: גודל הכתב; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1d1dc; boundsInParent: Rect(0, 0 - 216, 17); boundsInScreen: Rect(12, 962 - 228, 979); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: רגיל; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1d59d; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 984 - 240, 1030); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1d95e; boundsInParent: Rect(0, 0 - 216, 19); boundsInScreen: Rect(12, 989 - 228, 1008); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: שורת המקשים למטה; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1dd1f; boundsInParent: Rect(0, 0 - 216, 17); boundsInScreen: Rect(12, 1008 - 228, 1025); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: מוצגת; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1e0e0; boundsInParent: Rect(0, 0 - 240, 27); boundsInScreen: Rect(0, 1030 - 240, 1057); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: גיבוי; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1e4a1; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 1057 - 240, 1103); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1e862; boundsInParent: Rect(0, 0 - 216, 19); boundsInScreen: Rect(12, 1062 - 228, 1081); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: גיבוי לבד; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1ec23; boundsInParent: Rect(0, 0 - 216, 17); boundsInScreen: Rect(12, 1081 - 228, 1098); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: פועל, אחרי כל שינוי; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1efe4; boundsInParent: Rect(0, 0 - 240, 35); boundsInScreen: Rect(0, 1103 - 240, 1138); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1f3a5; boundsInParent: Rect(0, 0 - 216, 20); boundsInScreen: Rect(12, 1108 - 228, 1128); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: גיבוי עכשיו; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1f766; boundsInParent: Rect(0, 0 - 240, 47); boundsInScreen: Rect(0, 1138 - 240, 1185); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1fb27; boundsInParent: Rect(0, 0 - 216, 20); boundsInScreen: Rect(12, 1143 - 228, 1163); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: שחזור או ייבוא; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@1fee8; boundsInParent: Rect(0, 0 - 240, 27); boundsInScreen: Rect(0, 1184 - 240, 1211); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: כללי; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@202a9; boundsInParent: Rect(0, 0 - 240, 35); boundsInScreen: Rect(0, 1211 - 240, 1246); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@2066a; boundsInParent: Rect(0, 0 - 216, 20); boundsInScreen: Rect(12, 1216 - 228, 1236); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: עזרה; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@20a2b; boundsInParent: Rect(0, 0 - 240, 47); boundsInScreen: Rect(0, 1246 - 240, 1293); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@20dec; boundsInParent: Rect(0, 0 - 216, 20); boundsInScreen: Rect(12, 1251 - 228, 1271); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: אודות; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 E/AccessibilityNodeInfoCache(13170): Disconneced node: android.view.accessibility.AccessibilityNodeInfo@211ad; boundsInParent: Rect(0, 0 - 216, 17); boundsInScreen: Rect(12, 1270 - 228, 1287); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: גרסה ‎v1.3 (35)‎; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:18.050 D/AndroidRuntime(13170): Shutting down VM
+12-23 21:32:18.280 D/AndroidRuntime(13185): 
+12-23 21:32:18.280 D/AndroidRuntime(13185): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:18.280 D/AndroidRuntime(13185): CheckJNI is ON
+12-23 21:32:18.310 D/AndroidRuntime(13185): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 21:32:19.330 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@8784; boundsInParent: Rect(1048576, 0 - 1048576, 17); boundsInScreen: Rect(5, 26 - 5, 43); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@137f3; boundsInParent: Rect(0, 0 - 216, 17); boundsInScreen: Rect(12, 302 - 228, 319); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: למשל בין הזמנים, או שעות מיוחדות באלול; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13bb4; boundsInParent: Rect(0, 0 - 240, 27); boundsInScreen: Rect(0, 324 - 240, 351); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: לוח וחישוב; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@13f75; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 351 - 240, 397); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@14ab8; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 397 - 240, 443); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@155fb; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 443 - 240, 489); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1613e; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 489 - 240, 535); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@16c81; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 535 - 240, 581); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@177c4; boundsInParent: Rect(0, 0 - 240, 27); boundsInScreen: Rect(0, 581 - 240, 608); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: צפי תשלום; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:24.730 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 2369
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@17b85; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 608 - 240, 654); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:24.760 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=2381 uid=10052 gids={50052, 1028, 1015}
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@186c8; boundsInParent: Rect(0, 0 - 240, 27); boundsInScreen: Rect(0, 654 - 240, 681); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: תזכורות; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@18a89; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 681 - 240, 727); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@195cc; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 727 - 240, 773); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1a10f; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 773 - 240, 819); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1b013; boundsInParent: Rect(0, 0 - 240, 27); boundsInScreen: Rect(0, 819 - 240, 846); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: מראה; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1b3d4; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 846 - 240, 892); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1bf17; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 892 - 240, 938); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1ca5a; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 938 - 240, 984); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1d59d; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 984 - 240, 1030); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1e0e0; boundsInParent: Rect(0, 0 - 240, 27); boundsInScreen: Rect(0, 1030 - 240, 1057); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: גיבוי; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1e4a1; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 1057 - 240, 1103); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1efe4; boundsInParent: Rect(0, 0 - 240, 35); boundsInScreen: Rect(0, 1103 - 240, 1138); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1f766; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 1138 - 240, 1184); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@1fee8; boundsInParent: Rect(0, 0 - 240, 27); boundsInScreen: Rect(0, 1184 - 240, 1211); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: כללי; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@202a9; boundsInParent: Rect(0, 0 - 240, 35); boundsInScreen: Rect(0, 1211 - 240, 1246); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 I/AccessibilityNodeInfoDumper(13185): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@20a2b; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 1246 - 240, 1292); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:19.340 D/AndroidRuntime(13185): Shutting down VM
+12-23 21:32:19.570 D/AndroidRuntime(13199): 
+12-23 21:32:19.570 D/AndroidRuntime(13199): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:19.570 D/AndroidRuntime(13199): CheckJNI is ON
+12-23 12:20:45.700 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 2563
+12-23 12:20:45.700 I/ActivityManager( 1557): Killing 2381:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:45.700 W/ActivityManager( 1557): Force removing ActivityRecord{ad14c758 u0 il.ozerishi.sedarim/.MainActivity t4}: app died, no saved state
+12-23 12:20:45.710 I/WindowState( 1557): WIN DEATH: Window{ad13f410 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:47.270 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 2595
+12-23 12:20:47.280 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=2606 uid=10052 gids={50052, 1028, 1015}
+12-23 21:32:19.610 D/AndroidRuntime(13199): Calling main entry com.android.commands.input.Input
+12-23 21:32:19.610 D/AndroidRuntime(13199): Shutting down VM
+12-23 12:21:09.230 I/ActivityManager( 1557): START u0 {cmp=il.ozerishi.sedarim/.EditActivity (has extras)} from pid 2606
+12-23 12:22:05.380 I/ActivityManager( 1557): START u0 {cmp=il.ozerishi.sedarim/.SederActivity (has extras)} from pid 2606
+12-23 12:59:02.660 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 3915
+12-23 16:00:00.000 I/ActivityManager( 1557): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid 2606
+12-23 16:00:00.030 I/ActivityManager( 1557): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid -1
+12-23 16:00:20.350 W/ActivityManager( 1557): Duplicate finish request for ActivityRecord{ad61fff8 u0 il.ozerishi.sedarim/.RemindActivity t6 f}
+12-23 16:00:20.360 W/ActivityManager( 1557): Duplicate finish request for ActivityRecord{ad61fff8 u0 il.ozerishi.sedarim/.RemindActivity t6 f}
+12-23 16:00:24.270 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 4091
+12-23 19:00:00.000 I/ActivityManager( 1557): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid 2606
+12-23 19:00:00.010 I/ActivityManager( 1557): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid -1
+12-23 20:15:00.050 I/ActivityManager( 1557): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid 2606
+12-23 20:15:01.370 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 4187
+12-23 20:15:01.370 I/ActivityManager( 1557): Killing 2606:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 20:15:01.370 W/ActivityManager( 1557): Force removing ActivityRecord{ad32c758 u0 il.ozerishi.sedarim/.RemindActivity t7}: app died, no saved state
+12-23 20:15:01.370 I/ActivityManager( 1557):   Force finishing activity ActivityRecord{ad18d4c8 u0 il.ozerishi.sedarim/.MainActivity t5}
+12-23 21:32:19.660 I/ActivityManager( 1557): Displayed il.ozerishi.sedarim/.SederActivity: +39ms
+12-23 20:15:01.380 W/WindowManager( 1557): This window was lost: Window{ad1617c0 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.RemindActivity}
+12-23 20:15:01.380 W/WindowManager( 1557): mOwnerUid=10052 mShowToOwnerOnly=true package=il.ozerishi.sedarim appop=NONE
+12-23 20:15:01.380 W/WindowManager( 1557): mToken=AppWindowToken{ad678678 token=Token{ad1abf28 ActivityRecord{ad32c758 u0 il.ozerishi.sedarim/.RemindActivity t7}}}
+12-23 20:15:01.380 W/WindowManager( 1557): mRootToken=AppWindowToken{ad678678 token=Token{ad1abf28 ActivityRecord{ad32c758 u0 il.ozerishi.sedarim/.RemindActivity t7}}}
+12-23 20:15:01.380 W/WindowManager( 1557): mAppToken=AppWindowToken{ad678678 token=Token{ad1abf28 ActivityRecord{ad32c758 u0 il.ozerishi.sedarim/.RemindActivity t7}}}
+12-23 20:15:01.380 W/WindowManager( 1557): WindowStateAnimator{ad186820 il.ozerishi.sedarim/il.ozerishi.sedarim.RemindActivity}:
+12-23 20:15:01.380 W/WindowManager( 1557):   mSurface=Surface(name=il.ozerishi.sedarim/il.ozerishi.sedarim.RemindActivity)
+12-23 21:32:21.630 D/AndroidRuntime(13214): 
+12-23 21:32:21.630 D/AndroidRuntime(13214): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:21.640 D/AndroidRuntime(13214): CheckJNI is ON
+12-23 20:15:01.380 V/WindowManager( 1557):   #0: Token{ad409f18 ActivityRecord{ad18d4c8 u0 il.ozerishi.sedarim/.MainActivity t5 f}}
+12-23 20:15:01.380 V/WindowManager( 1557):   #3: Window{ad386358 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 20:15:01.380 I/WindowState( 1557): WIN DEATH: Window{ad386358 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 20:15:01.380 I/WindowState( 1557): WIN DEATH: Window{ad1617c0 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.RemindActivity}
+12-23 21:32:21.670 D/AndroidRuntime(13214): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 20:15:02.950 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 4212
+12-23 21:32:22.720 I/AccessibilityNodeInfoDumper(13214): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@26f87; boundsInParent: Rect(0, 0 - 240, 47); boundsInScreen: Rect(0, 339 - 240, 386); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 20:15:02.970 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=4223 uid=10052 gids={50052, 1028, 1015}
+12-23 21:32:22.720 I/AccessibilityNodeInfoDumper(13214): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@27aca; boundsInParent: Rect(0, 0 - 240, 47); boundsInScreen: Rect(0, 386 - 240, 433); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:22.720 I/AccessibilityNodeInfoDumper(13214): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2860d; boundsInParent: Rect(0, 0 - 240, 26); boundsInScreen: Rect(0, 433 - 240, 459); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: הסדר עצמו; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 21:32:22.720 I/AccessibilityNodeInfoDumper(13214): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@289ce; boundsInParent: Rect(0, 0 - 240, 47); boundsInScreen: Rect(0, 459 - 240, 506); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 20:15:14.080 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 4272
+12-23 21:32:22.720 I/AccessibilityNodeInfoDumper(13214): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3c522; boundsInParent: Rect(0, 0 - 240, 39); boundsInScreen: Rect(0, 514 - 240, 553); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 20:15:14.080 I/ActivityManager( 1557): Killing 4223:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 20:15:14.080 W/ActivityManager( 1557): Force removing ActivityRecord{ad1433f0 u0 il.ozerishi.sedarim/.MainActivity t8}: app died, no saved state
+12-23 21:32:22.720 D/AndroidRuntime(13214): Shutting down VM
+12-23 20:15:14.090 I/WindowState( 1557): WIN DEATH: Window{ad6dbff8 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 21:32:22.950 D/AndroidRuntime(13229): 
+12-23 21:32:22.950 D/AndroidRuntime(13229): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:02.640 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 4319
+12-23 12:20:02.670 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=4330 uid=10052 gids={50052, 1028, 1015}
+12-23 21:32:22.950 D/AndroidRuntime(13229): CheckJNI is ON
+12-23 12:20:15.730 I/ActivityManager( 1557): START u0 {cmp=il.ozerishi.sedarim/.SederActivity} from pid 4330
+12-23 12:20:50.560 I/ActivityManager( 1557): START u0 {cmp=il.ozerishi.sedarim/.PeriodActivity} from pid 4330
+12-23 12:23:05.090 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 5858
+12-23 12:23:05.090 I/ActivityManager( 1557): Killing 4330:il.ozerishi.sedarim/u0a52 (adj 7): stop il.ozerishi.sedarim
+12-23 12:23:05.090 I/ActivityManager( 1557):   Force finishing activity ActivityRecord{ad636628 u0 il.ozerishi.sedarim/.MainActivity t9}
+12-23 21:32:22.980 D/AndroidRuntime(13229): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:23:05.100 I/WindowState( 1557): WIN DEATH: Window{ad188f98 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 21:32:24.010 I/AccessibilityNodeInfoDumper(13229): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@26f87; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 333 - 240, 379); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:01.330 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 5891
+12-23 21:32:24.010 I/AccessibilityNodeInfoDumper(13229): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@27aca; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 379 - 240, 425); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:02.900 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 5922
+12-23 21:32:24.010 I/AccessibilityNodeInfoDumper(13229): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@2860d; boundsInParent: Rect(0, 0 - 240, 26); boundsInScreen: Rect(0, 425 - 240, 451); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: הסדר עצמו; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:02.910 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=5933 uid=10052 gids={50052, 1028, 1015}
+12-23 21:32:24.010 I/AccessibilityNodeInfoDumper(13229): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@289ce; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 451 - 240, 497); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:24.010 I/AccessibilityNodeInfoDumper(13229): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@3c522; boundsInParent: Rect(0, 0 - 240, 39); boundsInScreen: Rect(0, 505 - 240, 544); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:57.330 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 6445
+12-23 21:32:24.010 D/AndroidRuntime(13229): Shutting down VM
+12-23 12:20:57.330 I/ActivityManager( 1557): Killing 5933:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:57.330 W/ActivityManager( 1557): Force removing ActivityRecord{ad14c758 u0 il.ozerishi.sedarim/.MainActivity t10}: app died, no saved state
+12-23 21:32:24.240 D/AndroidRuntime(13243): 
+12-23 21:32:24.240 D/AndroidRuntime(13243): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:57.330 I/WindowState( 1557): WIN DEATH: Window{ad19ee60 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 21:32:24.240 D/AndroidRuntime(13243): CheckJNI is ON
+12-23 12:20:58.900 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 6476
+12-23 12:20:58.930 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=6487 uid=10052 gids={50052, 1028, 1015}
+12-23 12:21:13.370 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 6611
+12-23 12:21:13.370 I/ActivityManager( 1557): Killing 6487:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:21:13.370 W/ActivityManager( 1557): Force removing ActivityRecord{ad32c758 u0 il.ozerishi.sedarim/.MainActivity t11}: app died, no saved state
+12-23 12:21:13.370 I/WindowState( 1557): WIN DEATH: Window{ad386028 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:21:14.940 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 6642
+12-23 12:21:14.960 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=6653 uid=10052 gids={50052, 1028, 1015}
+12-23 21:32:24.270 D/AndroidRuntime(13243): Calling main entry com.android.commands.input.Input
+12-23 12:21:26.740 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 6742
+12-23 12:21:26.740 I/ActivityManager( 1557): Killing 6653:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:21:26.740 W/ActivityManager( 1557): Force removing ActivityRecord{ad4053f0 u0 il.ozerishi.sedarim/.MainActivity t12}: app died, no saved state
+12-23 21:32:24.280 D/AndroidRuntime(13243): Shutting down VM
+12-23 12:21:26.750 I/WindowState( 1557): WIN DEATH: Window{ad3a8f40 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:21:28.310 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 6773
+12-23 12:21:28.330 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=6784 uid=10052 gids={50052, 1028, 1015}
+12-23 12:21:34.170 I/ActivityManager( 1557): START u0 {cmp=il.ozerishi.sedarim/.EditActivity (has extras)} from pid 6784
+12-23 12:21:52.970 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 7062
+12-23 12:21:52.970 I/ActivityManager( 1557): Killing 6784:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:21:52.970 W/ActivityManager( 1557): Force removing ActivityRecord{ad14c758 u0 il.ozerishi.sedarim/.EditActivity t13}: app died, no saved state
+12-23 12:21:52.970 I/ActivityManager( 1557):   Force finishing activity ActivityRecord{ad3a10b8 u0 il.ozerishi.sedarim/.MainActivity t13}
+12-23 12:21:52.970 I/WindowState( 1557): WIN DEATH: Window{ad16c068 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.EditActivity}
+12-23 12:21:52.980 I/WindowState( 1557): WIN DEATH: Window{ad3faec0 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:21:54.540 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 7093
+12-23 12:21:54.560 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=7104 uid=10052 gids={50052, 1028, 1015}
+12-23 12:22:05.070 I/ActivityManager( 1557): START u0 {cmp=il.ozerishi.sedarim/.SederActivity} from pid 7104
+12-23 12:23:50.800 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 8250
+12-23 12:23:50.800 I/ActivityManager( 1557): Killing 7104:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:23:50.800 W/ActivityManager( 1557): Force removing ActivityRecord{ad3835b8 u0 il.ozerishi.sedarim/.MainActivity t14}: app died, no saved state
+12-23 12:23:50.800 I/WindowState( 1557): WIN DEATH: Window{ad386318 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:23:51.080 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 8267
+12-23 12:20:02.620 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 8314
+12-23 12:20:02.640 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=8325 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:21.440 I/ActivityManager( 1557): START u0 {cmp=il.ozerishi.sedarim/.PayActivity (has extras)} from pid 8325
+12-23 21:32:26.300 D/AndroidRuntime(13257): 
+12-23 21:32:26.300 D/AndroidRuntime(13257): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:26.300 D/AndroidRuntime(13257): CheckJNI is ON
+12-23 12:22:36.680 I/ActivityManager( 1557): START u0 {cmp=il.ozerishi.sedarim/.PayActivity (has extras)} from pid 8325
+12-23 12:23:00.380 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 9944
+12-23 12:23:00.380 I/ActivityManager( 1557): Killing 8325:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:23:00.380 W/ActivityManager( 1557): Force removing ActivityRecord{ad6287a0 u0 il.ozerishi.sedarim/.MainActivity t15}: app died, no saved state
+12-23 12:23:00.390 I/WindowState( 1557): WIN DEATH: Window{ad337330 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:23:01.940 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 9975
+12-23 12:23:01.960 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=9986 uid=10052 gids={50052, 1028, 1015}
+12-23 21:32:26.340 D/AndroidRuntime(13257): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:23:12.490 I/ActivityManager( 1557): START u0 {cmp=il.ozerishi.sedarim/.ForecastActivity (has extras)} from pid 9986
+12-23 12:20:01.360 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 10315
+12-23 21:32:27.360 D/AndroidRuntime(13257): Shutting down VM
+12-23 12:20:01.360 I/ActivityManager( 1557): Killing 9986:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:01.360 W/ActivityManager( 1557): Force removing ActivityRecord{ad621f90 u0 il.ozerishi.sedarim/.MainActivity t16}: app died, no saved state
+12-23 21:32:27.580 D/AndroidRuntime(13271): 
+12-23 21:32:27.580 D/AndroidRuntime(13271): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:01.360 I/WindowState( 1557): WIN DEATH: Window{ad198e50 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 21:32:27.580 D/AndroidRuntime(13271): CheckJNI is ON
+12-23 12:20:02.930 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 10347
+12-23 12:20:02.940 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=10358 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:12.850 I/ActivityManager( 1557): START u0 {act=il.ozerishi.sedarim.action.EDIT_DAY flg=0x10000000 pkg=il.ozerishi.sedarim cmp=il.ozerishi.sedarim/.OpenSeder (has extras)} from pid 10358
+12-23 12:20:20.630 I/ActivityManager( 1557): START u0 {act=il.ozerishi.sedarim.action.EDIT_DAY flg=0x10000000 pkg=il.ozerishi.sedarim cmp=il.ozerishi.sedarim/.OpenSeder (has extras)} from pid 10358
+12-23 12:20:50.160 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 10774
+12-23 12:20:50.160 I/ActivityManager( 1557): Killing 10358:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:50.160 W/ActivityManager( 1557): Force removing ActivityRecord{ad150dc8 u0 il.ozerishi.sedarim/.MainActivity t17}: app died, no saved state
+12-23 21:32:27.620 D/AndroidRuntime(13271): Calling main entry com.android.commands.input.Input
+12-23 12:20:50.160 I/WindowState( 1557): WIN DEATH: Window{ad3a3a88 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:50.440 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for broadcast il.ozerishi.sedarim/.LinkProbe: pid=10796 uid=10052 gids={50052, 1028, 1015}
+12-23 21:32:27.620 D/AndroidRuntime(13271): Shutting down VM
+12-23 12:21:06.250 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 10972
+12-23 12:21:10.820 I/ActivityManager( 1557): START u0 {act=il.ozerishi.sedarim.action.EDIT_DAY flg=0x10000000 pkg=il.ozerishi.sedarim cmp=il.ozerishi.sedarim/.OpenSeder (has extras)} from pid 10796
+12-23 16:40:03.980 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 11087
+12-23 12:20:01.350 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 11147
+12-23 12:20:01.350 I/ActivityManager( 1557): Killing 10796:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:01.350 W/ActivityManager( 1557): Force removing ActivityRecord{ad140c80 u0 il.ozerishi.sedarim/.MainActivity t18}: app died, no saved state
+12-23 12:20:01.360 I/WindowState( 1557): WIN DEATH: Window{ad442f98 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:01.330 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 11180
+12-23 12:20:02.900 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 11211
+12-23 12:20:02.910 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=11222 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:12.150 I/ActivityManager( 1557): START u0 {cmp=il.ozerishi.sedarim/.SederActivity (has extras)} from pid 11222
+12-23 12:21:13.720 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 11820
+12-23 12:21:13.720 I/ActivityManager( 1557): Killing 11222:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:21:13.720 W/ActivityManager( 1557): Force removing ActivityRecord{ad14c758 u0 il.ozerishi.sedarim/.MainActivity t19}: app died, no saved state
+12-23 12:21:13.730 I/WindowState( 1557): WIN DEATH: Window{ad386028 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:21:15.290 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 11851
+12-23 12:21:15.300 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=11862 uid=10052 gids={50052, 1028, 1015}
+12-23 21:32:27.630 I/dalvikvm(13131): Could not find method il.ozerishi.sedarim.Wheel.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.Wheel.<init>
+12-23 21:32:27.630 W/dalvikvm(13131): VFY: unable to resolve virtual method 2068: Lil/ozerishi/sedarim/Wheel;.setDefaultFocusHighlightEnabled (Z)V
+12-23 21:30:00.000 I/ActivityManager( 1557): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid 11862
+12-23 21:30:00.010 I/ActivityManager( 1557): START u0 {flg=0x10040000 cmp=il.ozerishi.sedarim/.RemindActivity (has extras)} from pid -1
+12-23 21:30:21.500 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.EditActivity (has extras)} from pid 11862
+12-23 21:32:30.910 D/AndroidRuntime(13290): 
+12-23 21:32:30.910 D/AndroidRuntime(13290): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:30:21.520 W/ActivityManager( 1557): Duplicate finish request for ActivityRecord{ad644b68 u0 il.ozerishi.sedarim/.RemindActivity t21 f}
+12-23 21:30:50.740 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 12440
+12-23 21:32:30.910 D/AndroidRuntime(13290): CheckJNI is ON
+12-23 21:30:58.870 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 12484
+12-23 21:30:58.870 I/ActivityManager( 1557): Killing 11862:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 21:30:58.870 W/ActivityManager( 1557): Force removing ActivityRecord{ad32d298 u0 il.ozerishi.sedarim/.MainActivity t20}: app died, no saved state
+12-23 21:30:58.870 I/WindowState( 1557): WIN DEATH: Window{ad386318 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 21:31:01.300 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 12515
+12-23 21:31:01.310 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=12526 uid=10052 gids={50052, 1028, 1015}
+12-23 21:31:20.530 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 12700
+12-23 21:31:25.120 I/ActivityManager( 1557): START u0 {act=il.ozerishi.sedarim.action.EDIT_DAY flg=0x10000000 pkg=il.ozerishi.sedarim cmp=il.ozerishi.sedarim/.OpenSeder (has extras)} from pid 12526
+12-23 21:32:30.940 D/AndroidRuntime(13290): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 21:32:04.310 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 13064
+12-23 21:32:08.880 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 13089
+12-23 21:32:31.970 D/AndroidRuntime(13290): Shutting down VM
+12-23 21:32:08.880 I/ActivityManager( 1557): Killing 12526:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 21:32:08.880 W/ActivityManager( 1557): Force removing ActivityRecord{ad15e200 u0 il.ozerishi.sedarim/.MainActivity t22}: app died, no saved state
+12-23 21:32:32.190 D/AndroidRuntime(13304): 
+12-23 21:32:32.190 D/AndroidRuntime(13304): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:08.880 I/WindowState( 1557): WIN DEATH: Window{ad6426c0 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 21:32:32.190 D/AndroidRuntime(13304): CheckJNI is ON
+12-23 21:32:10.450 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 13120
+12-23 21:32:10.470 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=13131 uid=10052 gids={50052, 1028, 1015}
+12-23 21:32:19.620 I/ActivityManager( 1557): START u0 {cmp=il.ozerishi.sedarim/.SederActivity (has extras)} from pid 13131
+12-23 21:32:32.220 D/AndroidRuntime(13304): Calling main entry com.android.commands.input.Input
+12-23 21:32:32.230 D/AndroidRuntime(13304): Shutting down VM
+12-23 21:32:34.250 D/AndroidRuntime(13318): 
+12-23 21:32:34.250 D/AndroidRuntime(13318): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:09.620 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 13571
+12-23 12:20:09.620 I/ActivityManager( 1557): Killing 13420:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 21:32:34.250 D/AndroidRuntime(13318): CheckJNI is ON
+12-23 12:20:09.620 W/ActivityManager( 1557): Force removing ActivityRecord{ad6f28c0 u0 il.ozerishi.sedarim/.MainActivity t24}: app died, no saved state
+12-23 12:20:09.630 I/WindowState( 1557): WIN DEATH: Window{ad62ef40 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:02.630 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 13620
+12-23 12:20:02.640 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=13631 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:14.200 W/ActivityManager( 1557): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 21:32:34.280 D/AndroidRuntime(13318): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:14.200 W/ActivityManager( 1557): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 21:32:35.330 I/AccessibilityNodeInfoDumper(13318): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@4668d; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 333 - 240, 379); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:35.330 I/AccessibilityNodeInfoDumper(13318): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@471d0; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 379 - 240, 425); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:14.220 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=-1: uninstall pkg
+12-23 21:32:35.330 I/AccessibilityNodeInfoDumper(13318): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@47d13; boundsInParent: Rect(0, 0 - 240, 26); boundsInScreen: Rect(0, 425 - 240, 451); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: הסדר עצמו; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:14.220 I/ActivityManager( 1557): Killing 13631:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 21:32:35.330 I/AccessibilityNodeInfoDumper(13318): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@480d4; boundsInParent: Rect(0, 0 - 240, 46); boundsInScreen: Rect(0, 451 - 240, 497); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:14.220 W/ActivityManager( 1557): Force removing ActivityRecord{ad14c758 u0 il.ozerishi.sedarim/.MainActivity t25}: app died, no saved state
+12-23 21:32:35.330 I/AccessibilityNodeInfoDumper(13318): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@49399; boundsInParent: Rect(0, 0 - 240, 39); boundsInScreen: Rect(0, 505 - 240, 544); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:14.220 I/WindowState( 1557): WIN DEATH: Window{ad43a860 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:14.220 I/PackageManager( 1557): Package il.ozerishi.sedarim codePath changed from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk; Retaining data and using new
+12-23 21:32:35.330 D/AndroidRuntime(13318): Shutting down VM
+12-23 12:20:14.260 W/PackageManager( 1557): Code path for pkg : il.ozerishi.sedarim changing from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk
+12-23 12:20:14.260 W/PackageManager( 1557): Resource path for pkg : il.ozerishi.sedarim changing from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk
+12-23 12:20:14.260 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=-1: update pkg
+12-23 21:32:36.820 D/AndroidRuntime(13337): 
+12-23 21:32:36.820 D/AndroidRuntime(13337): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:36.820 D/AndroidRuntime(13337): CheckJNI is ON
+12-23 21:32:36.860 D/AndroidRuntime(13337): Calling main entry com.android.commands.input.Input
+12-23 21:32:36.860 D/AndroidRuntime(13337): Shutting down VM
+12-23 12:20:14.270 W/PackageManager( 1557): Unknown permission android.permission.POST_NOTIFICATIONS in package il.ozerishi.sedarim
+12-23 12:20:14.270 W/PackageManager( 1557): Unknown permission android.permission.SCHEDULE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 21:32:38.440 D/AndroidRuntime(13348): 
+12-23 21:32:38.440 D/AndroidRuntime(13348): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:14.270 W/PackageManager( 1557): Unknown permission android.permission.USE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:14.270 W/PackageManager( 1557): Unknown permission android.permission.USE_FULL_SCREEN_INTENT in package il.ozerishi.sedarim
+12-23 21:32:38.440 D/AndroidRuntime(13348): CheckJNI is ON
+12-23 12:20:14.280 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: pkg removed
+12-23 12:20:14.290 D/BackupManagerService( 1557): Received broadcast Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 12:20:14.290 D/BackupManagerService( 1557): Received broadcast Intent { act=android.intent.action.PACKAGE_ADDED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 21:32:38.470 D/AndroidRuntime(13348): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 21:32:39.500 D/AndroidRuntime(13348): Shutting down VM
+12-23 21:32:39.720 D/AndroidRuntime(13363): 
+12-23 21:32:39.720 D/AndroidRuntime(13363): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:39.720 D/AndroidRuntime(13363): CheckJNI is ON
+12-23 21:32:39.760 D/AndroidRuntime(13363): Calling main entry com.android.commands.input.Input
+12-23 21:32:39.760 D/AndroidRuntime(13363): Shutting down VM
+12-23 12:20:14.370 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for broadcast il.ozerishi.sedarim/.RemindReceiver: pid=13744 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:16.150 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 13793
+12-23 12:20:26.280 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=-1: uninstall pkg
+12-23 12:20:26.280 I/ActivityManager( 1557): Killing 13744:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:26.280 W/ActivityManager( 1557): Force removing ActivityRecord{ad14c758 u0 il.ozerishi.sedarim/.MainActivity t26}: app died, no saved state
+12-23 12:20:26.280 I/WindowState( 1557): WIN DEATH: Window{ad4e6238 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:26.280 W/PackageManager( 1557): Couldn't delete native library directory /data/app-lib/il.ozerishi.sedarim
+12-23 12:20:26.280 I/PackageManager( 1557): Removing old permission: il.ozerishi.permission.LINK from package il.ozerishi.sedarim
+12-23 21:32:41.790 D/AndroidRuntime(13378): 
+12-23 21:32:41.790 D/AndroidRuntime(13378): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:41.790 D/AndroidRuntime(13378): CheckJNI is ON
+12-23 12:20:26.300 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: pkg removed
+12-23 12:20:26.320 D/BackupManagerService( 1557): Received broadcast Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 21:32:41.820 D/AndroidRuntime(13378): Calling main entry com.android.commands.am.Am
+12-23 21:32:41.820 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10052 user=0: from pid 13378
+12-23 21:32:41.820 I/ActivityManager( 1557): Killing 13131:il.ozerishi.sedarim/u0a52 (adj 0): stop il.ozerishi.sedarim
+12-23 21:32:41.820 W/ActivityManager( 1557): Force removing ActivityRecord{ad61b348 u0 il.ozerishi.sedarim/.MainActivity t23}: app died, no saved state
+12-23 21:32:41.820 I/WindowState( 1557): WIN DEATH: Window{ad652b90 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 21:32:41.830 D/AndroidRuntime(13378): Shutting down VM
+12-23 21:32:42.060 D/AndroidRuntime(13395): 
+12-23 21:32:42.060 D/AndroidRuntime(13395): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:42.060 D/AndroidRuntime(13395): CheckJNI is ON
+12-23 12:20:26.600 W/ActivityManager( 1557): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 12:20:26.600 W/ActivityManager( 1557): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 12:20:26.640 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10053 user=-1: update pkg
+12-23 21:32:42.100 D/AndroidRuntime(13395): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 21:32:43.130 D/AndroidRuntime(13395): Shutting down VM
+12-23 21:32:43.350 D/AndroidRuntime(13409): 
+12-23 21:32:43.350 D/AndroidRuntime(13409): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:26.650 W/PackageManager( 1557): Unknown permission android.permission.POST_NOTIFICATIONS in package il.ozerishi.sedarim
+12-23 12:20:26.650 W/PackageManager( 1557): Unknown permission android.permission.SCHEDULE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 21:32:43.350 D/AndroidRuntime(13409): CheckJNI is ON
+12-23 12:20:26.650 W/PackageManager( 1557): Unknown permission android.permission.USE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:26.650 W/PackageManager( 1557): Unknown permission android.permission.USE_FULL_SCREEN_INTENT in package il.ozerishi.sedarim
+12-23 12:20:26.660 D/BackupManagerService( 1557): Received broadcast Intent { act=android.intent.action.PACKAGE_ADDED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 21:32:43.390 D/AndroidRuntime(13409): Calling main entry com.android.commands.am.Am
+12-23 21:32:43.390 D/AndroidRuntime(13409): Shutting down VM
+12-23 21:32:43.390 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 13409
+12-23 21:32:43.410 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=13420 uid=10052 gids={50052, 1028, 1015}
+12-23 12:20:28.230 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 13907
+12-23 21:32:43.420 I/dalvikvm(13420): Could not find method il.ozerishi.sedarim.BaseActivity.checkSelfPermission, referenced from method il.ozerishi.sedarim.BaseActivity.askNotifications
+12-23 12:20:28.250 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=13918 uid=10053 gids={50053, 1028, 1015}
+12-23 21:32:43.420 W/dalvikvm(13420): VFY: unable to resolve virtual method 402: Lil/ozerishi/sedarim/BaseActivity;.checkSelfPermission (Ljava/lang/String;)I
+12-23 12:20:38.730 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10053 user=-1: uninstall pkg
+12-23 21:32:43.420 I/dalvikvm(13420): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:38.730 I/ActivityManager( 1557): Killing 13918:il.ozerishi.sedarim/u0a53 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:38.730 W/ActivityManager( 1557): Force removing ActivityRecord{ad3f7b58 u0 il.ozerishi.sedarim/.MainActivity t27}: app died, no saved state
+12-23 12:20:38.740 I/WindowState( 1557): WIN DEATH: Window{ad32ca00 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 21:32:43.420 I/dalvikvm(13420): Could not find method il.ozerishi.sedarim.BaseActivity.checkSelfPermission, referenced from method il.ozerishi.sedarim.BaseActivity.withStorage
+12-23 12:20:38.740 W/PackageManager( 1557): Couldn't delete native library directory /data/app-lib/il.ozerishi.sedarim
+12-23 21:32:43.420 W/dalvikvm(13420): VFY: unable to resolve virtual method 402: Lil/ozerishi/sedarim/BaseActivity;.checkSelfPermission (Ljava/lang/String;)I
+12-23 12:20:38.740 I/WindowState( 1557): WIN DEATH: Window{ad3afa00 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:38.740 I/PackageManager( 1557): Removing old permission: il.ozerishi.permission.LINK from package il.ozerishi.sedarim
+12-23 21:32:43.420 I/dalvikvm(13420): Could not find method android.widget.ScrollView.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.Ui.open
+12-23 21:32:43.420 I/dalvikvm(13420): Could not find method android.view.Window.setStatusBarColor, referenced from method il.ozerishi.sedarim.Ui.styleWindow
+12-23 21:32:43.440 I/dalvikvm(13420): Could not find method android.app.AlarmManager.canScheduleExactAlarms, referenced from method il.ozerishi.sedarim.Reminders.canExact
+12-23 21:32:43.440 E/dalvikvm(13420): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 21:32:43.440 W/dalvikvm(13420): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 21:32:43.440 I/dalvikvm(13420): Could not find method android.app.Notification$Builder.setCategory, referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:38.750 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10053 user=0: pkg removed
+12-23 21:32:43.450 E/dalvikvm(13420): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 21:32:43.450 W/dalvikvm(13420): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 21:32:43.450 I/dalvikvm(13420): Could not find method android.app.AlarmManager.setExactAndAllowWhileIdle, referenced from method il.ozerishi.sedarim.Reminders.update
+12-23 12:20:38.780 D/BackupManagerService( 1557): Received broadcast Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 21:32:43.450 I/dalvikvm(13420): Could not find method android.app.AlarmManager.setAndAllowWhileIdle, referenced from method il.ozerishi.sedarim.Reminders.update
+12-23 21:32:43.450 D/dalvikvm(13420): DexOpt: unable to opt direct call 0x0028 at 0x4a in Lil/ozerishi/sedarim/Reminders;.show
+12-23 21:32:43.450 D/dalvikvm(13420): DexOpt: unable to opt direct call 0x001c at 0x5c in Lil/ozerishi/sedarim/Reminders;.show
+12-23 21:32:43.450 D/dalvikvm(13420): DexOpt: unable to opt direct call 0x0093 at 0x2d in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:38.810 W/WindowManager( 1557): This window was lost: Window{ad3afa00 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity EXITING}
+12-23 12:20:38.810 W/WindowManager( 1557): mOwnerUid=10053 mShowToOwnerOnly=true package=il.ozerishi.sedarim appop=NONE
+12-23 12:20:38.810 W/WindowManager( 1557): mToken=AppWindowToken{ad133ae8 token=Token{ad3f7cb8 ActivityRecord{ad3f7b58 u0 il.ozerishi.sedarim/.MainActivity t27}}}
+12-23 12:20:38.810 W/WindowManager( 1557): mRootToken=AppWindowToken{ad133ae8 token=Token{ad3f7cb8 ActivityRecord{ad3f7b58 u0 il.ozerishi.sedarim/.MainActivity t27}}}
+12-23 12:20:38.810 W/WindowManager( 1557): mAppToken=AppWindowToken{ad133ae8 token=Token{ad3f7cb8 ActivityRecord{ad3f7b58 u0 il.ozerishi.sedarim/.MainActivity t27}}}
+12-23 12:20:38.810 W/WindowManager( 1557): WindowStateAnimator{ad674ce8 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}:
+12-23 12:20:38.810 W/WindowManager( 1557):   mSurface=Surface(name=il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity)
+12-23 21:32:43.800 I/ActivityManager( 1557): Displayed il.ozerishi.sedarim/.MainActivity: +400ms
+12-23 21:32:46.620 D/AndroidRuntime(13435): 
+12-23 21:32:46.620 D/AndroidRuntime(13435): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:46.620 D/AndroidRuntime(13435): CheckJNI is ON
+12-23 12:20:39.120 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10054 user=-1: update pkg
+12-23 21:32:46.660 D/AndroidRuntime(13435): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 21:32:47.720 D/AndroidRuntime(13435): Shutting down VM
+12-23 21:32:47.940 D/AndroidRuntime(13449): 
+12-23 21:32:47.940 D/AndroidRuntime(13449): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:47.940 D/AndroidRuntime(13449): CheckJNI is ON
+12-23 12:20:39.130 W/PackageManager( 1557): Unknown permission android.permission.POST_NOTIFICATIONS in package il.ozerishi.sedarim
+12-23 21:32:47.980 D/AndroidRuntime(13449): Calling main entry com.android.commands.input.Input
+12-23 12:20:39.130 W/PackageManager( 1557): Unknown permission android.permission.SCHEDULE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:39.130 W/PackageManager( 1557): Unknown permission android.permission.USE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 21:32:47.980 I/dalvikvm(13420): Could not find method il.ozerishi.sedarim.MonthView.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.MonthView.<init>
+12-23 12:20:39.130 W/PackageManager( 1557): Unknown permission android.permission.USE_FULL_SCREEN_INTENT in package il.ozerishi.sedarim
+12-23 21:32:47.980 W/dalvikvm(13420): VFY: unable to resolve virtual method 1050: Lil/ozerishi/sedarim/MonthView;.setDefaultFocusHighlightEnabled (Z)V
+12-23 12:20:39.160 D/BackupManagerService( 1557): Received broadcast Intent { act=android.intent.action.PACKAGE_ADDED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 21:32:47.990 D/AndroidRuntime(13449): Shutting down VM
+12-23 21:32:50.830 D/AndroidRuntime(13465): 
+12-23 21:32:50.830 D/AndroidRuntime(13465): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:50.830 D/AndroidRuntime(13465): CheckJNI is ON
+12-23 12:20:02.610 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 14032
+12-23 12:20:02.620 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for activity il.ozerishi.sedarim/.MainActivity: pid=14043 uid=10054 gids={50054, 1028, 1015}
+12-23 12:20:13.000 W/ActivityManager( 1557): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 12:20:13.000 W/ActivityManager( 1557): No content provider found for permission revoke: file:///data/local/tmp/shmirat-sedarim.apk
+12-23 21:32:50.860 D/AndroidRuntime(13465): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:13.020 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10054 user=-1: uninstall pkg
+12-23 21:32:51.890 D/AndroidRuntime(13465): Shutting down VM
+12-23 12:20:13.020 I/ActivityManager( 1557): Killing 14043:il.ozerishi.sedarim/u0a54 (adj 0): stop il.ozerishi.sedarim
+12-23 12:20:13.020 W/ActivityManager( 1557): Force removing ActivityRecord{ad15e038 u0 il.ozerishi.sedarim/.MainActivity t28}: app died, no saved state
+12-23 21:32:52.120 D/AndroidRuntime(13479): 
+12-23 21:32:52.120 D/AndroidRuntime(13479): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:13.020 I/WindowState( 1557): WIN DEATH: Window{ad3ad040 u0 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity}
+12-23 12:20:13.030 I/PackageManager( 1557): Package il.ozerishi.sedarim codePath changed from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk; Retaining data and using new
+12-23 21:32:52.120 D/AndroidRuntime(13479): CheckJNI is ON
+12-23 12:20:13.060 W/PackageManager( 1557): Code path for pkg : il.ozerishi.sedarim changing from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk
+12-23 12:20:13.060 W/PackageManager( 1557): Resource path for pkg : il.ozerishi.sedarim changing from /data/app/il.ozerishi.sedarim-1.apk to /data/app/il.ozerishi.sedarim-2.apk
+12-23 12:20:13.060 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10054 user=-1: update pkg
+12-23 21:32:52.160 D/AndroidRuntime(13479): Calling main entry com.android.commands.input.Input
+12-23 21:32:52.230 D/AndroidRuntime(13479): Shutting down VM
+12-23 21:32:55.070 D/AndroidRuntime(13495): 
+12-23 21:32:55.070 D/AndroidRuntime(13495): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:55.070 D/AndroidRuntime(13495): CheckJNI is ON
+12-23 12:20:13.080 W/PackageManager( 1557): Unknown permission android.permission.POST_NOTIFICATIONS in package il.ozerishi.sedarim
+12-23 12:20:13.080 W/PackageManager( 1557): Unknown permission android.permission.SCHEDULE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:13.080 W/PackageManager( 1557): Unknown permission android.permission.USE_EXACT_ALARM in package il.ozerishi.sedarim
+12-23 12:20:13.080 W/PackageManager( 1557): Unknown permission android.permission.USE_FULL_SCREEN_INTENT in package il.ozerishi.sedarim
+12-23 12:20:13.090 I/ActivityManager( 1557): Force stopping il.ozerishi.sedarim appid=10054 user=0: pkg removed
+12-23 12:20:13.100 D/BackupManagerService( 1557): Received broadcast Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 21:32:55.100 D/AndroidRuntime(13495): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 21:32:56.140 I/AccessibilityNodeInfoDumper(13495): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@878a; boundsInParent: Rect(1048576, 0 - 1048576, 17); boundsInScreen: Rect(5, 26 - 5, 43); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:56.150 I/AccessibilityNodeInfoDumper(13495): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19211; boundsInParent: Rect(0, 0 - 218, 18); boundsInScreen: Rect(11, 292 - 229, 310); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:13.110 D/BackupManagerService( 1557): Received broadcast Intent { act=android.intent.action.PACKAGE_ADDED dat=package:il.ozerishi.sedarim flg=0x4000010 (has extras) }
+12-23 21:32:56.150 I/AccessibilityNodeInfoDumper(13495): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@195d2; boundsInParent: Rect(0, 0 - 218, 18); boundsInScreen: Rect(11, 312 - 229, 330); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:56.150 I/AccessibilityNodeInfoDumper(13495): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@19993; boundsInParent: Rect(0, 0 - 228, 33); boundsInScreen: Rect(6, 339 - 234, 372); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:56.150 D/AndroidRuntime(13495): Shutting down VM
+12-23 12:20:13.120 I/ActivityManager( 1557): Start proc il.ozerishi.sedarim for broadcast il.ozerishi.sedarim/.RemindReceiver: pid=14157 uid=10054 gids={50054, 1028, 1015}
+12-23 21:32:56.380 D/AndroidRuntime(13509): 
+12-23 21:32:56.380 D/AndroidRuntime(13509): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:56.380 D/AndroidRuntime(13509): CheckJNI is ON
+12-23 21:32:56.410 D/AndroidRuntime(13509): Calling main entry com.android.commands.input.Input
+12-23 12:20:14.690 I/ActivityManager( 1557): START u0 {flg=0x10000000 cmp=il.ozerishi.sedarim/.MainActivity} from pid 14192
+12-23 21:32:56.830 D/AndroidRuntime(13509): Shutting down VM
+12-23 21:32:57.650 D/AndroidRuntime(13521): 
+12-23 21:32:57.650 D/AndroidRuntime(13521): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 21:32:57.650 D/AndroidRuntime(13521): CheckJNI is ON
+12-23 21:32:57.690 D/AndroidRuntime(13521): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 21:32:58.720 I/AccessibilityNodeInfoDumper(13521): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@878a; boundsInParent: Rect(1048576, 0 - 1048576, 17); boundsInScreen: Rect(41, 26 - 41, 43); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:58.730 I/AccessibilityNodeInfoDumper(13521): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@22478; boundsInParent: Rect(0, 0 - 228, 34); boundsInScreen: Rect(6, -6 - 234, 27); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_ACCESSIBILITY_FOCUS]
+12-23 21:32:58.740 D/AndroidRuntime(13521): Shutting down VM
+12-23 12:20:00.010 D/AndroidRuntime(13546): 
+12-23 12:20:00.010 D/AndroidRuntime(13546): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:00.010 D/AndroidRuntime(13546): CheckJNI is ON
+12-23 12:20:00.050 D/AndroidRuntime(13546): Calling main entry com.android.commands.am.Am
+12-23 12:20:00.090 D/AndroidRuntime(13546): Shutting down VM
+12-23 12:20:01.310 D/AndroidRuntime(13558): 
+12-23 12:20:01.310 D/AndroidRuntime(13558): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:01.320 D/AndroidRuntime(13558): CheckJNI is ON
+12-23 12:20:01.350 D/AndroidRuntime(13558): Calling main entry com.android.commands.wm.Wm
+12-23 12:20:01.360 D/AndroidRuntime(13558): Shutting down VM
+12-23 12:20:09.580 D/AndroidRuntime(13571): 
+12-23 12:20:09.580 D/AndroidRuntime(13571): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:09.580 D/AndroidRuntime(13571): CheckJNI is ON
+12-23 12:20:09.620 D/AndroidRuntime(13571): Calling main entry com.android.commands.am.Am
+12-23 12:20:09.620 W/InputDispatcher( 1557): channel 'ad62ef40 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:09.620 E/InputDispatcher( 1557): channel 'ad62ef40 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:09.630 W/InputDispatcher( 1557): Attempted to unregister already unregistered input channel 'ad62ef40 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:09.630 D/AndroidRuntime(13571): Shutting down VM
+12-23 12:20:00.010 D/AndroidRuntime(13594): 
+12-23 12:20:00.010 D/AndroidRuntime(13594): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:00.020 D/AndroidRuntime(13594): CheckJNI is ON
+12-23 12:20:00.050 D/AndroidRuntime(13594): Calling main entry com.android.commands.am.Am
+12-23 12:20:00.070 D/AndroidRuntime(13594): Shutting down VM
+12-23 12:20:01.290 D/AndroidRuntime(13606): 
+12-23 12:20:01.290 D/AndroidRuntime(13606): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:01.290 D/AndroidRuntime(13606): CheckJNI is ON
+12-23 12:20:01.330 D/AndroidRuntime(13606): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:02.370 D/AndroidRuntime(13606): Shutting down VM
+12-23 12:20:02.590 D/AndroidRuntime(13620): 
+12-23 12:20:02.590 D/AndroidRuntime(13620): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:02.590 D/AndroidRuntime(13620): CheckJNI is ON
+12-23 12:20:02.630 D/AndroidRuntime(13620): Calling main entry com.android.commands.am.Am
+12-23 12:20:02.630 D/AndroidRuntime(13620): Shutting down VM
+12-23 12:20:02.650 I/dalvikvm(13631): Could not find method il.ozerishi.sedarim.BaseActivity.checkSelfPermission, referenced from method il.ozerishi.sedarim.BaseActivity.askNotifications
+12-23 12:20:02.650 W/dalvikvm(13631): VFY: unable to resolve virtual method 402: Lil/ozerishi/sedarim/BaseActivity;.checkSelfPermission (Ljava/lang/String;)I
+12-23 12:20:02.650 I/dalvikvm(13631): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:02.650 I/dalvikvm(13631): Could not find method il.ozerishi.sedarim.BaseActivity.checkSelfPermission, referenced from method il.ozerishi.sedarim.BaseActivity.withStorage
+12-23 12:20:02.650 W/dalvikvm(13631): VFY: unable to resolve virtual method 402: Lil/ozerishi/sedarim/BaseActivity;.checkSelfPermission (Ljava/lang/String;)I
+12-23 12:20:02.650 I/dalvikvm(13631): Could not find method android.widget.ScrollView.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.Ui.open
+12-23 12:20:02.650 I/dalvikvm(13631): Could not find method android.view.Window.setStatusBarColor, referenced from method il.ozerishi.sedarim.Ui.styleWindow
+12-23 12:20:02.670 I/dalvikvm(13631): Could not find method android.app.AlarmManager.canScheduleExactAlarms, referenced from method il.ozerishi.sedarim.Reminders.canExact
+12-23 12:20:02.670 E/dalvikvm(13631): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:02.670 W/dalvikvm(13631): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:02.670 I/dalvikvm(13631): Could not find method android.app.Notification$Builder.setCategory, referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:02.670 E/dalvikvm(13631): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:02.670 W/dalvikvm(13631): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:02.670 I/dalvikvm(13631): Could not find method android.app.AlarmManager.setExactAndAllowWhileIdle, referenced from method il.ozerishi.sedarim.Reminders.update
+12-23 12:20:02.670 I/dalvikvm(13631): Could not find method android.app.AlarmManager.setAndAllowWhileIdle, referenced from method il.ozerishi.sedarim.Reminders.update
+12-23 12:20:02.670 D/dalvikvm(13631): DexOpt: unable to opt direct call 0x0028 at 0x4a in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:02.670 D/dalvikvm(13631): DexOpt: unable to opt direct call 0x001c at 0x5c in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:02.670 D/dalvikvm(13631): DexOpt: unable to opt direct call 0x0093 at 0x2d in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:02.980 I/ActivityManager( 1557): Displayed il.ozerishi.sedarim/.MainActivity: +345ms
+12-23 12:20:05.860 D/AndroidRuntime(13646): 
+12-23 12:20:05.860 D/AndroidRuntime(13646): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:05.860 D/AndroidRuntime(13646): CheckJNI is ON
+12-23 12:20:05.890 D/AndroidRuntime(13646): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:06.920 I/AccessibilityNodeInfoDumper(13646): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ad18; boundsInParent: Rect(0, 0 - 224, 122); boundsInScreen: Rect(8, 330 - 232, 452); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_LONG_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:06.920 I/AccessibilityNodeInfoDumper(13646): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bfdd; boundsInParent: Rect(0, 0 - 224, 57); boundsInScreen: Rect(8, 460 - 232, 517); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: סדר אחד בשבוע האחרון לא נרשם; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:06.920 D/AndroidRuntime(13646): Shutting down VM
+12-23 12:20:08.420 D/AndroidRuntime(13665): 
+12-23 12:20:08.420 D/AndroidRuntime(13665): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:08.420 D/AndroidRuntime(13665): CheckJNI is ON
+12-23 12:20:08.450 D/AndroidRuntime(13665): Calling main entry com.android.commands.input.Input
+12-23 12:20:08.460 I/dalvikvm(13631): Could not find method il.ozerishi.sedarim.MonthView.setDefaultFocusHighlightEnabled, referenced from method il.ozerishi.sedarim.MonthView.<init>
+12-23 12:20:08.460 W/dalvikvm(13631): VFY: unable to resolve virtual method 1050: Lil/ozerishi/sedarim/MonthView;.setDefaultFocusHighlightEnabled (Z)V
+12-23 12:20:08.480 D/AndroidRuntime(13665): Shutting down VM
+12-23 12:20:10.320 D/AndroidRuntime(13681): 
+12-23 12:20:10.320 D/AndroidRuntime(13681): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:10.320 D/AndroidRuntime(13681): CheckJNI is ON
+12-23 12:20:10.360 D/AndroidRuntime(13681): Calling main entry com.android.commands.input.Input
+12-23 12:20:10.410 D/AndroidRuntime(13681): Shutting down VM
+12-23 12:20:12.250 D/AndroidRuntime(13697): 
+12-23 12:20:12.250 D/AndroidRuntime(13697): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:12.250 D/AndroidRuntime(13697): CheckJNI is ON
+12-23 12:20:12.290 D/AndroidRuntime(13697): Calling main entry com.android.commands.input.Input
+12-23 12:20:12.290 I/dalvikvm(13631): Could not find method android.app.NotificationManager.areNotificationsEnabled, referenced from method il.ozerishi.sedarim.SettingsScreen.blocked
+12-23 12:20:12.290 I/dalvikvm(13631): Could not find method android.app.NotificationManager.canUseFullScreenIntent, referenced from method il.ozerishi.sedarim.SettingsScreen.blocked
+12-23 12:20:12.320 D/AndroidRuntime(13697): Shutting down VM
+12-23 12:20:14.160 D/AndroidRuntime(13716): 
+12-23 12:20:14.160 D/AndroidRuntime(13716): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:14.160 D/AndroidRuntime(13716): CheckJNI is ON
+12-23 12:20:14.190 D/AndroidRuntime(13716): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:14.220 W/InputDispatcher( 1557): channel 'ad43a860 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:14.220 E/InputDispatcher( 1557): channel 'ad43a860 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:14.220 W/InputDispatcher( 1557): Attempted to unregister already unregistered input channel 'ad43a860 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:14.230 I/PackageManager( 1557): Running dexopt on: il.ozerishi.sedarim
+12-23 12:20:14.320 D/AndroidRuntime(13716): Shutting down VM
+12-23 12:20:14.380 E/dalvikvm(13744): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:14.380 W/dalvikvm(13744): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:14.380 E/dalvikvm(13744): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:14.380 W/dalvikvm(13744): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:14.380 D/dalvikvm(13744): DexOpt: unable to opt direct call 0x0028 at 0x45 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:14.380 D/dalvikvm(13744): DexOpt: unable to opt direct call 0x001c at 0x57 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:14.380 D/dalvikvm(13744): DexOpt: unable to opt direct call 0x0090 at 0x29 in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:14.550 D/AndroidRuntime(13765): 
+12-23 12:20:14.550 D/AndroidRuntime(13765): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:14.550 D/AndroidRuntime(13765): CheckJNI is ON
+12-23 12:20:14.590 D/AndroidRuntime(13765): Calling main entry com.android.commands.input.Input
+12-23 12:20:14.600 D/AndroidRuntime(13765): Shutting down VM
+12-23 12:20:14.820 D/AndroidRuntime(13779): 
+12-23 12:20:14.820 D/AndroidRuntime(13779): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:14.820 D/AndroidRuntime(13779): CheckJNI is ON
+12-23 12:20:14.860 D/AndroidRuntime(13779): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:15.880 D/AndroidRuntime(13779): Shutting down VM
+12-23 12:20:16.110 D/AndroidRuntime(13793): 
+12-23 12:20:16.110 D/AndroidRuntime(13793): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:16.110 D/AndroidRuntime(13793): CheckJNI is ON
+12-23 12:20:16.140 D/AndroidRuntime(13793): Calling main entry com.android.commands.am.Am
+12-23 12:20:16.150 D/AndroidRuntime(13793): Shutting down VM
+12-23 12:20:16.150 I/dalvikvm(13744): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:16.450 I/ActivityManager( 1557): Displayed il.ozerishi.sedarim/.MainActivity: +294ms
+12-23 12:20:19.370 D/AndroidRuntime(13804): 
+12-23 12:20:19.370 D/AndroidRuntime(13804): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:19.380 D/AndroidRuntime(13804): CheckJNI is ON
+12-23 12:20:19.410 D/AndroidRuntime(13804): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:20.440 I/AccessibilityNodeInfoDumper(13804): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ad1e; boundsInParent: Rect(0, 0 - 224, 122); boundsInScreen: Rect(8, 330 - 232, 452); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_LONG_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:20.440 I/AccessibilityNodeInfoDumper(13804): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bfe3; boundsInParent: Rect(0, 0 - 224, 57); boundsInScreen: Rect(8, 460 - 232, 517); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: סדר אחד בשבוע האחרון לא נרשם; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:20.440 D/AndroidRuntime(13804): Shutting down VM
+12-23 12:20:24.940 D/AndroidRuntime(13823): 
+12-23 12:20:24.940 D/AndroidRuntime(13823): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:24.940 D/AndroidRuntime(13823): CheckJNI is ON
+12-23 12:20:24.970 D/AndroidRuntime(13823): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:26.000 I/AccessibilityNodeInfoDumper(13823): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@ad1e; boundsInParent: Rect(0, 0 - 224, 121); boundsInScreen: Rect(8, 327 - 232, 448); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_LONG_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:26.000 I/AccessibilityNodeInfoDumper(13823): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@bfe3; boundsInParent: Rect(0, 0 - 224, 55); boundsInScreen: Rect(8, 456 - 232, 511); packageName: il.ozerishi.sedarim; className: android.widget.TextView; text: סדר אחד בשבוע האחרון לא נרשם; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: false; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_ACCESSIBILITY_FOCUS, ACTION_NEXT_AT_MOVEMENT_GRANULARITY, ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY, ACTION_SET_SELECTION]
+12-23 12:20:26.010 D/AndroidRuntime(13823): Shutting down VM
+12-23 12:20:26.240 D/AndroidRuntime(13843): 
+12-23 12:20:26.240 D/AndroidRuntime(13843): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:26.240 D/AndroidRuntime(13843): CheckJNI is ON
+12-23 12:20:26.280 D/AndroidRuntime(13843): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:26.280 W/InputDispatcher( 1557): channel 'ad4e6238 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:26.280 E/InputDispatcher( 1557): channel 'ad4e6238 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:26.280 W/InputDispatcher( 1557): Attempted to unregister already unregistered input channel 'ad4e6238 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:26.310 D/VoicemailCleanupService( 1748): Cleaning up data for package: il.ozerishi.sedarim
+12-23 12:20:26.340 D/AndroidRuntime(13843): Shutting down VM
+12-23 12:20:26.560 D/AndroidRuntime(13877): 
+12-23 12:20:26.560 D/AndroidRuntime(13877): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:26.560 D/AndroidRuntime(13877): CheckJNI is ON
+12-23 12:20:26.600 D/AndroidRuntime(13877): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:26.610 I/PackageManager( 1557): Running dexopt on: il.ozerishi.sedarim
+12-23 12:20:26.680 D/AndroidRuntime(13877): Shutting down VM
+12-23 12:20:26.900 D/AndroidRuntime(13893): 
+12-23 12:20:26.900 D/AndroidRuntime(13893): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:26.910 D/AndroidRuntime(13893): CheckJNI is ON
+12-23 12:20:26.940 D/AndroidRuntime(13893): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:27.970 D/AndroidRuntime(13893): Shutting down VM
+12-23 12:20:28.200 D/AndroidRuntime(13907): 
+12-23 12:20:28.200 D/AndroidRuntime(13907): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:28.200 D/AndroidRuntime(13907): CheckJNI is ON
+12-23 12:20:28.230 D/AndroidRuntime(13907): Calling main entry com.android.commands.am.Am
+12-23 12:20:28.240 D/AndroidRuntime(13907): Shutting down VM
+12-23 12:20:28.270 I/dalvikvm(13918): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:28.290 E/dalvikvm(13918): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:28.290 W/dalvikvm(13918): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:28.290 E/dalvikvm(13918): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:28.290 W/dalvikvm(13918): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:28.290 D/dalvikvm(13918): DexOpt: unable to opt direct call 0x0028 at 0x45 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:28.290 D/dalvikvm(13918): DexOpt: unable to opt direct call 0x001c at 0x57 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:28.290 D/dalvikvm(13918): DexOpt: unable to opt direct call 0x0090 at 0x29 in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:28.630 I/ActivityManager( 1557): Displayed il.ozerishi.sedarim/.MainActivity: +390ms
+12-23 12:20:31.460 D/AndroidRuntime(13933): 
+12-23 12:20:31.460 D/AndroidRuntime(13933): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:31.460 D/AndroidRuntime(13933): CheckJNI is ON
+12-23 12:20:31.500 D/AndroidRuntime(13933): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:32.520 D/AndroidRuntime(13933): Shutting down VM
+12-23 12:20:37.020 D/AndroidRuntime(13952): 
+12-23 12:20:37.020 D/AndroidRuntime(13952): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:37.020 D/AndroidRuntime(13952): CheckJNI is ON
+12-23 12:20:37.050 D/AndroidRuntime(13952): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:38.070 D/AndroidRuntime(13952): Shutting down VM
+12-23 12:20:38.700 D/AndroidRuntime(13968): 
+12-23 12:20:38.700 D/AndroidRuntime(13968): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:38.700 D/AndroidRuntime(13968): CheckJNI is ON
+12-23 12:20:38.730 D/AndroidRuntime(13968): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:38.730 W/InputDispatcher( 1557): channel 'ad3afa00 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:38.740 E/InputDispatcher( 1557): channel 'ad3afa00 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:38.740 W/InputDispatcher( 1557): channel 'ad32ca00 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:38.740 E/InputDispatcher( 1557): channel 'ad32ca00 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:38.740 W/InputDispatcher( 1557): Attempted to unregister already unregistered input channel 'ad32ca00 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:38.740 W/InputDispatcher( 1557): Attempted to unregister already unregistered input channel 'ad3afa00 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:38.760 D/VoicemailCleanupService( 1748): Cleaning up data for package: il.ozerishi.sedarim
+12-23 12:20:38.810 D/AndroidRuntime(13968): Shutting down VM
+12-23 12:20:39.030 D/AndroidRuntime(13988): 
+12-23 12:20:39.030 D/AndroidRuntime(13988): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:39.030 D/AndroidRuntime(13988): CheckJNI is ON
+12-23 12:20:39.070 D/AndroidRuntime(13988): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:39.090 I/PackageManager( 1557): Running dexopt on: il.ozerishi.sedarim
+12-23 12:20:39.160 D/AndroidRuntime(13988): Shutting down VM
+12-23 12:20:00.010 D/AndroidRuntime(14006): 
+12-23 12:20:00.010 D/AndroidRuntime(14006): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:00.010 D/AndroidRuntime(14006): CheckJNI is ON
+12-23 12:20:00.040 D/AndroidRuntime(14006): Calling main entry com.android.commands.am.Am
+12-23 12:20:00.060 D/AndroidRuntime(14006): Shutting down VM
+12-23 12:20:01.280 D/AndroidRuntime(14018): 
+12-23 12:20:01.280 D/AndroidRuntime(14018): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:01.280 D/AndroidRuntime(14018): CheckJNI is ON
+12-23 12:20:01.320 D/AndroidRuntime(14018): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:02.350 D/AndroidRuntime(14018): Shutting down VM
+12-23 12:20:02.570 D/AndroidRuntime(14032): 
+12-23 12:20:02.570 D/AndroidRuntime(14032): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:02.570 D/AndroidRuntime(14032): CheckJNI is ON
+12-23 12:20:02.610 D/AndroidRuntime(14032): Calling main entry com.android.commands.am.Am
+12-23 12:20:02.610 D/AndroidRuntime(14032): Shutting down VM
+12-23 12:20:02.640 I/dalvikvm(14043): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:02.660 E/dalvikvm(14043): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:02.660 W/dalvikvm(14043): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:02.660 E/dalvikvm(14043): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:02.660 W/dalvikvm(14043): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:02.660 D/dalvikvm(14043): DexOpt: unable to opt direct call 0x0028 at 0x45 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:02.660 D/dalvikvm(14043): DexOpt: unable to opt direct call 0x001c at 0x57 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:02.660 D/dalvikvm(14043): DexOpt: unable to opt direct call 0x008e at 0x29 in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:03.000 I/ActivityManager( 1557): Displayed il.ozerishi.sedarim/.MainActivity: +387ms
+12-23 12:20:05.840 D/AndroidRuntime(14059): 
+12-23 12:20:05.840 D/AndroidRuntime(14059): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:05.840 D/AndroidRuntime(14059): CheckJNI is ON
+12-23 12:20:05.870 D/AndroidRuntime(14059): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:06.900 D/AndroidRuntime(14059): Shutting down VM
+12-23 12:20:07.120 D/AndroidRuntime(14073): 
+12-23 12:20:07.120 D/AndroidRuntime(14073): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:07.120 D/AndroidRuntime(14073): CheckJNI is ON
+12-23 12:20:07.160 D/AndroidRuntime(14073): Calling main entry com.android.commands.input.Input
+12-23 12:20:07.160 D/AndroidRuntime(14073): Shutting down VM
+12-23 12:20:07.740 D/AndroidRuntime(14084): 
+12-23 12:20:07.740 D/AndroidRuntime(14084): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:07.740 D/AndroidRuntime(14084): CheckJNI is ON
+12-23 12:20:07.780 D/AndroidRuntime(14084): Calling main entry com.android.commands.input.Input
+12-23 12:20:07.780 D/AndroidRuntime(14084): Shutting down VM
+12-23 12:20:08.350 D/AndroidRuntime(14098): 
+12-23 12:20:08.350 D/AndroidRuntime(14098): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:08.350 D/AndroidRuntime(14098): CheckJNI is ON
+12-23 12:20:08.390 D/AndroidRuntime(14098): Calling main entry com.android.commands.input.Input
+12-23 12:20:08.390 D/AndroidRuntime(14098): Shutting down VM
+12-23 12:20:09.960 D/AndroidRuntime(14112): 
+12-23 12:20:09.960 D/AndroidRuntime(14112): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:09.970 D/AndroidRuntime(14112): CheckJNI is ON
+12-23 12:20:10.000 D/AndroidRuntime(14112): Calling main entry com.android.commands.input.Input
+12-23 12:20:10.050 D/AndroidRuntime(14112): Shutting down VM
+12-23 12:20:11.620 D/AndroidRuntime(14123): 
+12-23 12:20:11.620 D/AndroidRuntime(14123): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:11.620 D/AndroidRuntime(14123): CheckJNI is ON
+12-23 12:20:11.650 D/AndroidRuntime(14123): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:12.720 I/AccessibilityNodeInfoDumper(14123): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@159d7; boundsInParent: Rect(0, 0 - 224, 71); boundsInScreen: Rect(8, 288 - 232, 359); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_LONG_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:12.720 I/AccessibilityNodeInfoDumper(14123): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@168db; boundsInParent: Rect(0, 0 - 224, 71); boundsInScreen: Rect(8, 367 - 232, 438); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_LONG_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:12.720 D/AndroidRuntime(14123): Shutting down VM
+12-23 12:20:12.960 D/AndroidRuntime(14144): 
+12-23 12:20:12.960 D/AndroidRuntime(14144): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:12.960 D/AndroidRuntime(14144): CheckJNI is ON
+12-23 12:20:12.990 D/AndroidRuntime(14144): Calling main entry com.android.commands.pm.Pm
+12-23 12:20:13.020 W/InputDispatcher( 1557): channel 'ad3ad040 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Consumer closed input channel or an error occurred.  events=0x9
+12-23 12:20:13.020 E/InputDispatcher( 1557): channel 'ad3ad040 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)' ~ Channel is unrecoverably broken and will be disposed!
+12-23 12:20:13.020 W/InputDispatcher( 1557): Attempted to unregister already unregistered input channel 'ad3ad040 il.ozerishi.sedarim/il.ozerishi.sedarim.MainActivity (server)'
+12-23 12:20:13.030 I/PackageManager( 1557): Running dexopt on: il.ozerishi.sedarim
+12-23 12:20:13.120 D/AndroidRuntime(14144): Shutting down VM
+12-23 12:20:13.130 E/dalvikvm(14157): Could not find class 'android.app.NotificationChannel', referenced from method il.ozerishi.sedarim.Reminders.show
+12-23 12:20:13.130 W/dalvikvm(14157): VFY: unable to resolve new-instance 10 (Landroid/app/NotificationChannel;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:13.130 E/dalvikvm(14157): Could not find class 'android.media.AudioAttributes$Builder', referenced from method il.ozerishi.sedarim.Reminders.signal
+12-23 12:20:13.130 W/dalvikvm(14157): VFY: unable to resolve new-instance 47 (Landroid/media/AudioAttributes$Builder;) in Lil/ozerishi/sedarim/Reminders;
+12-23 12:20:13.130 D/dalvikvm(14157): DexOpt: unable to opt direct call 0x0028 at 0x45 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:13.130 D/dalvikvm(14157): DexOpt: unable to opt direct call 0x001c at 0x57 in Lil/ozerishi/sedarim/Reminders;.show
+12-23 12:20:13.130 D/dalvikvm(14157): DexOpt: unable to opt direct call 0x0090 at 0x29 in Lil/ozerishi/sedarim/Reminders;.signal
+12-23 12:20:13.350 D/AndroidRuntime(14178): 
+12-23 12:20:13.350 D/AndroidRuntime(14178): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:13.360 D/AndroidRuntime(14178): CheckJNI is ON
+12-23 12:20:13.390 D/AndroidRuntime(14178): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:14.430 D/AndroidRuntime(14178): Shutting down VM
+12-23 12:20:14.650 D/AndroidRuntime(14192): 
+12-23 12:20:14.650 D/AndroidRuntime(14192): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:14.650 D/AndroidRuntime(14192): CheckJNI is ON
+12-23 12:20:14.690 D/AndroidRuntime(14192): Calling main entry com.android.commands.am.Am
+12-23 12:20:14.690 D/AndroidRuntime(14192): Shutting down VM
+12-23 12:20:14.690 I/dalvikvm(14157): Could not find method android.app.Activity.onRequestPermissionsResult, referenced from method il.ozerishi.sedarim.BaseActivity.onRequestPermissionsResult
+12-23 12:20:15.020 I/ActivityManager( 1557): Displayed il.ozerishi.sedarim/.MainActivity: +325ms
+12-23 12:20:17.910 D/AndroidRuntime(14203): 
+12-23 12:20:17.910 D/AndroidRuntime(14203): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:17.920 D/AndroidRuntime(14203): CheckJNI is ON
+12-23 12:20:17.950 D/AndroidRuntime(14203): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:19.000 I/AccessibilityNodeInfoDumper(14203): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b4b1; boundsInParent: Rect(0, 0 - 224, 71); boundsInScreen: Rect(8, 301 - 232, 372); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_LONG_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:19.000 D/AndroidRuntime(14203): Shutting down VM
+12-23 12:20:23.500 D/AndroidRuntime(14222): 
+12-23 12:20:23.500 D/AndroidRuntime(14222): >>>>>> AndroidRuntime START com.android.internal.os.RuntimeInit <<<<<<
+12-23 12:20:23.500 D/AndroidRuntime(14222): CheckJNI is ON
+12-23 12:20:23.530 D/AndroidRuntime(14222): Calling main entry com.android.commands.uiautomator.Launcher
+12-23 12:20:24.560 I/AccessibilityNodeInfoDumper(14222): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@b4b1; boundsInParent: Rect(0, 0 - 224, 70); boundsInScreen: Rect(8, 297 - 232, 367); packageName: il.ozerishi.sedarim; className: android.widget.LinearLayout; text: null; contentDescription: null; viewIdResName: null; checkable: false; checked: false; focusable: true; focused: false; selected: false; clickable: true; longClickable: true; enabled: true; password: false; scrollable: false; [ACTION_FOCUS, ACTION_SELECT, ACTION_CLEAR_SELECTION, ACTION_CLICK, ACTION_LONG_CLICK, ACTION_ACCESSIBILITY_FOCUS]
+12-23 12:20:24.560 D/AndroidRuntime(14222): Shutting down VM
