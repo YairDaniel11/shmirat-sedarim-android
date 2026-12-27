@@ -57,7 +57,7 @@ final class Reminders {
         Map<String, Long> m = state(c);
         m.put(key, v);
         JSONObject o = new JSONObject();
-        long old = Store.today() - 3;
+        long old = Store.today() - 6;
         try {
             for (Map.Entry<String, Long> e : m.entrySet()) {
                 if (Long.parseLong(e.getKey().substring(0, e.getKey().indexOf(':'))) >= old) o.put(e.getKey(), e.getValue());
@@ -134,9 +134,36 @@ final class Reminders {
         Calc.Def f = s == null ? null : d.def(p[1], Long.parseLong(p[0]));
         if (f == null) return null;
         String now = "השעה " + Calc.hm(Store.minute()) + ". ";
+        if (f.flex) return flexTexts(d, s, f, Long.parseLong(p[0]), p[2].equals("e"), Store.now(c));
         return p[2].equals("e")
                 ? new String[]{s.name + " נגמר", now + "עוד לא נרשמה יציאה.", "יצאתי", "עוד לא"}
                 : new String[]{s.name + " התחיל", now + "הגעת?", "הגעתי", "עוד מעט"};
+    }
+
+    private static String[] flexTexts(Data d, Data.Seder s, Calc.Def f, long rd, boolean end, Data.Now now) {
+        String week = Report.week(d, rd, s.id, now);
+        if (end) {
+            boolean done = f.goal > 0 && d.left(s.id, now) == 0;
+            return new String[]{done ? s.name + ": היעד הושלם" : "עדיין ב" + s.name + "?",
+                    "למדת היום " + Calc.words(d.eval(rd, s.id, now).study) + ". עוד לא נרשם סיום.", "סיימתי", "עוד לא"};
+        }
+        String day = rd == now.rd ? "היום" : "ביום " + Span.DAYS[Data.weekday(rd)];
+        return new String[]{s.name, week.length() > 0 ? week + "." : "עוד לא נרשם לימוד " + day + ".", "רישום", "עוד מעט"};
+    }
+
+    /** תזכורת על סדר גמיש שעוד לא נרשם: הכפתור הראשי פותח את הרישום של אותו יום, כי אולי כבר למדו. אחרת null. */
+    static Intent form(Context c, String key) {
+        String[] p = key.split(":");
+        if (!p[2].equals("s") || !Store.get(c).flex(p[1], Long.parseLong(p[0]))) return null;
+        return new Intent(c, EditActivity.class).putExtra("rd", Long.parseLong(p[0])).putExtra("id", p[1]).putExtra("reminder", true)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    }
+
+    /** הכיתוב של "חיסור" בתזכורת, או null כשהוא לא מתאים: בסוף סדר, וביעד שבועי. */
+    static String absent(Context c, String key) {
+        String[] p = key.split(":");
+        Calc.Def f = p[2].equals("s") ? Store.get(c).def(p[1], Long.parseLong(p[0])) : null;
+        return f == null || f.weekly ? null : f.flex ? "לא למדתי" : "לא אגיע היום";
     }
 
     private static void show(Context c, String key) {
@@ -164,9 +191,11 @@ final class Reminders {
             b.setSmallIcon(R.drawable.ic_notify).setContentTitle(t[0]).setContentText(t[1]).setAutoCancel(true).setContentIntent(open)
                     .setFullScreenIntent(open, true);
             if (Build.VERSION.SDK_INT >= 21) b.setCategory(Notification.CATEGORY_REMINDER).setVisibility(Notification.VISIBILITY_PUBLIC);
-            b.addAction(0, t[2], act(c, key, "punch", 11));
+            Intent form = form(c, key);
+            b.addAction(0, t[2], form == null ? act(c, key, "punch", 11) : PendingIntent.getActivity(c, 14, form, flags()));
             b.addAction(0, t[3], act(c, key, "snooze", 12));
-            if (key.endsWith("s")) b.addAction(0, "לא אגיע היום", act(c, key, "absent", 13));
+            String no = absent(c, key);
+            if (no != null) b.addAction(0, no, act(c, key, "absent", 13));
             nm.notify(ID, b.build());
         } catch (Throwable x) {
             Files.log("התראה: " + x);
@@ -225,7 +254,7 @@ final class Reminders {
         // התזכורת כבר לא מתאימה (נרשם בינתיים): לא הופכים הגעה ליציאה
         if (open != p[2].equals("e")) {
             clear(c);
-            return p[2].equals("e") ? "היציאה כבר נרשמה" : "ההגעה כבר נרשמה";
+            return !p[2].equals("e") ? "ההגעה כבר נרשמה" : d.flex(p[1], Long.parseLong(p[0])) ? "הסיום כבר נרשם" : "היציאה כבר נרשמה";
         }
         String s = Punch.go(c, p[1]);
         clear(c);

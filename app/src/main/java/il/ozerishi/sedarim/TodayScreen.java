@@ -80,7 +80,7 @@ final class TodayScreen extends Screen {
     private void undo(Data d, Store.Last l) {
         LinearLayout r = ui.card(ui.primaryContainer);
         r.setPadding(ui.dp(14), ui.dp(8), ui.dp(14), ui.dp(8));
-        TextView t = ui.text((l.in ? "נרשמה הגעה, " : "נרשמה יציאה, ") + Calc.hm(l.min), 15, ui.onPrimaryContainer, true);
+        TextView t = ui.text(Punch.said(d.flex(l.id, l.rd), l.in) + ", " + Calc.hm(l.min), 15, ui.onPrimaryContainer, true);
         TextView b = ui.text(!a.touch ? "0 לביטול" : "ביטול", 15, ui.onPrimaryContainer, true);
         b.setPadding(ui.dp(10), ui.dp(6), ui.dp(6), ui.dp(6));
         if (a.touch) b.setPaintFlags(b.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG);
@@ -103,8 +103,11 @@ final class TodayScreen extends Screen {
         for (Data.Seder s : on) {
             Data.Rec r = d.rec(now.rd, s.id);
             if (r != null && Calc.isOpen(r.ev)) return s.id;
-            if (best == null && now.min < d.def(s.id, now.rd).end && (r == null || !r.absent)) best = s.id;
+            boolean flex = d.flex(s.id, now.rd);
+            if (best == null && !flex && now.min < d.def(s.id, now.rd).end && (r == null || !r.absent)) best = s.id;
         }
+        // סדר גמיש פתוח כל היום, ולכן הוא המסומן רק כשאין סדר אחר לפניו
+        if (best == null) for (Data.Seder s : on) if (d.flex(s.id, now.rd) && !Data.written(d.rec(now.rd, s.id))) return s.id;
         return best != null ? best : on.isEmpty() ? null : on.get(on.size() - 1).id;
     }
 
@@ -124,8 +127,11 @@ final class TodayScreen extends Screen {
     /** מה אפשר לרשום עכשיו בסדר הזה, או null. */
     private static String action(Data d, String id, Data.Now now) {
         Data.Rec r = d.rec(now.rd, id);
-        if (r != null && Calc.isOpen(r.ev)) return "יצאתי";
+        boolean flex = d.flex(id, now.rd);
+        if (r != null && Calc.isOpen(r.ev)) return flex ? "סיימתי" : "יצאתי";
         if (r != null && r.absent) return null;
+        // בשבת לא רושמים התחלה, ורק אחריה רושמים כמה למדו
+        if (flex) return RestDays.restDay(now.rd) ? null : "התחלתי";
         if (now.min >= d.def(id, now.rd).end) return null;
         return r != null && !r.ev.isEmpty() ? "חזרתי" : "הגעתי";
     }
@@ -143,12 +149,14 @@ final class TodayScreen extends Screen {
         c.setTag(s.id);
         c.setFocusable(true);
         c.setClickable(true);
-        TextView h = ui.text(Calc.range(f.start, f.end), 14, fg, false);
+        TextView h = ui.text(!f.flex ? Calc.range(f.start, f.end) : f.goal == 0 ? "גמיש" : "יעד " + Calc.dur(f.goal), 14, fg, false);
         c.addView(pair(ui, ui.text(s.name, 18, fg, true), h));
 
         String line;
         int color = fg;
-        if (st == Data.Status.ACTIVE) {
+        if (f.flex) {
+            line = flexLine(d, s.id, now, st, r, v, f);
+        } else if (st == Data.Status.ACTIVE) {
             int in = r.ev.get(r.ev.size() - 1);
             if (now.min < f.start) line = "הגעת ב-" + Calc.hm(in) + ", הסדר יתחיל ב-" + Calc.hm(f.start);
             else if (v.noOverlap) line = "הגעת ב-" + Calc.hm(in) + ", אחרי סוף הסדר";
@@ -185,6 +193,12 @@ final class TodayScreen extends Screen {
             b.setOnClickListener(x -> punch(s.id));
             c.addView(b, ui.margins(Ui.lp(MATCH, WRAP), 0, 7, 0, 0));
         }
+        if (f.flex && a.touch && (r == null || !r.absent)) {
+            TextView b = cur && act == null ? ui.filled("רישום זמן") : ui.tonal("רישום זמן");
+            b.setFocusable(false);
+            b.setOnClickListener(x -> minutes(s.id));
+            c.addView(b, ui.margins(Ui.lp(MATCH, WRAP), 0, 7, 0, 0));
+        }
         // נגיעה בכרטיס פותחת תיקון; אישור במקשים רושם
         c.setOnClickListener(x -> a.edit(Store.now(a).rd, s.id));
         c.setOnLongClickListener(x -> {
@@ -208,16 +222,53 @@ final class TodayScreen extends Screen {
         return c;
     }
 
+    private String flexLine(Data d, String id, Data.Now now, Data.Status st, Data.Rec r, Calc.Eval v, Calc.Def f) {
+        String s;
+        if (st == Data.Status.ACTIVE) s = "בלימוד מ-" + Calc.hm(r.ev.get(r.ev.size() - 1)) + (v.study == 0 ? "" : ", היום " + Calc.words(v.study));
+        else if (st == Data.Status.ABSENT) s = r.ok ? "חיסור מאושר" : "חיסור";
+        else if (st == Data.Status.MISSING) s = "התחלת ב-" + Calc.hm(r.ev.get(r.ev.size() - 1)) + ", והסיום לא נרשם";
+        else if (st == Data.Status.RECORDED) s = Report.times(r) + (r.ev.size() + (r.extra > 0 ? 1 : 0) > 2 ? "\nסך הכול " + Calc.words(v.study) : "") + (r.auto ? "\nהסיום האחרון לא נרשם, והזמן שלו לא נספר" : "");
+        else s = RestDays.restDay(now.rd) ? "אחרי צאת השבת אפשר לרשום כאן כמה למדת" : "עוד לא נרשם היום";
+        if (f.weekly) s += "\n" + Report.week(d, now.rd, id, now);
+        else if (f.goal > 0 && r != null && r.learned()) {
+            int left = d.left(id, now);
+            s += "\n" + (left == 0 ? "היעד הושלם" : "עוד " + Calc.words(left) + " ליעד");
+        }
+        if (!a.touch && (r == null || !r.learned() && !r.absent)) s += "\nלמדת כבר? תפריט, רישום זמן";
+        return s;
+    }
+
+    /** זמן לימוד בלי שעות, שמצטרף למה שכבר נרשם היום. */
+    private void minutes(final String id) {
+        final Data d = Store.get(a);
+        int left = d.week(id, Store.now(a).rd, Store.now(a)) != null ? 0 : d.left(id, Store.now(a));
+        Dialogs.duration(ui, a, "כמה זמן למדת?", left > 0 ? left : 60, 23, m -> {
+            if (m == 0) return;
+            d.add(Store.now(a).rd, id, m);
+            Store.last = null;
+            Store.save(a);
+            Reminders.clear(a);
+            a.toast("נרשם: " + d.seder(id).name + ", " + Calc.words(m));
+            refresh();
+        }, null, null);
+    }
+
     private boolean down;
 
     /** אישור על כרטיס: רישום, ואם אין מה לרשום, תיקון. */
     private void press(String id) {
         Data.Now now = Store.now(a);
+        Data.Rec r = Store.get(a).rec(now.rd, id);
         if (action(Store.get(a), id, now) != null) punch(id);
+        else if (Store.get(a).flex(id, now.rd) && !Data.written(r)) minutes(id);
         else a.edit(now.rd, id);
     }
 
     private void punch(final String id) {
+        if (Store.get(a).flex(id, Store.now(a).rd) && RestDays.restDay(Store.now(a).rd)) {
+            minutes(id);
+            return;
+        }
         String q = Punch.question(Store.get(a), id, Store.now(a));
         if (q == null) go(id);
         else ui.confirm("לרשום הגעה?", q, "רישום", "ביטול", () -> go(id), null);
@@ -273,6 +324,12 @@ final class TodayScreen extends Screen {
             r.add(() -> a.edit(now.rd, s.id));
         }
         final Data d = Store.get(a);
+        for (final Data.Seder x : d.on(now.rd)) {
+            Data.Rec q = d.rec(now.rd, x.id);
+            if (!d.flex(x.id, now.rd) || (q != null && q.absent)) continue;
+            n.add("רישום זמן ל" + x.name);
+            r.add(() -> minutes(x.id));
+        }
         for (final Data.Seder x : d.on(now.rd)) {
             final Data.Rec q = d.rec(now.rd, x.id);
             if (q == null || q.absent || !d.eval(now.rd, x.id, now).isLate) continue;

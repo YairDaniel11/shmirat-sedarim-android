@@ -74,8 +74,9 @@ public final class RemindActivity extends Activity {
         LinearLayout bar = ui.bar(yes, later);
         bar.setPadding(0, 0, 0, 0);
         card.addView(bar, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        if (key.endsWith("s")) {
-            TextView no = ui.tonal("לא אגיע היום");
+        String absent = Reminders.absent(this, key);
+        if (absent != null) {
+            TextView no = ui.tonal(absent);
             on(no, "absent");
             card.addView(no, ui.margins(Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT), 0, 8, 0, 0));
         }
@@ -99,6 +100,12 @@ public final class RemindActivity extends Activity {
 
     private void on(View v, final String what) {
         v.setOnClickListener(x -> {
+            android.content.Intent form = "punch".equals(what) ? Reminders.form(this, key) : null;
+            if (form != null) {
+                startActivity(form);
+                finish();
+                return;
+            }
             String s = Reminders.act(this, key, what);
             if (s != null) Toast.makeText(this, s, Toast.LENGTH_LONG).show();
             finish();

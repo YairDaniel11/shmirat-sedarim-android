@@ -87,7 +87,7 @@ public final class PeriodActivity extends BaseActivity {
         if (!p.off) {
             for (final Data.Seder s : d.seders) {
                 Data.Hours h = d.rule(p.from).s.get(s.id);
-                if (h == null || !h.on) continue;
+                if (h == null || !h.on || h.flex) continue;
                 final int[] t = p.hours.get(s.id), now = t != null ? t : new int[]{h.start, h.end};
                 row(s.name, Calc.range(now[0], now[1]) + (t == null ? ", כרגיל" : ""), () -> {
                     if (t == null) hours(s, now);

@@ -594,7 +594,7 @@ time.sleep(2); shot('113-mid-from-assistant'); expect('מתי יצאת', 'יצי
 shot('114-mid-added')
 key('back'); time.sleep(1); tap('יציאה בלי לשמור')
 
-link(['ok=true', 'api=2', 'summary=היום נרשמו 1'], 'info')
+link(['ok=true', 'api=3', 'summary=היום נרשמו 1'], 'info')
 link(['"start":"16:00"', '"id":"b"'], 'sedarim')
 link(['already=true', 'time=09:06'], 'arrive', seder='a')
 link(['ok=false', 'code=too_early'], 'arrive', seder='b')
@@ -624,6 +624,128 @@ start()
 if mode == 'touch':
     tap('היום')
 time.sleep(1); shot('115-approved'); expect('איחור 30 דקות, מאושר', 'איחור מאושר במסך היום')
+clock('122000')
+
+# ---------- סדר גמיש ----------
+
+def settings():
+    if mode == 'keys':
+        key('star')
+    else:
+        tap('הגדרות')
+    time.sleep(1)
+
+
+def save_seder():
+    key('menu') if mode == 'keys' else press('שמירה')
+    time.sleep(1)
+    tap('גם על ימים שעברו')
+    time.sleep(1)
+
+
+demo()
+clock('122000')
+if mode == 'keys':
+    prefs(welcomed=True, keyed=True)
+start()
+settings()
+press("סדר ג'"); time.sleep(1)
+press('סוג'); time.sleep(1); shot('120-kind'); tap('גמיש, בלי תלות'); time.sleep(1)
+shot('121-flex-seder'); expect('בלי יעד', 'סדר גמיש'); refuse('איחור נספר', 'אין איחור בסדר גמיש'); refuse('שעות אחרות', 'אין שעות בסדר גמיש')
+press('יעד'); time.sleep(1); shot('122-goal'); tap('יעד לכל יום'); time.sleep(1); shot('123-goal-wheels'); tap('אישור'); time.sleep(1)
+expect('1:30 שעות ביום', 'יעד יומי')
+press('ימים'); time.sleep(1); tap('שישי'); tap('שבת'); press('אישור'); time.sleep(1)
+expect('כל השבוע', 'ימים')
+reveal('אם עוד לא נרשם'); shot('124-flex-reminders'); expect('21:30', 'שעת התזכורת')
+save_seder()
+expect('גמיש, יעד 1:30 שעות ביום', 'הגדרות'); shot('125-settings')
+
+if mode == 'keys':
+    # הכול במקשים: התחלה, ביטול, וזמן בלי שעות
+    prefs(welcomed=True, keyed=True)
+    start()
+    key('down', 'down'); time.sleep(1); shot('126-today'); expect('יעד 1:30', 'כרטיס גמיש'); expect('תפריט, רישום זמן', 'רמז במקשים')
+    key('ok'); time.sleep(1); shot('127-started'); expect('בלימוד מ-12:2', 'התחלה'); expect('נרשמה התחלה', 'שורת הביטול')
+    key('0'); time.sleep(1); expect('עוד לא נרשם היום', 'ביטול ההתחלה')
+else:
+    tap('היום'); time.sleep(1)
+    reveal('רישום זמן'); shot('126-today'); expect('יעד 1:30', 'כרטיס גמיש')
+    b = find("סדר ג'")
+    press('התחלתי'); time.sleep(1); shot('127-started'); expect('בלימוד מ-12:2', 'התחלה')
+    tap('ביטול'); time.sleep(1); expect('עוד לא נרשם היום', 'ביטול ההתחלה')
+
+# התזכורת: אין שעת התחלה, ולכן בשעה שנבחרה, והכפתור פותח את הרישום
+sh('input keyevent 3')
+clock('212950')
+time.sleep(25)
+shot('128-reminder')
+if mode == 'keys':
+    expect('עוד לא נרשם לימוד היום', 'תזכורת גמישה'); expect('לא למדתי', 'תזכורת גמישה')
+    focus('רישום', 'תזכורת גמישה')
+    key('ok')
+else:
+    sh('cmd statusbar expand-notifications'); time.sleep(2); shot('128-notification')
+    expect('עוד לא נרשם לימוד היום', 'תזכורת גמישה')
+    tap('רישום')
+    sh('cmd statusbar collapse')
+time.sleep(2)
+shot('129-form'); expect('רישום זמן לימוד', 'הרישום מהתזכורת'); expect('לא למדתי', 'הרישום מהתזכורת')
+if mode == 'keys':
+    focus('רישום זמן לימוד', 'הרישום מהתזכורת')
+    key('ok'); time.sleep(1); shot('130-duration'); expect('כמה זמן למדת', 'משך'); key('ok')
+    time.sleep(1); expect('למדת 1:30 שעות', 'משך'); shot('131-filled')
+    walk('שמירה', 'רישום גמיש'); key('ok')
+else:
+    tap('רישום זמן לימוד'); time.sleep(1); shot('130-duration'); expect('כמה זמן למדת', 'משך'); tap('אישור')
+    time.sleep(1); expect('למדת 1:30 שעות', 'משך'); shot('131-filled'); press('שמירה')
+time.sleep(1)
+start()
+if mode == 'touch':
+    tap('היום')
+time.sleep(1)
+reveal('היעד הושלם'); shot('132-done')
+if mode == 'keys':
+    # תפריט: רישום זמן שמצטרף
+    prefs(welcomed=True, keyed=True)
+    start()
+    key('up', 'up', 'down', 'down'); time.sleep(1); shot('133-focus')
+    key('menu'); time.sleep(1); shot('133-menu'); expect("רישום זמן לסדר ג'", 'תפריט היום'); key('back')
+
+# שבת שעברה, והעוזר
+start()
+link('opened', 'open', screen='EDIT_DAY', seder='c', date='2026-12-19')
+time.sleep(2); shot('134-shabbat'); expect('שבת', 'רישום של שבת'); expect('עוד לא נרשם כלום', 'רישום של שבת')
+press('רישום לפי שעות'); time.sleep(1); shot('135-from'); expect('שעת ההתחלה', 'לפי שעות'); tap('אישור'); time.sleep(1); expect('שעת הסיום', 'לפי שעות'); tap('אישור'); time.sleep(1)
+shot('136-hours'); expect('למדת שעה', 'לפי שעות'); expect('30 דקות פחות מהיעד', 'חוסר ביעד')
+press('שמירה'); time.sleep(1)
+link(['"flexible":true', '"start":""'], 'sedarim')
+link(['ok=true', 'minutes=30', 'total=90'], 'add', seder='c', minutes=30, date='2026-12-19')
+link(['ok=true', 'what=add'], 'undo')
+link(['ok=false', 'code=not_flexible'], 'add', seder='a', minutes=30)
+link(['ok=false', 'code=flexible'], 'arrive', seder='c', late_minutes=10, date='2026-12-18')
+
+# יעד לשבוע, החודש והסיכום
+start()
+if mode == 'touch':
+    tap('הגדרות'); time.sleep(1)
+else:
+    prefs(welcomed=True, keyed=True); start(); key('star'); time.sleep(1)
+press("סדר ג'"); time.sleep(1)
+press('יעד'); time.sleep(1); tap('יעד לכל שבוע'); time.sleep(1); shot('137-week-wheels'); tap('אישור'); time.sleep(1)
+expect('3:00 שעות בשבוע', 'יעד שבועי'); shot('138-week-seder')
+save_seder()
+if mode == 'keys':
+    prefs(welcomed=True, keyed=True); start(); key('pound')
+else:
+    tap('החודש')
+time.sleep(1); shot('139-month'); reveal('השבוע')
+if mode == 'keys':
+    key('pound')
+else:
+    tap('סיכום')
+time.sleep(1); shot('140-summary')
+reveal('חיסורים'); shot('141-summary-facts')
+print(sh(f"run-as {PKG} sh -c 'cat files/data.json'")[:1500])
 clock('122000')
 
 if mode == 'touch':
@@ -672,9 +794,9 @@ if release:
     time.sleep(3)
     shot('91-release-fresh')
     expect('9:00', 'התקנה נקייה של release')
-    # עדכון מעל הגרסה הציבורית 1.1, עם רישום שנעשה בה
+    # עדכון מעל הגרסה הציבורית 1.2, עם רישום שנעשה בה
     import urllib.request
-    urllib.request.urlretrieve('https://github.com/YairDaniel11/shmirat-sedarim-android/releases/download/v1.1/shmirat-sedarim.apk', '/tmp/public.apk')
+    urllib.request.urlretrieve('https://github.com/YairDaniel11/shmirat-sedarim-android/releases/download/v1.2/shmirat-sedarim.apk', '/tmp/public.apk')
     adb('uninstall', PKG)
     print('PUBLIC', adb('install', '/tmp/public.apk'))
     if SDK >= 33:
@@ -685,7 +807,7 @@ if release:
     time.sleep(1)
     key('ok') if mode == 'keys' else tap('הגעתי')
     time.sleep(1)
-    expect('בפנים מ-12:2', 'רישום בגרסה 1.1')
+    expect('בפנים מ-12:2', 'רישום בגרסה 1.2')
     print(sh(f'dumpsys package {PKG} | grep versionName'))
     print('UPDATE', adb('install', '-r', release))
     print(sh(f'dumpsys package {PKG} | grep versionName'))

@@ -215,7 +215,7 @@ public final class MainActivity extends BaseActivity {
         StringBuilder s = new StringBuilder("כך הוגדרו הסדרים, בימים ראשון עד חמישי:\n");
         for (Data.Seder x : d.seders) {
             Calc.Def f = d.def(x.id, day);
-            s.append(x.name).append(", ").append(Calc.range(f.start, f.end)).append('\n');
+            s.append(x.name).append(", ").append(Report.when(f)).append('\n');
         }
         s.append("אפשר לשנות הכול בהגדרות.");
         ui.confirm("שמירת סדרים", s.toString(), "לשנות שעות", "מתאים לי",

@@ -21,7 +21,7 @@ final class Pay {
     int base;
     /** הורדה על איחור, ולפי מה: לדקה, לשעה (חלק יחסי) או לכל איחור. הסף הוא "איחור נספר" של הסדר. */
     int late, unit;
-    /** אותו תעריף גם על יציאה באמצע ולפני הסוף. */
+    /** אותו תעריף גם על יציאה באמצע ולפני הסוף, ועל זמן שחסר ליעד של סדר גמיש. */
     boolean exits = true;
     int absent, absentFree;
     /** absent הוא לשעה, וחיסור יורד לפי אורך הסדר. */
@@ -200,14 +200,29 @@ final class Pay {
         Forecast f = new Forecast();
         int lateN = 0, lateMin = 0, okLate = 0, exitN = 0, exitMin = 0, abs = 0, paidAbsMin = 0, okAbs = 0;
         int onTime = 0, flaws = 0, full = 0, missing = 0, off = 0;
+        // בסדר גמיש אין הגעה בזמן, ולכן הסדרים שעוד יהיו נספרים בנפרד
+        int lackN = 0, lackMin = 0, futureOnTime = 0;
         for (long rd = sp.first; rd <= sp.last; rd++) {
             for (String id : k.seders) {
                 Calc.Def def = d.def(id, rd);
                 if (def == null) continue;
                 Data.Rec r = d.rec(rd, id);
+                if (def.weekly) {
+                    // יעד שבועי: השבוע כולו הוא יחידה אחת, ביום שבו הוא מסתכם
+                    Data.Week w = d.week(id, rd, now);
+                    if (w.last == rd && rd >= now.rd) f.future++;
+                    int less = d.weekLack(id, rd, now);
+                    if (less > 0) {
+                        lackN++;
+                        lackMin += less;
+                        flaws++;
+                    } else if (w.last == rd && rd < now.rd && w.study > 0 && !w.unfinished) full++;
+                }
                 switch (d.status(rd, id, now)) {
                     case FUTURE:
-                        if (d.runs(id, rd)) f.future++;
+                        if (def.weekly || !d.runs(id, rd)) break;
+                        f.future++;
+                        if (!def.flex) futureOnTime++;
                         break;
                     case MISSING: missing++; break;
                     case ABSENT:
@@ -216,11 +231,20 @@ final class Pay {
                             break;
                         }
                         flaws++;
-                        if (++abs > p.absentFree) paidAbsMin += def.end - def.start;
+                        if (++abs > p.absentFree) paidAbsMin += !def.flex ? def.end - def.start
+                                : def.weekly ? def.goal / Math.max(1, Integer.bitCount(d.rule(rd).s.get(id).days)) : def.goal;
                         break;
                     case ACTIVE:
                     case RECORDED:
                         Calc.Eval v = d.eval(rd, id, now);
+                        if (def.flex) {
+                            if (v.lack > 0) {
+                                lackN++;
+                                lackMin += v.lack;
+                                flaws++;
+                            } else if (!def.weekly) full++;
+                            break;
+                        }
                         if (v.noOverlap) {
                             off++;
                             break;
@@ -246,13 +270,14 @@ final class Pay {
         if (p.base > 0) f.lines.add(new Line("סכום חודשי", "", p.base));
         if (p.late > 0 && lateN > 0) f.lines.add(new Line("איחורים", times(lateN) + ", " + Calc.words(lateMin), -p.cost(lateMin, lateN)));
         if (p.late > 0 && p.exits && exitN > 0) f.lines.add(new Line("יציאות באמצע או מוקדם", times(exitN) + ", " + Calc.words(exitMin), -p.cost(exitMin, exitN)));
+        if (p.late > 0 && p.exits && lackN > 0) f.lines.add(new Line("פחות מהיעד", times(lackN) + ", " + Calc.words(lackMin), -p.cost(lackMin, lackN)));
         int paidAbs = Math.max(0, abs - p.absentFree);
         if (p.absent > 0 && abs > 0) {
             f.lines.add(new Line("חיסורים", times(abs) + (abs > paidAbs ? ", מהם " + (abs - paidAbs) + " בלי הורדה" : ""),
                     -(p.absentHours ? perHour(p.absent, paidAbsMin) : p.absent * paidAbs)));
         }
         if (p.onTime > 0) {
-            f.lines.add(new Line("הגעה בזמן", times(onTime) + (f.future > 0 ? ", ועוד " + f.future + " צפויות" : ""), p.onTime * (onTime + f.future)));
+            f.lines.add(new Line("הגעה בזמן", times(onTime) + (futureOnTime > 0 ? ", ועוד " + futureOnTime + " צפויות" : ""), p.onTime * (onTime + futureOnTime)));
         }
         if (p.keep > 0 && p.keepEach) {
             f.lines.add(new Line("שמירת סדרים", (full == 1 ? "סדר מלא אחד" : full + " סדרים מלאים") + (f.future > 0 ? ", ועוד " + f.future + " צפויים" : ""), p.keep * (full + f.future)));

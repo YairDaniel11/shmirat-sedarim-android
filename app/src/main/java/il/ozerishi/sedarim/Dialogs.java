@@ -151,10 +151,23 @@ final class Dialogs {
      * בחירת שעה: שני גלגלים (שעות ודקות) - גוללים במגע, או חצים למעלה/למטה במקשים, או מקלידים ספרות.
      * אישור = Enter, חץ שמאלה/ימינה בקצה = לכפתורים. altLabel/alt - כפתור נוסף (למשל "לפי זמני היום").
      */
-    static Dialog time(final Ui ui, Context ctx, String title, int minutes, final OnTime cb, String altLabel, final Runnable alt) {
+    static Dialog time(Ui ui, Context ctx, String title, int minutes, OnTime cb, String altLabel, Runnable alt) {
+        return wheels(ui, ctx, title, null, 23, minutes >= 0 ? minutes : 6 * 60 + 30, cb, altLabel, alt);
+    }
+
+    /** משך: שעות ודקות, באותם גלגלים. */
+    static Dialog duration(Ui ui, Context ctx, String title, int minutes, int maxHours, OnTime cb, String altLabel, Runnable alt) {
+        return wheels(ui, ctx, title, "שעות ודקות", maxHours, minutes, cb, altLabel, alt);
+    }
+
+    private static Dialog wheels(final Ui ui, Context ctx, String title, String hint, int maxHours, int m0, final OnTime cb, String altLabel, final Runnable alt) {
         LinearLayout inner = ui.column();
-        int m0 = minutes >= 0 ? minutes : 6 * 60 + 30;
-        final Wheel hp = new Wheel(ctx, ui, 0, 23, m0 / 60);
+        if (hint != null) {
+            TextView h = ui.text(hint, 14, ui.onSurfaceVariant, false);
+            h.setGravity(Gravity.CENTER);
+            inner.addView(h, Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
+        final Wheel hp = new Wheel(ctx, ui, 0, maxHours, m0 / 60);
         final Wheel mp = new Wheel(ctx, ui, 0, 59, m0 % 60);
         inner.addView(wheelsRow(ui, ctx, hp, mp), Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         final Dialog[] holder = new Dialog[1];

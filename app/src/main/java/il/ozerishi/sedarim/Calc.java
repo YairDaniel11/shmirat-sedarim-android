@@ -20,6 +20,9 @@ final class Calc {
         int start, end;
         /** איחור של עד כמה דקות לא נחשב, יציאה באמצע, ויציאה לפני הסוף. */
         int late = 10, gap = 10, early = 0;
+        /** סדר גמיש: בלי שעות, ורק זמן הלימוד נספר. goal = יעד בדקות (0 = בלי יעד), ליום או לשבוע. */
+        boolean flex, weekly;
+        int goal;
 
         Def(int start, int end) {
             this.start = start;
@@ -32,6 +35,8 @@ final class Calc {
         /** האיחור סומן כמאושר (למשל הסעה של הכולל). לא חלק מהחישוב עצמו. */
         boolean lateOk;
         int lateRaw, late, early, outside, shortExit, study;
+        /** בסדר גמיש: כמה חסר ליעד של היום, אחרי שהיום עבר. */
+        int lack;
         int firstIn = -1, lastOut = -1;
         /** קטעי הנוכחות בתוך שעות הסדר, זוגות של התחלה וסוף (יציאות קצרות מאוחדות). */
         int[] presence = new int[0];
@@ -122,6 +127,33 @@ final class Calc {
         }
         o.presence = java.util.Arrays.copyOf(p, m);
         o.study = Math.max(0, cb[k - 1] - ca[0] - o.outside);
+        return o;
+    }
+
+    /** זמן הלימוד בסדר גמיש: כל קטע לפי אורכו, ועוד זמן שנרשם בלי שעות. now כמו ב-evaluate. */
+    static int flexStudy(List<Integer> ev, int extra, int now) {
+        int n = extra;
+        for (int i = 0; i < ev.size(); i += 2) {
+            int out = i + 1 < ev.size() ? ev.get(i + 1) : now;
+            n += Math.max(0, out - ev.get(i));
+        }
+        return n;
+    }
+
+    /** סדר גמיש ביום אחד. אין בו איחור ואין יציאה; יעד יומי נבדק רק אחרי שהיום עבר (now = -1). */
+    static Eval flexible(Def d, List<Integer> ev, int extra, int now) {
+        Eval o = new Eval();
+        if (ev.isEmpty() && extra == 0) return o;
+        o.hasRecord = true;
+        o.open = isOpen(ev);
+        o.invalid = validate(ev) != null;
+        o.study = flexStudy(ev, extra, now);
+        if (!ev.isEmpty()) {
+            o.firstIn = ev.get(0);
+            o.lastOut = o.open ? now : ev.get(ev.size() - 1);
+        }
+        int miss = d.weekly ? 0 : d.goal - o.study;
+        o.lack = now < 0 && miss > d.early ? miss : 0;
         return o;
     }
 

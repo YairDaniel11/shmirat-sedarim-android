@@ -180,7 +180,7 @@ public final class PayActivity extends BaseActivity {
 
     private void absentSum() { money(p.absentHours ? "כמה יורד לשעה?" : "כמה יורד על חיסור?", null, p.absent, v -> p.absent = v); }
 
-    private void onTime() { money("תוספת על הגעה בזמן", "כמה מוסיפים על כל הגעה בלי איחור.", p.onTime, v -> p.onTime = v); }
+    private void onTime() { money("תוספת על הגעה בזמן", "כמה מוסיפים על כל הגעה בלי איחור. סדר גמיש לא נכלל כאן.", p.onTime, v -> p.onTime = v); }
 
     private void keepKind(boolean then) {
         ui.choose("איך מחושבת שמירת סדרים?", new String[]{"סכום אחד לחודש", "סכום לכל סדר"}, p.keepEach ? 1 : 0, i -> {

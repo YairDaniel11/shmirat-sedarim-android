@@ -14,6 +14,7 @@ public final class SederActivity extends BaseActivity {
     private String id;
     private String name;
     private boolean start = true, end = true;
+    private int at = 21 * 60 + 30;
     private Data.Hours h;
     private String original, rules;
     private LinearLayout col;
@@ -39,6 +40,7 @@ public final class SederActivity extends BaseActivity {
             name = s.name;
             start = s.remindStart;
             end = s.remindEnd;
+            at = s.remindAt;
             h = x.copy();
         }
         original = sign();
@@ -47,6 +49,7 @@ public final class SederActivity extends BaseActivity {
             name = kept.name;
             start = kept.start;
             end = kept.end;
+            at = kept.at;
             h = kept.h;
         }
         kept = null;
@@ -63,13 +66,14 @@ public final class SederActivity extends BaseActivity {
 
     private String ruleSign() {
         StringBuilder s = new StringBuilder().append(h.on).append(h.start).append('-').append(h.end).append('/').append(h.days)
-                .append('/').append(h.late).append('/').append(h.gap).append('/').append(h.early);
+                .append('/').append(h.late).append('/').append(h.gap).append('/').append(h.early)
+                .append('/').append(h.flex ? h.goal + (h.weekly ? "w" : "d") : "");
         for (int i = 0; i < 7; i++) if (h.byDay.get(i) != null) s.append('/').append(i).append(':').append(h.byDay.get(i)[0]).append('-').append(h.byDay.get(i)[1]);
         return s.toString();
     }
 
     private String sign() {
-        return name + "|" + start + "|" + end + "|" + ruleSign();
+        return name + "|" + start + "|" + end + "|" + at + "|" + ruleSign();
     }
 
     private void row(String title, String value, Runnable r) {
@@ -97,6 +101,85 @@ public final class SederActivity extends BaseActivity {
             if (s.length() > 0) name = s;
             paint();
         }));
+        row("סוג", h.flex ? "גמיש, בלי שעות קבועות" : "בשעות קבועות", () ->
+                ui.choose("איזה סוג סדר?", new String[]{"בשעות קבועות", "גמיש, בלי תלות בשעות"}, h.flex ? 1 : 0, i -> {
+                    h.flex = i == 1;
+                    paint();
+                }));
+        if (h.flex) flexible();
+        else fixed();
+        if (id != null) {
+            section("הסדר עצמו");
+            row(h.on ? "הפסקת הסדר" : "הפעלת הסדר", h.on ? "הרישומים שכבר נרשמו נשארים" : "כרגע לא פעיל", () -> {
+                h.on = !h.on;
+                paint();
+            });
+            boolean used = false;
+            for (java.util.Map<String, Data.Rec> m : Store.get(this).days.values()) used |= m.containsKey(id);
+            if (!used && Store.get(this).seders.size() > 1) row("מחיקת הסדר", "אין בו רישומים", this::delete);
+        }
+        TextView ok = ui.filled("שמירה"), no = ui.tonal("ביטול");
+        ok.setTag("ok");
+        ok.setOnClickListener(v -> save());
+        no.setOnClickListener(v -> finish());
+        col.addView(ui.bar(ok, no), ui.margins(Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT), 0, 10, 0, 10));
+        View g = tag == null ? null : col.findViewWithTag(tag);
+        if (g == null) g = col.findViewWithTag(id == null ? "שם" : h.flex ? "יעד" : "שעות");
+        g.requestFocus();
+    }
+
+    /** סדר גמיש: יעד במקום שעות, ותזכורת בשעה שנבחרה. */
+    private void flexible() {
+        row("יעד", h.goal == 0 ? "בלי יעד, רק ספירה של הזמן" : Calc.words(h.goal) + (h.weekly ? " בשבוע" : " ביום"), () ->
+                ui.choose("כמה צריך ללמוד?", new String[]{"בלי יעד", "יעד לכל יום", "יעד לכל שבוע"}, h.goal == 0 ? 0 : h.weekly ? 2 : 1, i -> {
+                    if (i == 0) {
+                        h.goal = 0;
+                        h.weekly = false;
+                        paint();
+                        return;
+                    }
+                    int v = h.goal > 0 && h.weekly == (i == 2) ? h.goal : i == 2 ? 180 : 90;
+                    Dialogs.duration(ui, this, i == 2 ? "יעד לשבוע" : "יעד ליום", v, i == 2 ? 80 : 23, x -> {
+                        h.goal = x;
+                        h.weekly = i == 2 && x > 0;
+                        paint();
+                    }, null, null);
+                }));
+        row("ימים", SettingsScreen.days(h.days), this::days);
+        if (h.goal > 0) {
+            section("מה נספר");
+            row("זמן שחסר ליעד נספר", after(h.early), () -> Dialogs.number(ui, this, "כמה דקות מותר שיחסרו?",
+                    "חוסר של עד המספר הזה לא נספר. חוסר גדול יותר נספר כולו. 0: כל דקה.", 0, 90, h.early, v -> {
+                        h.early = v;
+                        paint();
+                    }));
+        }
+        section("תזכורות");
+        row(h.goal > 0 && h.weekly ? "בסוף השבוע, אם חסר ליעד" : "אם עוד לא נרשם לימוד", start ? "ב-" + Calc.hm(at) + ". בשבת וחג: ביום שאחריהם" : "כבוי", () -> {
+            if (!start) remindAt();
+            else ui.choose("תזכורת", new String[]{"שינוי השעה", "כיבוי"}, 0, i -> {
+                if (i == 0) remindAt();
+                else {
+                    start = false;
+                    paint();
+                }
+            });
+        });
+        row(h.goal > 0 ? "כשהיעד הושלם, אם לא נרשם סיום" : "אחרי שעתיים, אם לא נרשם סיום", Dialogs.onOff(end), () -> {
+            end = !end;
+            paint();
+        });
+    }
+
+    private void remindAt() {
+        Dialogs.time(ui, this, "באיזו שעה להזכיר?", at, v -> {
+            at = v;
+            start = true;
+            paint();
+        }, null, null);
+    }
+
+    private void fixed() {
         row("שעות", Calc.range(h.start, h.end) + (h.end <= h.start ? ", נגמר אחרי חצות" : ""), () ->
                 hours("התחלת הסדר", "סוף הסדר", h.start, h.end, (a, b) -> {
                     h.start = a;
@@ -132,24 +215,6 @@ public final class SederActivity extends BaseActivity {
             end = !end;
             paint();
         });
-        if (id != null) {
-            section("הסדר עצמו");
-            row(h.on ? "הפסקת הסדר" : "הפעלת הסדר", h.on ? "הרישומים שכבר נרשמו נשארים" : "כרגע לא פעיל", () -> {
-                h.on = !h.on;
-                paint();
-            });
-            boolean used = false;
-            for (java.util.Map<String, Data.Rec> m : Store.get(this).days.values()) used |= m.containsKey(id);
-            if (!used && Store.get(this).seders.size() > 1) row("מחיקת הסדר", "אין בו רישומים", this::delete);
-        }
-        TextView ok = ui.filled("שמירה"), no = ui.tonal("ביטול");
-        ok.setTag("ok");
-        ok.setOnClickListener(v -> save());
-        no.setOnClickListener(v -> finish());
-        col.addView(ui.bar(ok, no), ui.margins(Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT), 0, 10, 0, 10));
-        View g = tag == null ? null : col.findViewWithTag(tag);
-        if (g == null) g = col.findViewWithTag(id == null ? "שם" : "שעות");
-        g.requestFocus();
     }
 
     interface OnHours {
@@ -223,10 +288,8 @@ public final class SederActivity extends BaseActivity {
         }
         if (id == null) {
             id = d.freeId();
-            Data.Seder s = new Data.Seder(id, name);
-            s.remindStart = start;
-            s.remindEnd = end;
-            d.seders.add(s);
+            d.seders.add(new Data.Seder(id, name));
+            names(d);
             // סדר חדש מתחיל היום; בימים קודמים הוא לא היה קיים, ולא ייחשב חסר
             d.change(today, r -> r.s.put(id, h.copy()));
             done();
@@ -249,6 +312,7 @@ public final class SederActivity extends BaseActivity {
         s.name = name;
         s.remindStart = start;
         s.remindEnd = end;
+        s.remindAt = at;
     }
 
     private void apply(Data d, long from) {

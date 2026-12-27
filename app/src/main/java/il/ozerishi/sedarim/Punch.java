@@ -14,7 +14,7 @@ final class Punch {
         Data.Rec r = d.rec(now.rd, id);
         if (f == null || (r != null && Calc.isOpen(r.ev))) return null;
         if (!d.runs(id, now.rd)) return "היום " + s.name + " לא מתקיים. לרשום הגעה בכל זאת?";
-        if (now.min >= f.end || now.min < f.start - 60) {
+        if (!f.flex && (now.min >= f.end || now.min < f.start - 60)) {
             return "עכשיו " + Calc.hm(now.min) + ", ו" + s.name + " הוא " + Calc.range(f.start, f.end) + ". לרשום הגעה בכל זאת?";
         }
         if (r != null && r.absent) return s.name + " מסומן כחיסור. לרשום הגעה במקום?";
@@ -55,7 +55,12 @@ final class Punch {
         Store.last = l;
         Store.save(c);
         Reminders.clear(c);
-        return (in ? "נרשמה הגעה, " : "נרשמה יציאה, ") + d.seder(id).name + ", " + Calc.hm(now.min) + "." + closed;
+        return said(d.flex(id, now.rd), in) + ", " + d.seder(id).name + ", " + Calc.hm(now.min) + "." + closed;
+    }
+
+    /** בסדר גמיש אין לאן להגיע: לומדים איפה שרוצים, ולכן "התחלתי" ו"סיימתי". */
+    static String said(boolean flex, boolean in) {
+        return flex ? in ? "נרשמה התחלה" : "נרשם סיום" : in ? "נרשמה הגעה" : "נרשמה יציאה";
     }
 
     static void undo(Context c) {

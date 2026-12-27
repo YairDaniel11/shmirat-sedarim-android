@@ -107,7 +107,10 @@ final class Link {
         Did o = new Did();
         o.name = s.name;
         o.rd = rd;
-        if (r != null && !r.ev.isEmpty()) {
+        // בסדר גמיש לומדים כמה פעמים ביום, ולכן הגעה אחרי סיום היא התחלה חדשה
+        boolean flex = f != null && f.flex, again = flex && r != null && !r.ev.isEmpty() && !Calc.isOpen(r.ev);
+        if (flex && time == null && late >= 0) throw new No("flexible", s.name + " הוא סדר גמיש, ואין בו שעת התחלה ואיחור.");
+        if (r != null && !r.ev.isEmpty() && !again) {
             o.already = true;
             o.min = r.ev.get(0);
             Calc.Eval v = d.eval(rd, id, now);
@@ -123,7 +126,10 @@ final class Link {
                 o.min = f.start + late;
                 if (rd == now.rd && o.min > now.min) throw new No("future", "איחור כזה הוא הגעה ב-" + Calc.hm(o.min) + ", והשעה עוד לא הגיעה.");
             } else o.min = minute(d, id, now, rd, time, -1);
-            if (o.min >= f.end) throw new No("ended", s.name + " נגמר ב-" + Calc.hm(f.end) + ". באיזו שעה הייתה ההגעה?");
+            if (o.min >= f.end && !flex) throw new No("ended", s.name + " נגמר ב-" + Calc.hm(f.end) + ". באיזו שעה הייתה ההגעה?");
+            if (again && o.min < r.ev.get(r.ev.size() - 1)) {
+                throw new No("before_exit", "ב" + s.name + " כבר רשום לימוד עד " + Calc.hm(r.ev.get(r.ev.size() - 1)) + ", אחרי " + Calc.hm(o.min) + ".");
+            }
             if (o.min < f.start - 60) throw new No("too_early", s.name + " מתחיל רק ב-" + Calc.hm(f.start) + ". לא רשמתי הגעה.");
             // סדר אחר שנשאר פתוח נסגר, כמו בלחיצה באפליקציה
             String other = null;
@@ -209,7 +215,7 @@ final class Link {
             if (r.auto) throw noLeave(s);
             Calc.Def f = d.def(id, rd);
             o.min = minute(d, id, now, rd, time, last);
-            if (o.min >= f.end) throw new No("ended", s.name + " נגמר ב-" + Calc.hm(f.end) + ". באיזו שעה הייתה החזרה?");
+            if (o.min >= f.end && !f.flex) throw new No("ended", s.name + " נגמר ב-" + Calc.hm(f.end) + ". באיזו שעה הייתה החזרה?");
             if (o.min < last) throw new No("before_exit", "היציאה מ" + s.name + " רשומה ב-" + Calc.hm(last) + ", אחרי " + Calc.hm(o.min) + ".");
             for (Data.Seder x : d.seders) {
                 Data.Rec q = d.rec(rd, x.id);
@@ -224,9 +230,9 @@ final class Link {
         return o;
     }
 
-    /** ביום שעבר סדר לא נשאר פתוח: היציאה בשעת הסוף, כמו כשהאפליקציה סוגרת לבד, ושעה שתיאמר תתקן אותה. */
+    /** ביום שעבר סדר לא נשאר פתוח: היציאה בשעת הסוף, כמו כשהאפליקציה סוגרת לבד, ושעה שתיאמר תתקן אותה. בסדר גמיש אין סוף, והזמן מחכה לה. */
     private static void end(Data.Rec r, Calc.Def f) {
-        r.ev.add(f.end);
+        r.ev.add(f.flex ? r.ev.get(r.ev.size() - 1) : f.end);
         r.auto = true;
     }
 
@@ -242,6 +248,9 @@ final class Link {
             o.already = true;
             return o;
         }
+        if (r != null && r.ev.isEmpty() && r.extra > 0) {
+            throw new No("has_arrival", "רשום " + when(now, rd) + " לימוד ב" + s.name + ", " + Calc.words(r.extra) + ". לא רשמתי חיסור. אפשר לשנות בתוך האפליקציה.");
+        }
         if (r != null && !r.ev.isEmpty()) {
             throw new No("has_arrival", "רשומה " + when(now, rd) + " הגעה ל" + s.name + " ב-" + Calc.hm(r.ev.get(0)) + ". לא רשמתי חיסור. אפשר לשנות בתוך האפליקציה.");
         }
@@ -251,6 +260,24 @@ final class Link {
         r.absent = true;
         r.auto = r.ok = false;
         done(d, o, "absent", id, before);
+        return o;
+    }
+
+    /** זמן לימוד בלי שעות, לסדר גמיש. מצטרף למה שכבר נרשם באותו יום. */
+    static Did add(Data d, Data.Now now, long rd, String id, int minutes) throws No {
+        Data.Seder s = seder(d, id);
+        Data.Rec r = d.rec(rd, id);
+        if (minutes <= 0 || minutes > Calc.DAY) throw new No("bad_time", "לא הבנתי כמה זמן.");
+        if (!d.flex(id, rd)) throw new No("not_flexible", s.name + " הוא סדר בשעות קבועות. צריך לומר מתי הייתה ההגעה ומתי היציאה.");
+        if (r != null && r.absent) throw new No("absent", s.name + " מסומן " + when(now, rd) + " כחיסור. אפשר לשנות בתוך האפליקציה.");
+        Did o = new Did();
+        o.name = s.name;
+        o.rd = rd;
+        o.min = minutes;
+        o.time = "";
+        Map<String, Data.Rec> before = copy(d, rd, id);
+        d.add(rd, id, minutes);
+        done(d, o, "add", id, before);
         return o;
     }
 
@@ -322,7 +349,7 @@ final class Link {
         o.what = x.getString("what");
         o.rd = rd;
         o.min = x.getInt("min");
-        o.time = "absent".equals(o.what) ? "" : hhmm(o.min);
+        o.time = "absent".equals(o.what) || "add".equals(o.what) ? "" : hhmm(o.min);
         JSONArray l = new JSONArray();
         for (int i = left.length() - 1; i >= 0; i--) l.put(left.get(i));
         o.undo = new JSONObject().put("log", l);
@@ -339,13 +366,21 @@ final class Link {
             if (h != null && h.on) l.add(s);
         }
         final Data x = d;
-        Collections.sort(l, (a, b) -> x.def(a.id, rd).start - x.def(b.id, rd).start);
+        // סדר גמיש אחרי כל מי שיש לו שעה
+        Collections.sort(l, (a, b) -> order(x.def(a.id, rd)) - order(x.def(b.id, rd)));
         JSONArray o = new JSONArray();
         for (Data.Seder s : l) {
             Calc.Def f = d.def(s.id, rd);
-            o.put(new JSONObject().put("id", s.id).put("name", s.name).put("start", hhmm(f.start)).put("end", hhmm(f.end)).put("today", d.runs(s.id, rd)));
+            JSONObject j = new JSONObject().put("id", s.id).put("name", s.name).put("start", f.flex ? "" : hhmm(f.start)).put("end", f.flex ? "" : hhmm(f.end))
+                    .put("today", d.runs(s.id, rd));
+            if (f.flex) j.put("flexible", true).put("goal", f.goal).put("weekly", f.weekly);
+            o.put(j);
         }
         return o;
+    }
+
+    private static int order(Calc.Def f) {
+        return f.flex ? 2 * Calc.DAY : f.start;
     }
 
     static JSONArray today(Data d, Data.Now now, long rd) throws JSONException {
@@ -356,7 +391,8 @@ final class Link {
             Calc.Eval v = d.eval(rd, s.id, now);
             o.put(new JSONObject().put("seder", s.id).put("name", s.name).put("arrive", has ? hhmm(r.ev.get(0)) : "")
                     .put("leave", has && !Calc.isOpen(r.ev) ? hhmm(r.ev.get(r.ev.size() - 1)) : "")
-                    .put("late", v.late).put("excused", r != null && r.ok && (v.lateOk || r.absent)).put("absent", r != null && r.absent));
+                    .put("late", v.late).put("excused", r != null && r.ok && (v.lateOk || r.absent)).put("absent", r != null && r.absent)
+                    .put("minutes", v.study).put("flexible", d.flex(s.id, rd)));
         }
         return o;
     }

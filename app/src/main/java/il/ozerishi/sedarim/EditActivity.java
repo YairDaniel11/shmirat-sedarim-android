@@ -38,6 +38,7 @@ public final class EditActivity extends BaseActivity {
             finish();
             return;
         }
+        if (getIntent().getBooleanExtra("reminder", false)) Reminders.clear(this);
         r = d.rec(rd, id) == null ? new Data.Rec() : d.rec(rd, id).copy();
         original = sign();
         if (b != null) {
@@ -46,6 +47,7 @@ public final class EditActivity extends BaseActivity {
             r.auto = b.getBoolean("auto");
             r.absent = b.getBoolean("absent");
             r.ok = b.getBoolean("ok");
+            r.extra = b.getInt("extra");
             r.note = b.getString("note");
         }
         LinearLayout all = ui.column();
@@ -71,11 +73,12 @@ public final class EditActivity extends BaseActivity {
         b.putBoolean("auto", r.auto);
         b.putBoolean("absent", r.absent);
         b.putBoolean("ok", r.ok);
+        b.putInt("extra", r.extra);
         b.putString("note", r.note);
     }
 
     private String sign() {
-        return r.ev + "/" + r.absent + "/" + r.ok + "/" + r.note;
+        return r.ev + "/" + r.absent + "/" + r.ok + "/" + r.extra + "/" + r.note;
     }
 
     private Data.Now now() { return Store.now(this); }
@@ -113,8 +116,8 @@ public final class EditActivity extends BaseActivity {
         if (!r.absent && !future) {
             for (int i = 0; i < r.ev.size(); i += 2) {
                 LinearLayout row = ui.row();
-                row.addView(chip(i == 0 ? "הגעה" : "חזרה", r.ev.get(i), i), ui.margins(Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1), 0, 0, 3, 0));
-                row.addView(chip("יציאה", i + 1 < r.ev.size() ? r.ev.get(i + 1) : -1, i + 1), ui.margins(Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1), 3, 0, 0, 0));
+                row.addView(chip(def.flex ? "התחלה" : i == 0 ? "הגעה" : "חזרה", r.ev.get(i), i), ui.margins(Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1), 0, 0, 3, 0));
+                row.addView(chip(def.flex ? "סיום" : "יציאה", i + 1 < r.ev.size() ? r.ev.get(i + 1) : -1, i + 1), ui.margins(Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1), 3, 0, 0, 0));
                 col.addView(row, ui.margins(Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT), 0, 0, 0, 6));
             }
         }
@@ -123,11 +126,11 @@ public final class EditActivity extends BaseActivity {
         boolean late = false;
         if (err != null) sum = err;
         else if (r.absent) sum = r.ok ? "חיסור מאושר, לא מוריד בצפי התשלום" : "חיסור";
+        else if (def.flex) sum = flexSum(now, future);
         else if (r.ev.isEmpty()) sum = "הסדר " + Calc.range(def.start, def.end) + (future ? ", עוד לא הגיע" : ". עוד לא נרשם כלום.");
         else {
-            Calc.Eval v = Calc.evaluate(def, r.ev, rd == now.rd ? now.min : -1);
+            Calc.Eval v = Data.eval(def, r, rd == now.rd ? now.min : -1);
             late = v.isLate;
-            v.lateOk = r.ok && late;
             String x = Report.flaws(d, v);
             sum = "היית " + Calc.words(v.study) + (x.length() > 0 ? ", " + x : "") + (r.auto ? ". היציאה נרשמה לבד." : "");
         }
@@ -141,13 +144,16 @@ public final class EditActivity extends BaseActivity {
                 paint();
             });
         }
-        if (!r.absent && !future) {
+        if (!r.absent && !future && def.flex) {
+            line(r.extra == 0 ? "רישום זמן לימוד" : "זמן בלי שעות: " + Calc.words(r.extra), "extra", v -> extra());
+            if (!Calc.isOpen(r.ev)) line(r.ev.isEmpty() ? "רישום לפי שעות" : "עוד לימוד לפי שעות", "add", v -> addArrival());
+        } else if (!r.absent && !future) {
             if (r.ev.isEmpty()) line("הוספת הגעה", "add", v -> addArrival());
             else if (!Calc.isOpen(r.ev)) line("הוספת חזרה", "add", v -> addArrival());
             if (canMiddle()) line("הוספת יציאה באמצע", "mid", v -> addMiddle());
             line("הייתי בכל הסדר", "full", v -> full());
         }
-        line(r.absent ? "ביטול החיסור" : future ? "לא אגיע (חיסור)" : "חיסור", "abs", v -> absent());
+        line(r.absent ? "ביטול החיסור" : def.flex ? "לא למדתי (חיסור)" : future ? "לא אגיע (חיסור)" : "חיסור", "abs", v -> absent());
         line(r.note.length() == 0 ? "הערה" : "הערה: " + r.note, "note", v -> note());
         TextView ok = ui.filled("שמירה"), no = ui.tonal("ביטול");
         ok.setTag("ok");
@@ -168,6 +174,33 @@ public final class EditActivity extends BaseActivity {
         return l.isEmpty() ? null : l.get(0);
     }
 
+    private String flexSum(Data.Now now, boolean future) {
+        Calc.Eval v = Data.eval(def, r, rd == now.rd ? now.min : -1);
+        String s = !r.learned() ? Report.when(def) + (future ? ", עוד לא הגיע" : ". עוד לא נרשם כלום") : "למדת " + Calc.words(v.study);
+        String x = Report.flaws(d, v);
+        if (r.learned() && x.length() > 0 && !Data.unfinished(r)) s += ", " + x;
+        if (r.auto) s += ". הסיום לא נרשם, והזמן מההתחלה האחרונה לא נספר. אפשר לתקן את שעת הסיום";
+        Data.Week w = d.week(id, rd, now);
+        if (w != null && !future) {
+            // המסך מציג את מה שערוך עכשיו, ולא רק את מה שכבר נשמר
+            Calc.Eval saved = d.eval(rd, id, now);
+            s += ". בשבוע " + Calc.dur(w.study - saved.study + v.study) + " מתוך " + Calc.dur(w.goal);
+        }
+        return s + ".";
+    }
+
+    /** זמן לימוד בלי שעות. */
+    private void extra() {
+        int left = def.weekly || def.goal == 0 ? 60 : Math.max(0, def.goal - Data.eval(def, r, rd == now().rd ? now().min : -1).study);
+        Dialogs.duration(ui, this, "כמה זמן למדת?", r.extra > 0 ? r.extra : left > 0 ? left : 60, 23, m -> {
+            r.extra = m;
+            paint();
+        }, r.extra == 0 ? null : "מחיקה", () -> {
+            r.extra = 0;
+            paint();
+        });
+    }
+
     private String error(Data.Now now) {
         String e = Calc.validate(r.ev);
         if (e != null) return e;
@@ -180,15 +213,15 @@ public final class EditActivity extends BaseActivity {
     private void time(final int i) {
         boolean has = i < r.ev.size();
         final int prev = i > 0 ? r.ev.get(i - 1) : -1;
-        int v = has ? r.ev.get(i) : rd == now().rd ? now().min : def.end;
-        String name = i % 2 == 1 ? "שעת היציאה" : i == 0 ? "שעת ההגעה" : "שעת החזרה";
+        int v = has ? r.ev.get(i) : rd == now().rd ? now().min : def.flex ? prev + 60 : def.end;
+        String name = def.flex ? i % 2 == 1 ? "שעת הסיום" : "שעת ההתחלה" : i % 2 == 1 ? "שעת היציאה" : i == 0 ? "שעת ההגעה" : "שעת החזרה";
         Dialogs.time(ui, this, name, v % Calc.DAY, m -> {
             int p = Calc.place(def, m, prev);
             if (i < r.ev.size()) r.ev.set(i, p);
             else r.ev.add(p);
             r.auto = false;
             paint();
-        }, !has ? null : i == 0 && r.ev.size() <= 2 ? "מחיקת הרישום" : i % 2 == 1 && i + 1 < r.ev.size() ? "מחיקת היציאה והחזרה" : "מחיקה", () -> {
+        }, !has || (def.flex && i % 2 == 1 && i + 1 < r.ev.size()) ? null : i == 0 && r.ev.size() <= 2 ? "מחיקת הרישום" : i % 2 == 1 && i + 1 < r.ev.size() ? "מחיקת היציאה והחזרה" : "מחיקה", () -> {
             // הגעה נמחקת עם היציאה שלה; יציאה באמצע נמחקת עם החזרה שאחריה, והאחרונה נשארת פתוחה
             if (i + 1 < r.ev.size()) r.ev.remove(i + 1);
             r.ev.remove(i);
@@ -199,19 +232,19 @@ public final class EditActivity extends BaseActivity {
 
     private void addArrival() {
         final int prev = r.ev.isEmpty() ? -1 : r.ev.get(r.ev.size() - 1);
-        int v = rd == now().rd ? now().min : prev < 0 ? def.start : prev;
-        Dialogs.time(ui, this, prev < 0 ? "שעת ההגעה" : "שעת החזרה", v % Calc.DAY, m -> {
+        int v = rd == now().rd ? now().min : prev >= 0 ? prev : def.flex ? 20 * 60 : def.start;
+        Dialogs.time(ui, this, def.flex ? "שעת ההתחלה" : prev < 0 ? "שעת ההגעה" : "שעת החזרה", v % Calc.DAY, m -> {
             r.ev.add(Calc.place(def, m, prev));
             r.auto = false;
             paint();
             // סדר שכבר נגמר: ממשיכים מיד לשעת היציאה
-            if (rd < now().rd || now().min >= def.end) time(r.ev.size());
+            if (def.flex || rd < now().rd || now().min >= def.end) time(r.ev.size());
         }, null, null);
     }
 
     /** גם בסדר שעוד פתוח: יצא וחזר, ועכשיו הוא בפנים. */
     private boolean canMiddle() {
-        return !r.absent && rd <= now().rd && (r.ev.size() >= 2 || (r.ev.size() == 1 && rd == now().rd && now().min > r.ev.get(0)));
+        return !def.flex && !r.absent && rd <= now().rd && (r.ev.size() >= 2 || (r.ev.size() == 1 && rd == now().rd && now().min > r.ev.get(0)));
     }
 
     private int endOf(int i) {
@@ -261,6 +294,7 @@ public final class EditActivity extends BaseActivity {
             r.absent = true;
             r.ev.clear();
             r.auto = r.ok = false;
+            r.extra = 0;
             r.note = s;
             paint();
         });

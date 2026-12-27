@@ -236,9 +236,18 @@ final class MonthScreen extends Screen implements MonthView.Listener {
     private void what(final List<Data.Seder> which) {
         List<String> n = new ArrayList<>();
         List<Runnable> r = new ArrayList<>();
-        n.add("הייתי בכל הסדר");
-        r.add(() -> ask(which, 0, 0, 0));
-        if (which.size() == 1) {
+        boolean flex = which.size() == 1 && Store.get(a).flex(which.get(0).id, a.day);
+        Calc.Def f = flex ? Store.get(a).def(which.get(0).id, a.day) : null;
+        if (f == null || (f.goal > 0 && !f.weekly)) {
+            n.add(flex ? "השלמתי את היעד" : "הייתי בכל הסדר");
+            r.add(() -> ask(which, 0, 0, 0));
+        }
+        if (flex) {
+            n.add("זמן לימוד, אותו זמן בכל יום");
+            r.add(() -> Dialogs.duration(ui, a, "כמה זמן בכל יום?", f.goal > 0 && !f.weekly ? f.goal : 60, 23, m -> {
+                if (m > 0) ask(which, 4, m, 0);
+            }, null, null));
+        } else if (which.size() == 1) {
             n.add("בשעות אחרות");
             r.add(() -> hours(which));
         }
@@ -287,6 +296,18 @@ final class MonthScreen extends Screen implements MonthView.Listener {
                     continue;
                 }
                 if (!d.runs(s.id, x) && !written) continue;
+                if (f.flex && kind != 2) {
+                    // בלי יעד יומי אין "כל הסדר", וצריך לומר כמה
+                    int min = kind == 4 ? in : kind == 0 && !f.weekly ? f.goal : 0;
+                    if (min == 0 || x > now.rd) continue;
+                    Data.Rec q = new Data.Rec();
+                    if (written) q.note = d.rec(x, s.id).note;
+                    q.extra = min;
+                    d.put(x, s.id, q);
+                    n++;
+                    continue;
+                }
+                if (kind == 4) continue;
                 int from = kind == 1 ? Calc.place(f, in, -1) : f.start, to = kind == 1 ? Calc.place(f, out, from) : f.end;
                 // סדר שעוד לא נגמר לא ממלאים מראש, ורק חיסור אפשר לרשום לעתיד
                 if (kind != 2 && (x > now.rd || (x == now.rd && now.min < to) || to < from)) continue;

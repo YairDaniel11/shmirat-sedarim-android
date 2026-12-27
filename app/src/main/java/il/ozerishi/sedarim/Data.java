@@ -19,14 +19,19 @@ import java.util.TreeMap;
  * והלאה, וימים שכבר נרשמו ממשיכים להישפט לפי הכלל שהיה בהם.
  */
 final class Data {
-    static final int VERSION = 1;
+    /** 2: סדר גמיש. קובץ בלי סדר גמיש נשמר כ-1, וגרסאות קודמות קוראות אותו. */
+    static final int VERSION = 2;
     static final int SLACK = 60;
     /** מהשעה הזו בערב שבת וערב חג אין סדר ואין תזכורת. */
     static final int EVE = 15 * 60 + 30;
+    /** סדר גמיש שנשאר פתוח: נסגר אחרי 8 שעות, או ב-5 בבוקר. */
+    static final int FLEX_OPEN = 8 * 60, FLEX_NIGHT = Calc.DAY + 5 * 60;
 
     static final class Seder {
         String id, name;
         boolean remindStart = true, remindEnd = true;
+        /** בסדר גמיש אין שעת התחלה, ולכן זו השעה שבה מזכירים אם עוד לא נרשם. */
+        int remindAt = 21 * 60 + 30;
 
         Seder(String id, String name) {
             this.id = id;
@@ -40,6 +45,9 @@ final class Data {
         int start, end;
         int days = 0x1F; // ביט 0 = ראשון ... 6 = שבת
         int late = 10, gap = 10, early = 5;
+        /** סדר גמיש, בלי תלות בשעות. goal = יעד בדקות ליום, או לשבוע (weekly). 0 = בלי יעד. */
+        boolean flex, weekly;
+        int goal;
         /** שעות אחרות ביום מסוים בשבוע: יום -> {התחלה, סיום}. */
         final Map<Integer, int[]> byDay = new HashMap<>();
 
@@ -55,6 +63,9 @@ final class Data {
             h.late = late;
             h.gap = gap;
             h.early = early;
+            h.flex = flex;
+            h.weekly = weekly;
+            h.goal = goal;
             for (Map.Entry<Integer, int[]> e : byDay.entrySet()) h.byDay.put(e.getKey(), e.getValue().clone());
             return h;
         }
@@ -85,10 +96,17 @@ final class Data {
         boolean auto, absent;
         /** האיחור או החיסור מאושר: נרשם, ולא מוריד. */
         boolean ok;
+        /** סדר גמיש: דקות לימוד שנרשמו בלי שעות (למשל מה שלמדו בשבת). */
+        int extra;
         String note = "";
 
         boolean empty() {
-            return ev.isEmpty() && !absent && note.length() == 0;
+            return !learned() && !absent && note.length() == 0;
+        }
+
+        /** נרשם בו לימוד, בשעות או בזמן כולל. */
+        boolean learned() {
+            return !ev.isEmpty() || extra > 0;
         }
 
         Rec copy() {
@@ -97,6 +115,7 @@ final class Data {
             r.auto = auto;
             r.absent = absent;
             r.ok = ok;
+            r.extra = extra;
             r.note = note;
             return r;
         }
@@ -169,6 +188,14 @@ final class Data {
     Calc.Def def(String id, long rd) {
         Hours h = rule(rd).s.get(id);
         if (h == null) return null;
+        if (h.flex) {
+            Calc.Def d = new Calc.Def(0, Calc.DAY);
+            d.flex = true;
+            d.goal = h.goal;
+            d.weekly = h.weekly && h.goal > 0;
+            d.early = h.early;
+            return d;
+        }
         int[] t = h.byDay.get(weekday(rd));
         if (t == null) {
             Period p = period(rd);
@@ -198,7 +225,7 @@ final class Data {
         if (RestDays.yomTov(rd) || (cholOff && RestDays.cholHamoed(rd))) return false;
         Period p = period(rd);
         if (p != null && p.off) return false;
-        return !(RestDays.restDay(rd + 1) && !RestDays.restDay(rd) && def(id, rd).start >= EVE);
+        return h.flex || !(RestDays.restDay(rd + 1) && !RestDays.restDay(rd) && def(id, rd).start >= EVE);
     }
 
     Rec rec(long rd, String id) {
@@ -244,8 +271,20 @@ final class Data {
         Rec r = rec(rd, id);
         if (!written(r) && !runs(id, rd)) return Status.NONE;
         if (r != null && r.absent) return Status.ABSENT;
-        if (r != null && !r.ev.isEmpty()) return rd == now.rd && Calc.isOpen(r.ev) ? Status.ACTIVE : Status.RECORDED;
+        Calc.Def f = def(id, rd);
+        if (r != null && r.learned()) {
+            if (rd == now.rd && Calc.isOpen(r.ev)) return Status.ACTIVE;
+            return f != null && f.flex && unfinished(r) ? Status.MISSING : Status.RECORDED;
+        }
         if (rd > now.rd) return Status.FUTURE;
+        if (f != null && f.flex) {
+            // בסדר גמיש גם שבת נספרת, כי אפשר לרשום אחריה כמה למדו
+            if (rd == now.rd) return Status.FUTURE;
+            if (rd < trackingFrom) return Status.UNTRACKED;
+            if (!f.weekly) return Status.MISSING;
+            Week w = week(id, rd, now);
+            return w.last == rd && !w.any ? Status.MISSING : Status.UNTRACKED;
+        }
         if (rd == now.rd && now.min < def(id, rd).end) return Status.FUTURE;
         // בשבת ובחג אי אפשר לרשום, ולכן זה לא רישום חסר
         if (rd < trackingFrom || RestDays.restDay(rd)) return Status.UNTRACKED;
@@ -253,10 +292,76 @@ final class Data {
     }
 
     Calc.Eval eval(long rd, String id, Now now) {
-        Rec r = rec(rd, id);
-        Calc.Eval v = Calc.evaluate(def(id, rd), r == null ? null : r.ev, rd == now.rd ? now.min : -1);
+        return eval(def(id, rd), rec(rd, id), rd == now.rd ? now.min : -1);
+    }
+
+    static Calc.Eval eval(Calc.Def f, Rec r, int min) {
+        if (f.flex) return Calc.flexible(f, r == null ? new ArrayList<>() : r.ev, r == null ? 0 : r.extra, min);
+        Calc.Eval v = Calc.evaluate(f, r == null ? null : r.ev, min);
         v.lateOk = r != null && r.ok && v.isLate;
         return v;
+    }
+
+    // ---------- סדר גמיש ----------
+
+    boolean flex(String id, long rd) {
+        Calc.Def f = def(id, rd);
+        return f != null && f.flex;
+    }
+
+    /** התחילו ולא נרשם סיום, ואין לדעת כמה למדו. לא נספר לטובה ולא לרעה עד שמשלימים. */
+    static boolean unfinished(Rec r) {
+        return r.auto && r.extra == 0 && Calc.flexStudy(r.ev, 0, -1) == 0;
+    }
+
+    /** שבוע של סדר גמיש עם יעד שבועי, מראשון עד שבת. */
+    static final class Week {
+        /** היום האחרון שבו הסדר מתקיים בשבוע הזה, ובו השבוע מסתכם. 0 = לא מתקיים בו. */
+        long last;
+        /** היעד, אחרי הפחתה של ימים שבהם אין סדר (חג, תקופה) ושל חיסורים, שנספרים בעצמם. */
+        int goal, study;
+        boolean any, unfinished;
+    }
+
+    /** null כשאין יעד שבועי ביום הזה. */
+    Week week(String id, long rd, Now now) {
+        Calc.Def f = def(id, rd);
+        if (f == null || !f.weekly) return null;
+        Week w = new Week();
+        int run = 0;
+        long first = rd - weekday(rd);
+        for (long x = first; x < first + 7; x++) {
+            Calc.Def g = def(id, x);
+            if (g == null || !g.weekly) continue;
+            Rec r = rec(x, id);
+            if (runs(id, x)) {
+                w.last = x;
+                if (r == null || !r.absent) run++;
+            }
+            if (!written(r)) continue;
+            w.any |= r.learned() || r.absent;
+            if (r.learned() && !Calc.isOpen(r.ev) && unfinished(r)) w.unfinished = true;
+            w.study += Calc.flexStudy(r.ev, r.extra, x == now.rd ? now.min : -1);
+        }
+        int set = Integer.bitCount(rule(rd).s.get(id).days);
+        w.goal = set == 0 ? 0 : Math.round(f.goal * run / (float) set);
+        return w;
+    }
+
+    /** כמה חסר ליעד השבועי, ביום שבו השבוע מסתכם ורק אחרי שעבר. אחרת 0. */
+    int weekLack(String id, long rd, Now now) {
+        if (rd >= now.rd || rd < trackingFrom) return 0;
+        Week w = week(id, rd, now);
+        if (w == null || w.last != rd || !w.any || w.unfinished) return 0;
+        return w.goal - w.study > def(id, rd).early ? w.goal - w.study : 0;
+    }
+
+    /** כמה עוד נשאר ללמוד היום (או השבוע) כדי להגיע ליעד. 0 = הושלם, או שאין יעד. */
+    int left(String id, Now now) {
+        Calc.Def f = def(id, now.rd);
+        if (f == null || !f.flex || f.goal == 0) return 0;
+        Week w = week(id, now.rd, now);
+        return Math.max(0, w != null ? w.goal - w.study : f.goal - eval(now.rd, id, now).study);
     }
 
     /** דרגת איחור 0-2, או -1. */
@@ -270,6 +375,8 @@ final class Data {
         int days, recorded, full, missing, absent, lateCount, late, earlyCount, early, outCount, outside, study, noOverlap;
         /** איחורים מאושרים, נספרים בנפרד. okAbsent הם חלק מ-absent. */
         int okLate, okLateMin, okAbsent;
+        /** סדר גמיש: ימים או שבועות שלא הגיעו ליעד, וכמה חסר. */
+        int lackCount, lack;
         final int[] grade = new int[3];
 
         void add(Sum o) {
@@ -289,18 +396,25 @@ final class Data {
             okLate += o.okLate;
             okLateMin += o.okLateMin;
             okAbsent += o.okAbsent;
+            lackCount += o.lackCount;
+            lack += o.lack;
             for (int i = 0; i < 3; i++) grade[i] += o.grade[i];
         }
     }
 
     static boolean flawless(Calc.Eval v) {
-        return (!v.isLate || v.lateOk) && v.early == 0 && v.outside == 0 && !v.noOverlap;
+        return (!v.isLate || v.lateOk) && v.early == 0 && v.outside == 0 && v.lack == 0 && !v.noOverlap;
     }
 
     Sum sum(String id, long from, long to, Now now) {
         Sum s = new Sum();
         for (long rd = from; rd <= Math.min(to, now.rd); rd++) {
             if (def(id, rd) == null) continue;
+            int week = weekLack(id, rd, now);
+            if (week > 0) {
+                s.lackCount++;
+                s.lack += week;
+            }
             switch (status(rd, id, now)) {
                 case ABSENT:
                     s.days++;
@@ -326,6 +440,8 @@ final class Data {
                     }
                     if (v.early > 0) s.earlyCount++;
                     if (v.outside > 0) s.outCount++;
+                    if (v.lack > 0) s.lackCount++;
+                    s.lack += v.lack;
                     s.early += v.early;
                     s.outside += v.outside;
                     s.study += v.study;
@@ -359,16 +475,21 @@ final class Data {
     /** הדקה שבה סדר פתוח נסגר לבד: שעה אחרי הסוף, או כשמתחיל הסדר הבא. */
     int closeAt(String id, long rd) {
         Calc.Def d = def(id, rd);
+        if (d.flex) {
+            Rec r = rec(rd, id);
+            int in = r == null || r.ev.isEmpty() ? 0 : r.ev.get(r.ev.size() - 1);
+            return Math.min(in + FLEX_OPEN, Math.max(FLEX_NIGHT, in + SLACK));
+        }
         int at = d.end + SLACK;
         for (Seder s : seders) {
-            if (s.id.equals(id) || !runs(s.id, rd)) continue;
+            if (s.id.equals(id) || !runs(s.id, rd) || flex(s.id, rd)) continue;
             int st = def(s.id, rd).start;
             if (st >= d.end && st < at) at = Math.max(st, d.end + 1);
         }
         return at;
     }
 
-    /** סוגר סדרים שנשארו פתוחים, בשעת הסוף הרשמית. מחזיר אם משהו השתנה. */
+    /** סוגר סדרים שנשארו פתוחים, בשעת הסוף הרשמית. בסדר גמיש אין סוף, ולכן הזמן מההתחלה לא נספר. מחזיר אם משהו השתנה. */
     boolean autoClose(long today, int min) {
         boolean changed = false;
         for (Map.Entry<Long, Map<String, Rec>> day : days.headMap(today, true).entrySet()) {
@@ -380,7 +501,7 @@ final class Data {
                 if (d == null) continue;
                 int in = r.ev.get(r.ev.size() - 1);
                 if (passed < Math.max(closeAt(e.getKey(), day.getKey()), in + 1)) continue;
-                r.ev.add(Math.max(d.end, in));
+                r.ev.add(d.flex ? in : Math.max(d.end, in));
                 r.auto = true;
                 changed = true;
             }
@@ -417,6 +538,13 @@ final class Data {
         r.ev.add(d.start);
         r.ev.add(d.end);
         r.auto = r.absent = r.ok = false;
+    }
+
+    /** מוסיף זמן לימוד בלי שעות, לסדר גמיש. */
+    void add(long rd, String id, int minutes) {
+        Rec r = edit(rd, id);
+        r.extra += minutes;
+        r.absent = r.ok = false;
     }
 
     Pay.Kollel kollel(String id) {
@@ -459,13 +587,13 @@ final class Data {
 
     JSONObject toJson() throws JSONException {
         JSONObject o = new JSONObject();
-        o.put("app", "il.ozerishi.sedarim").put("version", VERSION);
+        o.put("app", "il.ozerishi.sedarim").put("version", hasFlex() ? VERSION : 1);
         o.put("monthStart", monthStart).put("gregorian", gregorian).put("cholOff", cholOff);
         o.put("grades", grades).put("grade1", grade1).put("grade2", grade2);
         o.put("trackingFrom", trackingFrom).put("name", name);
         JSONArray a = new JSONArray();
         for (Seder s : seders) {
-            a.put(new JSONObject().put("id", s.id).put("name", s.name).put("rs", s.remindStart).put("re", s.remindEnd));
+            a.put(new JSONObject().put("id", s.id).put("name", s.name).put("rs", s.remindStart).put("re", s.remindEnd).put("ra", s.remindAt));
         }
         o.put("seders", a);
         a = new JSONArray();
@@ -475,7 +603,9 @@ final class Data {
                 Hours h = e.getValue();
                 JSONObject b = new JSONObject();
                 for (Map.Entry<Integer, int[]> x : h.byDay.entrySet()) b.put(String.valueOf(x.getKey()), pair(x.getValue()));
-                m.put(e.getKey(), new JSONObject().put("on", h.on).put("start", h.start).put("end", h.end).put("days", h.days)
+                JSONObject j = new JSONObject();
+                if (h.flex) j.put("flex", true).put("goal", h.goal).put("weekly", h.weekly);
+                m.put(e.getKey(), j.put("on", h.on).put("start", h.start).put("end", h.end).put("days", h.days)
                         .put("late", h.late).put("gap", h.gap).put("early", h.early).put("byDay", b));
             }
             a.put(new JSONObject().put("from", r.from).put("s", m));
@@ -515,6 +645,7 @@ final class Data {
         if (r.auto) q.put("auto", true);
         if (r.absent) q.put("abs", true);
         if (r.ok) q.put("ok", true);
+        if (r.extra > 0) q.put("min", r.extra);
         if (r.note.length() > 0) q.put("note", r.note);
         return q;
     }
@@ -526,13 +657,20 @@ final class Data {
         r.auto = q.optBoolean("auto");
         r.absent = q.optBoolean("abs");
         r.ok = q.optBoolean("ok");
+        r.extra = Math.max(0, q.optInt("min"));
         r.note = q.optString("note");
         return r;
     }
 
     static boolean same(Rec a, Rec b) {
         if (!written(a) || !written(b)) return written(a) == written(b);
-        return a.ev.equals(b.ev) && a.auto == b.auto && a.absent == b.absent && a.ok == b.ok && a.note.equals(b.note);
+        return a.ev.equals(b.ev) && a.auto == b.auto && a.absent == b.absent && a.ok == b.ok && a.extra == b.extra && a.note.equals(b.note);
+    }
+
+    private boolean hasFlex() {
+        for (Rule r : rules) for (Hours h : r.s.values()) if (h.flex) return true;
+        for (Map<String, Rec> m : days.values()) for (Rec r : m.values()) if (r.extra > 0) return true;
+        return false;
     }
 
     private static JSONArray pair(int[] v) {
@@ -562,6 +700,7 @@ final class Data {
             Seder x = new Seder(s.getString("id"), s.getString("name"));
             x.remindStart = s.optBoolean("rs", true);
             x.remindEnd = s.optBoolean("re", true);
+            x.remindAt = s.optInt("ra", x.remindAt);
             d.seders.add(x);
         }
         a = o.getJSONArray("rules");
@@ -578,6 +717,9 @@ final class Data {
                 h.late = j.optInt("late", 10);
                 h.gap = j.optInt("gap", 10);
                 h.early = j.optInt("early", 0);
+                h.flex = j.optBoolean("flex");
+                h.goal = Math.max(0, j.optInt("goal"));
+                h.weekly = j.optBoolean("weekly");
                 JSONObject b = j.optJSONObject("byDay");
                 if (b != null) for (Iterator<String> w = b.keys(); w.hasNext(); ) {
                     String k = w.next();
