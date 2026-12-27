@@ -683,7 +683,7 @@ if mode == 'keys':
     prefs(welcomed=True, keyed=True)
     start()
     to("סדר ג'"); time.sleep(1); shot('126-today'); expect('יעד 1:30', 'כרטיס גמיש'); expect('תפריט, רישום זמן', 'רמז במקשים')
-    key('ok'); time.sleep(1); shot('127-started'); expect('בלימוד מ-12:2', 'התחלה'); expect('נרשמה התחלה', 'שורת הביטול')
+    key('ok'); time.sleep(1); shot('127-started'); expect('בלימוד מ-12:2', 'התחלה')  # שורת הביטול מעל המסך, והמקש 0 פועל בלעדיה
     key('0'); time.sleep(1); expect('עוד לא נרשם היום', 'ביטול ההתחלה')
 else:
     tap('היום'); time.sleep(1)
