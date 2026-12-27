@@ -210,6 +210,17 @@ public class FlexTest {
         assertNull(only(SUN + 1, SUN + 1));
     }
 
+    @Test public void changedOnTheSameDayStillReminds() {
+        Map<String, Long> st = new HashMap<>();
+        st.put(Due.key(SUN, "c", false), -1L); // התזכורת של 20:00 כבר הוצגה, ואז הסדר הפך לגמיש
+        flex(0, false, 0x1F);
+        Due f = null;
+        for (Due x : Due.list(d, st, SUN, 0)) if (x.id.equals("c") && x.rd == SUN) f = x;
+        assertNotNull(f);
+        st.put(f.key(), -1L);
+        for (Due x : Due.list(d, st, SUN, 0)) assertFalse(x.id.equals("c") && x.rd == SUN);
+    }
+
     @Test public void shabbatIsRemindedOnSunday() {
         flex(0, false, 0x60);
         assertEquals(Due.time(SAT + 1, 21 * 60 + 30), only(SAT + 1, SAT).at);

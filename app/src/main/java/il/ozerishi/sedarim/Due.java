@@ -12,7 +12,7 @@ final class Due {
     final long rd, at;
     final String id;
     final boolean end;
-    /** בסיום של סדר גמיש: דקת ההתחלה, כי אפשר ללמוד בו כמה פעמים ביום. */
+    /** בסיום של סדר גמיש: דקת ההתחלה, כי אפשר ללמוד בו כמה פעמים ביום. ובתזכורת לרישום: f, כדי שלא תתערבב עם זו של שעה קבועה. */
     private String tag = "";
 
     private Due(long rd, String id, boolean end, long at) {
@@ -94,10 +94,11 @@ final class Due {
         } else if (r != null && r.learned()) return;
         long day = rd;
         while (quiet(day, s.remindAt)) day++;
-        Long st = state.get(key(rd, s.id, false));
+        Long st = state.get(key(rd, s.id, false) + ":f");
         if (st != null && st < 0) return;
-        long at = st == null ? time(day, s.remindAt) : st;
-        if (at < time(day, s.remindAt + KEEP)) l.add(new Due(rd, s.id, false, at));
+        Due x = new Due(rd, s.id, false, st == null ? time(day, s.remindAt) : st);
+        x.tag = ":f";
+        if (x.at < time(day, s.remindAt + KEEP)) l.add(x);
     }
 
     private static void add(List<Due> l, Map<String, Long> state, long rd, String id, boolean end, int min, int until) {

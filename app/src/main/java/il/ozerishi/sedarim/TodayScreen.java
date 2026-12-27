@@ -193,7 +193,7 @@ final class TodayScreen extends Screen {
             b.setOnClickListener(x -> punch(s.id));
             c.addView(b, ui.margins(Ui.lp(MATCH, WRAP), 0, 7, 0, 0));
         }
-        if (f.flex && a.touch && (r == null || !r.absent)) {
+        if (f.flex && a.touch && st != Data.Status.ACTIVE && (r == null || !r.absent)) {
             TextView b = cur && act == null ? ui.filled("רישום זמן") : ui.tonal("רישום זמן");
             b.setFocusable(false);
             b.setOnClickListener(x -> minutes(s.id));

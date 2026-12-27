@@ -390,7 +390,7 @@ else:
 press('הוספת סדר')
 time.sleep(1)
 expect('6:00', 'סדר חדש')
-press('שעות')
+press('6:00')
 shot('70-time')
 tap('אישור'); tap('אישור')
 time.sleep(1)
@@ -636,6 +636,24 @@ def settings():
     time.sleep(1)
 
 
+def low(text):
+    """כפתור בתחתית: גלילה עד הסוף, ונגיעה"""
+    w, h = (240, 320) if mode == 'keys' else (1080, 2400)
+    sh(f'input swipe {w // 2} {int(h * .65)} {w // 2} {int(h * .35)} 400')
+    time.sleep(1)
+    tap(text)
+
+
+def to(text, most=8):
+    """יורד בחצים עד שהמיקוד על מה שמכיל את הטקסט"""
+    for _ in range(most):
+        if text in focused():
+            return
+        key('down')
+    errors.append(f'המיקוד לא הגיע אל {text}')
+    print('FOCUS FAILED', text, focused()[:200])
+
+
 def save_seder():
     key('menu') if mode == 'keys' else press('שמירה')
     time.sleep(1)
@@ -654,7 +672,7 @@ press('סוג'); time.sleep(1); shot('120-kind'); tap('גמיש, בלי תלות
 shot('121-flex-seder'); expect('בלי יעד', 'סדר גמיש'); refuse('איחור נספר', 'אין איחור בסדר גמיש'); refuse('שעות אחרות', 'אין שעות בסדר גמיש')
 press('יעד'); time.sleep(1); shot('122-goal'); tap('יעד לכל יום'); time.sleep(1); shot('123-goal-wheels'); tap('אישור'); time.sleep(1)
 expect('1:30 שעות ביום', 'יעד יומי')
-press('ימים'); time.sleep(1); tap('שישי'); tap('שבת'); press('אישור'); time.sleep(1)
+press('ימים'); time.sleep(1); tap('שישי'); tap('שבת'); low('אישור'); time.sleep(1)
 expect('כל השבוע', 'ימים')
 reveal('אם עוד לא נרשם'); shot('124-flex-reminders'); expect('21:30', 'שעת התזכורת')
 save_seder()
@@ -664,7 +682,7 @@ if mode == 'keys':
     # הכול במקשים: התחלה, ביטול, וזמן בלי שעות
     prefs(welcomed=True, keyed=True)
     start()
-    key('down', 'down'); time.sleep(1); shot('126-today'); expect('יעד 1:30', 'כרטיס גמיש'); expect('תפריט, רישום זמן', 'רמז במקשים')
+    to("סדר ג'"); time.sleep(1); shot('126-today'); expect('יעד 1:30', 'כרטיס גמיש'); expect('תפריט, רישום זמן', 'רמז במקשים')
     key('ok'); time.sleep(1); shot('127-started'); expect('בלימוד מ-12:2', 'התחלה'); expect('נרשמה התחלה', 'שורת הביטול')
     key('0'); time.sleep(1); expect('עוד לא נרשם היום', 'ביטול ההתחלה')
 else:
@@ -708,7 +726,7 @@ if mode == 'keys':
     # תפריט: רישום זמן שמצטרף
     prefs(welcomed=True, keyed=True)
     start()
-    key('up', 'up', 'down', 'down'); time.sleep(1); shot('133-focus')
+    key('up', 'up'); to("סדר ג'"); time.sleep(1); shot('133-focus')
     key('menu'); time.sleep(1); shot('133-menu'); expect("רישום זמן לסדר ג'", 'תפריט היום'); key('back')
 
 # שבת שעברה, והעוזר
@@ -717,7 +735,7 @@ link('opened', 'open', screen='EDIT_DAY', seder='c', date='2026-12-19')
 time.sleep(2); shot('134-shabbat'); expect('שבת', 'רישום של שבת'); expect('עוד לא נרשם כלום', 'רישום של שבת')
 press('רישום לפי שעות'); time.sleep(1); shot('135-from'); expect('שעת ההתחלה', 'לפי שעות'); tap('אישור'); time.sleep(1); expect('שעת הסיום', 'לפי שעות'); tap('אישור'); time.sleep(1)
 shot('136-hours'); expect('למדת שעה', 'לפי שעות'); expect('30 דקות פחות מהיעד', 'חוסר ביעד')
-press('שמירה'); time.sleep(1)
+low('שמירה'); time.sleep(1)
 link(['"flexible":true', '"start":""'], 'sedarim')
 link(['ok=true', 'minutes=30', 'total=90'], 'add', seder='c', minutes=30, date='2026-12-19')
 link(['ok=true', 'what=add'], 'undo')
@@ -737,7 +755,7 @@ save_seder()
 if mode == 'keys':
     prefs(welcomed=True, keyed=True); start(); key('pound')
 else:
-    tap('החודש')
+    tap('היום'); time.sleep(1); tap('החודש')
 time.sleep(1); shot('139-month'); reveal('השבוע')
 if mode == 'keys':
     key('pound')
