@@ -70,8 +70,12 @@ sh(f'am start -n {PKG}/.MainActivity')
 time.sleep(4)
 t = text()
 need('9:06' in t, 'הרישומים נשארו: ' + t[:200])
-tap('תפריט')
-need(tap('הגדרות'), 'הגדרות')
+# כוכבית עוברת מהיום להגדרות. המקש הראשון רק יוצא ממצב מגע
+sh('input keyevent 20')
+time.sleep(1)
+sh('input keyevent 17')
+time.sleep(2)
+need('הוספת סדר' in text(), 'מסך ההגדרות: ' + text()[:120])
 for _ in range(14):
     if any('אודות' == n.get('text') for n in nodes()):
         break
