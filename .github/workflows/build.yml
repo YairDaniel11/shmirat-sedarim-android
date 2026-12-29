@@ -26,12 +26,17 @@ on:
         type: string
         default: ''
 
+      replace:
+        description: 'החלפת הקובץ של גרסה שכבר פורסמה, רק אחרי אישור מפורש של בעל המאגר: שם הגרסה, למשל v1.3. הקובץ והתיאור מהטיוטה הציבורית שלה שעברה את הבדיקות'
+        type: string
+        default: ''
+
 permissions:
   contents: write
 
 jobs:
   build:
-    if: ${{ !inputs.publish }}
+    if: ${{ !inputs.publish && !inputs.replace }}
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
@@ -186,3 +191,69 @@ jobs:
           curl -fsSL --retry 5 --retry-all-errors -o public.apk "https://github.com/${{ github.repository }}/releases/download/$V/shmirat-sedarim.apk"
           [ "sha256:$(sha256sum public.apk | cut -d' ' -f1)" = "$(jq -r '.[0].assets[0].digest' drafts.json)" ] || stop "הקובץ שיורד שונה מהקובץ שנבדק"
           [ "$(gh api "$R/releases/latest" --jq .tag_name)" = "$V" ] || stop "$V פורסמה, אבל לא מסומנת כאחרונה"
+
+  # החלפה של קובץ בגרסה שכבר פורסמה (למשל כשפורסמה טיוטת בדיקה). קודם בודקים שהקובץ הסופי מותקן מעל הציבורי והרישומים נשארים.
+  replace:
+    if: github.event_name == 'workflow_dispatch' && inputs.replace
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      V: ${{ inputs.replace }}
+      R: repos/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare the public file with the tested draft
+        run: |
+          set -euo pipefail
+          stop() { echo "::error::$1"; exit 1; }
+          [[ "$V" =~ ^v[0-9]+(\.[0-9]+)+$ ]] || stop "שם הגרסה צריך להיות כמו v1.3"
+          gh api "$R/releases?per_page=100" > all.json
+          jq --arg v "$V" '[.[] | select(.tag_name == $v and .draft)]' all.json > new.json
+          jq --arg v "$V" '[.[] | select(.tag_name == $v and (.draft | not))]' all.json > old.json
+          [ "$(jq length new.json)" = 1 ] && [ "$(jq length old.json)" = 1 ] || stop "צריכות להיות גרסה ציבורית אחת וטיוטה אחת של $V"
+          [ "$(jq -r '.[0].assets | map(.name) | join(",")' new.json)" = shmirat-sedarim.apk ] || stop "בטיוטה צריך להיות רק shmirat-sedarim.apk"
+          [ "$(jq -r '.[0].body | length' new.json)" -gt 100 ] || stop "לטיוטה אין תיאור"
+          SHA=$(jq -r '.[0].target_commitish' new.json)
+          [ "$(gh api "$R/actions/workflows/build.yml/runs?head_sha=$SHA&event=workflow_dispatch&status=success" --jq .total_count)" -gt 0 ] || stop "אין בנייה מוצלחת של הקומיט $SHA"
+          mkdir -p old new
+          for d in old new; do gh api -H "Accept: application/octet-stream" "$R/releases/assets/$(jq -r '.[0].assets[0].id' $d.json)" > $d/shmirat-sedarim.apk; done
+          [ "sha256:$(sha256sum new/shmirat-sedarim.apk | cut -d' ' -f1)" = "$(jq -r '.[0].assets[0].digest' new.json)" ] || stop "הטיוטה לא ירדה כמו שצריך"
+          B=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          code() { "$B/aapt" dump badging "$1" | grep -oE "versionCode='[0-9]+'" | grep -oE '[0-9]+'; }
+          cert() { "$B/apksigner" verify --min-sdk-version 19 --print-certs "$1" | grep 'SHA-256 digest' | head -1; }
+          for d in old new; do "$B/aapt" dump badging $d/shmirat-sedarim.apk | grep -E "^package|debuggable"; done
+          "$B/aapt" dump badging new/shmirat-sedarim.apk | grep -q "versionName='$V'" || stop "שם הגרסה בקובץ הסופי אינו $V"
+          ! "$B/aapt" dump badging new/shmirat-sedarim.apk | grep -q debuggable || stop "הקובץ הסופי הוא גרסת בדיקה"
+          [ "$(code new/shmirat-sedarim.apk)" -gt "$(code old/shmirat-sedarim.apk)" ] || stop "הקובץ הסופי לא חדש מהציבורי"
+          [ "$(cert new/shmirat-sedarim.apk)" = "$(cert old/shmirat-sedarim.apk)" ] || stop "חתימה שונה"
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 19
+          arch: x86
+          target: default
+          profile: 2.7in QVGA
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: python3 -u tools/over.py old/shmirat-sedarim.apk new/shmirat-sedarim.apk "$V"
+      - name: Replace
+        run: |
+          set -euo pipefail
+          ID=$(jq -r '.[0].id' old.json)
+          # קודם עולה הקובץ החדש בשם זמני, ורק אחר כך יורד הישן, כדי שהקישור לא יישאר בלי קובץ אם ההעלאה תיכשל
+          N=$(curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/vnd.android.package-archive" \
+            --data-binary @new/shmirat-sedarim.apk "https://uploads.github.com/$R/releases/$ID/assets?name=new-shmirat-sedarim.apk" | jq -r .id)
+          [ "$(gh api "$R/releases/assets/$N" --jq .digest)" = "$(jq -r '.[0].assets[0].digest' new.json)" ] || { echo "::error::הקובץ לא עלה כמו שצריך"; exit 1; }
+          gh api -X DELETE "$R/releases/assets/$(jq -r '.[0].assets[0].id' old.json)"
+          gh api -X PATCH "$R/releases/assets/$N" -f name=shmirat-sedarim.apk --jq .name
+          jq '{body: .[0].body, name: .[0].name}' new.json > patch.json
+          gh api -X PATCH "$R/releases/$ID" --input patch.json --jq '"\(.html_url) \(.draft) \(.assets | map(.name) | join(","))"'
+          sleep 20
+          curl -fsSL --retry 5 --retry-all-errors -o public.apk "https://github.com/${{ github.repository }}/releases/download/$V/shmirat-sedarim.apk"
+          cmp public.apk new/shmirat-sedarim.apk || { echo "::error::הקובץ שיורד שונה מהקובץ הסופי"; exit 1; }
