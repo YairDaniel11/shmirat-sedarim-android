@@ -793,7 +793,15 @@ if mode == 'keys':
 tap('ביטול'); time.sleep(1); kept('ביטול בשאלה', True)
 press('מחיקת הסדר'); time.sleep(1); tap('מחיקה'); time.sleep(2)
 shot('144-deleted'); refuse("סדר ג'", 'הגדרות אחרי מחיקה'); kept('אחרי מחיקה', False)
-start(); shot('145-today-after'); refuse("סדר ג'", 'היום אחרי מחיקה')
+key('menu') if mode == 'keys' else tap('תפריט')
+time.sleep(1); shot('145-undo-delete'); tap('ביטול המחיקה'); time.sleep(2)
+reveal("סדר ג'"); shot('146-back'); kept('ביטול המחיקה מהתפריט', True)
+press("סדר ג'"); time.sleep(1); press('מחיקת הסדר'); time.sleep(1); tap('מחיקה'); time.sleep(2); kept('מחיקה שנייה', False)
+if mode == 'keys':
+    prefs(welcomed=True, keyed=True); start()
+else:
+    tap('היום'); time.sleep(1)
+shot('147-today-after'); expect("סדר ב'", 'היום אחרי מחיקה'); refuse("סדר ג'", 'היום אחרי מחיקה')
 clock('122000')
 
 if mode == 'touch':
@@ -842,9 +850,9 @@ if release:
     time.sleep(3)
     shot('91-release-fresh')
     expect('9:00', 'התקנה נקייה של release')
-    # עדכון מעל הגרסה הציבורית 1.2, עם רישום שנעשה בה
+    # עדכון מעל הגרסה הציבורית 1.3, עם רישום שנעשה בה
     import urllib.request
-    urllib.request.urlretrieve('https://github.com/YairDaniel11/shmirat-sedarim-android/releases/download/v1.2/shmirat-sedarim.apk', '/tmp/public.apk')
+    urllib.request.urlretrieve('https://github.com/YairDaniel11/shmirat-sedarim-android/releases/download/v1.3/shmirat-sedarim.apk', '/tmp/public.apk')
     adb('uninstall', PKG)
     print('PUBLIC', adb('install', '/tmp/public.apk'))
     if SDK >= 33:
@@ -855,7 +863,7 @@ if release:
     time.sleep(1)
     key('ok') if mode == 'keys' else tap('הגעתי')
     time.sleep(1)
-    expect('בפנים מ-12:2', 'רישום בגרסה 1.2')
+    expect('בפנים מ-12:2', 'רישום בגרסה 1.3')
     print(sh(f'dumpsys package {PKG} | grep versionName'))
     print('UPDATE', adb('install', '-r', release))
     print(sh(f'dumpsys package {PKG} | grep versionName'))

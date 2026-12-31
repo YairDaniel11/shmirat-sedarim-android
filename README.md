@@ -2,7 +2,7 @@
 
 אפליקציית אנדרואיד לרישום הגעה ויציאה בסדרי הלימוד, מאנדרואיד 4.4, למכשירי מקשים ולמכשירי מגע. בלי רשת.
 
-**[להורדה ישירה, גרסה 1.3](https://github.com/YairDaniel11/shmirat-sedarim-android/releases/download/v1.3/shmirat-sedarim.apk)** · [מה חדש בגרסה](https://github.com/YairDaniel11/shmirat-sedarim-android/releases/tag/v1.3)
+**[להורדה ישירה, גרסה 1.4](https://github.com/YairDaniel11/shmirat-sedarim-android/releases/download/v1.4/shmirat-sedarim.apk)** · [מה חדש בגרסה](https://github.com/YairDaniel11/shmirat-sedarim-android/releases/tag/v1.4)
 
 מי שיש לו גרסה קודמת מתקין מעליה, והרישומים נשמרים.
 
