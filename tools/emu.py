@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """בדיקה במכשיר מדומה: התקנה, נתונים לדוגמה, מעבר על המסכים וצילום שלהם. ארגומנטים: apk, תיקיית פלט, keys|touch."""
-import os, re, subprocess, sys, time, xml.etree.ElementTree as ET
+import json, os, re, subprocess, sys, time, xml.etree.ElementTree as ET
 
 apk, out, mode = sys.argv[1:4]
 release = sys.argv[4] if len(sys.argv) > 4 else None
@@ -764,6 +764,36 @@ else:
 time.sleep(1); shot('140-summary')
 reveal('חיסורים'); shot('141-summary-facts')
 print(sh(f"run-as {PKG} sh -c 'cat files/data.json'")[:1500])
+
+# מחיקת סדר שיש בו רישומים: עם אזהרה, והביטול בתפריט מחזיר הכול
+def to_settings():
+    if mode == 'keys':
+        prefs(welcomed=True, keyed=True); start(); key('star'); time.sleep(1)
+    else:
+        start(); tap('הגדרות'); time.sleep(1)
+
+
+def saved():
+    return json.loads(sh(f"run-as {PKG} sh -c 'cat files/data.json'"))
+
+
+def kept(where, want):
+    d = saved()
+    has = 'c' in [x['id'] for x in d['seders']], '"c"' in json.dumps(d['days'])
+    print('SEDER C', where, has)
+    if has != (want, want):
+        errors.append(f'{where}: {has}')
+
+
+to_settings(); press("סדר ג'"); time.sleep(1)
+reveal('מחיקת הסדר'); shot('142-delete-row'); expect('רישומים שלו', 'שורת המחיקה')
+press('מחיקת הסדר'); time.sleep(1); shot('143-delete-ask'); expect('הפסקת הסדר', 'שאלת המחיקה')
+if mode == 'keys':
+    focus('ביטול', 'שאלת המחיקה')
+tap('ביטול'); time.sleep(1); kept('ביטול בשאלה', True)
+press('מחיקת הסדר'); time.sleep(1); tap('מחיקה'); time.sleep(2)
+shot('144-deleted'); refuse("סדר ג'", 'הגדרות אחרי מחיקה'); kept('אחרי מחיקה', False)
+start(); shot('145-today-after'); refuse("סדר ג'", 'היום אחרי מחיקה')
 clock('122000')
 
 if mode == 'touch':

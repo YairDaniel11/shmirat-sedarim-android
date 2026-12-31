@@ -197,7 +197,7 @@ final class MonthScreen extends Screen implements MonthView.Listener {
         n.add("חזרה להיום");
         r.add(() -> onMove(Store.now(a).rd));
         if (Store.canRevert()) {
-            n.add("ביטול המילוי האחרון");
+            n.add("ביטול המחיקה, השחזור או המילוי האחרון");
             r.add(() -> {
                 Store.revert(a);
                 a.show(MainActivity.MONTH);

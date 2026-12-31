@@ -583,6 +583,26 @@ final class Data {
         return "x" + seders.size();
     }
 
+    /** כמה ימים רשומים בסדר הזה. */
+    int records(String id) {
+        int n = 0;
+        for (Map<String, Rec> m : days.values()) if (written(m.get(id))) n++;
+        return n;
+    }
+
+    /** מוחק סדר מכל מקום, כולל הרישומים שלו: המזהה שלו פנוי מעכשיו לסדר חדש. */
+    void removeSeder(String id) {
+        seders.remove(seder(id));
+        for (Rule r : rules) r.s.remove(id);
+        for (Period p : periods) p.hours.remove(id);
+        for (Pay.Kollel k : kollels) k.seders.remove(id);
+        for (Iterator<Map<String, Rec>> i = days.values().iterator(); i.hasNext(); ) {
+            Map<String, Rec> m = i.next();
+            m.remove(id);
+            if (m.isEmpty()) i.remove();
+        }
+    }
+
     // ---------- JSON ----------
 
     JSONObject toJson() throws JSONException {

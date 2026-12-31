@@ -269,7 +269,7 @@ final class SettingsScreen extends Screen {
         a.menu(n.size() == 1 ? "לא נמצא גיבוי בתיקיות הרגילות" : "איזה קובץ?", n, r);
     }
 
-    private static String records(int n) {
+    static String records(int n) {
         return n == 1 ? "רישום אחד" : n + " רישומים";
     }
 
@@ -318,7 +318,7 @@ final class SettingsScreen extends Screen {
 
     @Override void menu(List<String> n, List<Runnable> r) {
         if (!Store.canRevert()) return;
-        n.add("ביטול השחזור או המילוי האחרון");
+        n.add("ביטול המחיקה, השחזור או המילוי האחרון");
         r.add(() -> {
             Store.revert(a);
             refresh();

@@ -394,4 +394,38 @@ public class FlexTest {
         assertEquals(s.days, s.recorded + s.missing + s.absent);
         assertEquals(s.recorded, s.full + s.lackCount);
     }
+
+    @Test public void deleteWithItsRecords() throws Exception {
+        flex(180, true, 0x7F);
+        rec(SUN, 40);
+        rec(SAT, 0, 600, 660);
+        Data.Rec a = d.edit(SUN, "a");
+        a.ev.add(540);
+        a.ev.add(780);
+        Data.Period p = new Data.Period();
+        p.hours.put("c", new int[]{600, 700});
+        d.periods.add(p);
+        Pay.Kollel k = new Pay.Kollel("k", "כולל");
+        k.seders.add("a");
+        k.seders.add("c");
+        d.kollels.add(k);
+        assertEquals(2, d.records("c"));
+        d.removeSeder("c");
+        assertNull(d.seder("c"));
+        assertEquals(0, d.records("c"));
+        assertEquals(1, d.records("a"));
+        assertFalse(d.days.containsKey(SAT));
+        assertTrue(p.hours.isEmpty());
+        assertEquals(1, k.seders.size());
+        Data.Now n = at(SUN + 8, 9, 0);
+        for (long x = SUN - 1; x <= SUN + 8; x++) for (Data.Seder q : d.on(x)) assertNotEquals("c", q.id);
+        Data e = Data.fromJson(new JSONObject(d.toJson().toString()));
+        assertEquals(2, e.seders.size());
+        assertEquals(1, e.records("a"));
+        // סדר חדש מקבל את המזהה שהתפנה, ומתחיל נקי
+        assertEquals("c", e.freeId());
+        e.seders.add(new Data.Seder("c", "חדש"));
+        e.change(SUN + 8, r -> r.s.put("c", new Data.Hours(360, 420)));
+        assertEquals(0, e.sum("c", SUN - 14, SUN + 7, n).days);
+    }
 }

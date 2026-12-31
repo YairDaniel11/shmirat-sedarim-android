@@ -114,9 +114,8 @@ public final class SederActivity extends BaseActivity {
                 h.on = !h.on;
                 paint();
             });
-            boolean used = false;
-            for (java.util.Map<String, Data.Rec> m : Store.get(this).days.values()) used |= m.containsKey(id);
-            if (!used && Store.get(this).seders.size() > 1) row("מחיקת הסדר", "אין בו רישומים", this::delete);
+            int n = Store.get(this).records(id);
+            row("מחיקת הסדר", n == 0 ? "אין בו רישומים" : "גם " + SettingsScreen.records(n) + " שלו", this::delete);
         }
         TextView ok = ui.filled("שמירה"), no = ui.tonal("ביטול");
         ok.setTag("ok");
@@ -330,12 +329,20 @@ public final class SederActivity extends BaseActivity {
     }
 
     private void delete() {
-        ui.confirmRisky("מחיקת הסדר", name + " יימחק מההגדרות.", "מחיקה", () -> {
-            Data d = Store.get(this);
-            d.seders.remove(d.seder(id));
-            for (Data.Rule r : d.rules) r.s.remove(id);
-            for (Data.Period p : d.periods) p.hours.remove(id);
-            for (Pay.Kollel k : d.kollels) k.seders.remove(id);
+        final Data d = Store.get(this);
+        if (d.seders.size() < 2) {
+            ui.message("מחיקת הסדר", "זה הסדר היחיד. כדי למחוק אותו מוסיפים קודם סדר אחר.");
+            return;
+        }
+        int n = d.records(id);
+        String s = d.seder(id).name;
+        ui.confirmRisky("מחיקת הסדר", n == 0 ? s + " יימחק מההגדרות." : s + " יימחק, וגם " + SettingsScreen.records(n)
+                + " שלו. כדי שהרישומים יישארו, בוחרים \"הפסקת הסדר\".", "מחיקה", () -> {
+            Store.snapshot(this);
+            d.removeSeder(id);
+            // "ביטול" של הלחיצה האחרונה, ותזכורת שמוצגת עכשיו, יכולים להיות של הסדר שנמחק
+            Store.last = null;
+            Reminders.clear(this);
             done();
         });
     }
