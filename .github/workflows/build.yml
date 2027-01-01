@@ -10,7 +10,7 @@ on:
         type: boolean
         default: true
       release:
-        description: 'גרסה ציבורית: מספר גרסה בלי מספר בנייה, APK של release. יוצאת כטיוטה, והפרסום ידני'
+        description: 'גרסה ציבורית: APK של release. יוצאת כטיוטה, והפרסום ידני'
         type: boolean
         default: false
       trial_key:
@@ -47,10 +47,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.11.1'
-      # מספר הבנייה מופיע בשם הגרסה, כדי להבחין בין טיוטות
+      # מספר הבנייה רק ב-versionCode ובשם הטיוטה. בשם הגרסה, שמוצג באפליקציה, הוא לא מופיע (בקשת בעל המאגר)
       - name: Set version
         run: |
-          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/; s/versionName \"v\([0-9.]*\)\"/versionName \"v\1${{ inputs.release != true && format(' ({0})', github.run_number) || '' }}\"/" app/build.gradle
+          sed -i "s/versionCode [0-9]*/versionCode ${{ github.run_number }}/" app/build.gradle
           grep version app/build.gradle
       - name: Unit tests
         run: gradle testDebugUnitTest --no-daemon
